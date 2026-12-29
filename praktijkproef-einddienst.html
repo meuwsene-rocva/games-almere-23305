@@ -1,0 +1,2949 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zelfstandige einddienst (nieuwe gegevens) · MBO College Almere · KD 23305</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23D84000%27/%3E%3Crect x=%277%27 y=%279%27 width=%2718%27 height=%2714%27 rx=%272%27 fill=%27%23FFFFFF%27/%3E%3Cline x1=%277%27 y1=%2716%27 x2=%2725%27 y2=%2716%27 stroke=%27%23D84000%27 stroke-width=%272%27/%3E%3C/svg%3E">
+  <style>
+:root {
+  --brand-orange: #D84000;
+  --brand-orange-hover: #C12800;
+  --brand-orange-soft: #FFF3ED;
+  --text-main: #36404D;
+  --text-muted: #5B6777;
+  --bg-page: #F4F5F7;
+  --bg-card: #FFFFFF;
+  --border-subtle: #DCE2E8;
+  --border-strong: #B8C4D0;
+  /* Vaktechnische & veiligheidskleuren (strikt gescheiden van merkkleur oranje) */
+  --tech-ok: #15803D;
+  --tech-ok-bg: #ECFDF3;
+  --tech-warn: #9A5B00;
+  --tech-warn-bg: #FEF9E7;
+  --tech-danger: #B91C1C;
+  --tech-danger-bg: #FEF2F2;
+  --tech-info: #1D4ED8;
+  --tech-info-bg: #EFF6FF;
+  --tech-steel: #1E3346;
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(20, 45, 64, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--brand-orange); }
+
+/* Header met ongewijzigd MBO College Almere logo op wit */
+.site-header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-subtle);
+  position: static;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.logo-box {
+  background: #FFFFFF;
+  padding: 2px 6px 2px 0;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.college-logo {
+  height: 42px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.title-block {
+  border-left: 2px solid var(--border-subtle);
+  padding-left: 12px;
+  min-width: 0;
+}
+
+.kd-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Knoppen */
+button, .btn {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 7px 13px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  text-decoration: none;
+  color: var(--text-main);
+  background: var(--bg-card);
+}
+
+button:focus-visible, .btn:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--tech-info);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--brand-orange);
+  color: #FFFFFF;
+  border-color: var(--brand-orange);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-orange-hover);
+  border-color: var(--brand-orange-hover);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #EEF2F6;
+}
+
+.btn-danger {
+  background: var(--tech-danger);
+  color: #FFFFFF;
+  border-color: var(--tech-danger);
+}
+
+.btn-danger:hover:not(:disabled) { background: #991B1B; }
+
+.btn-safe {
+  background: var(--tech-ok);
+  color: #FFFFFF;
+  border-color: var(--tech-ok);
+}
+
+.btn-safe:hover:not(:disabled) { background: #166534; }
+
+.btn-info-toggle {
+  background: var(--tech-info-bg);
+  color: var(--tech-info);
+  border: 1px solid #93C5FD;
+}
+
+.btn-info-toggle.active {
+  background: var(--tech-info);
+  color: #FFFFFF;
+  border-color: var(--tech-info);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+/* Main container */
+.main-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 16px 16px;
+}
+
+/* Menu panorama + kaartjes */
+.menu-panorama {
+  background: #142D40;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  color: #FFFFFF;
+}
+
+.menu-pano-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.menu-pano-top h2 {
+  margin: 2px 0 4px 0;
+  font-size: 20px;
+  color: #FFFFFF;
+}
+
+.menu-pano-top p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #CBD5E1;
+  max-width: 720px;
+}
+
+.menu-role-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.menu-role-btn {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #F1F5F9;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.menu-role-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.menu-role-btn.active {
+  background: var(--brand-orange);
+  border-color: #FB923C;
+  color: #FFFFFF;
+}
+
+.field-group {
+  margin-bottom: 8px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.pill-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill-choice {
+  min-height: 38px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+  border-radius: 7px;
+}
+
+.pill-choice:hover:not(:disabled) {
+  background: #F1F5F9;
+}
+
+.pill-choice.active {
+  background: var(--tech-info-bg);
+  border: 2px solid var(--tech-info);
+  color: #1E3A8A;
+  font-weight: 700;
+}
+
+.pano-svg-wrap {
+  background: #0F2333;
+  border: 1px solid #2A465C;
+  border-radius: 10px;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.pano-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.profile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #EEF2F6;
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.chip-dark {
+  background: rgba(255, 255, 255, 0.12);
+  color: #F1F5F9;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.chip-kd {
+  background: var(--tech-info-bg);
+  color: var(--tech-info);
+  border-color: #BFDBFE;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+  gap: 14px;
+}
+
+.game-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.game-card.exam-card {
+  border: 2px solid var(--brand-orange);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.card-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #EEF2F6;
+  color: var(--text-main);
+}
+
+.exam-card .card-badge {
+  background: var(--brand-orange-soft);
+  color: var(--brand-orange);
+}
+
+.card-time {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.game-card h3 { margin: 4px 0; font-size: 16.5px; }
+.game-card p { margin: 0 0 6px 0; font-size: 13.5px; color: var(--text-muted); }
+
+.card-kd {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-page);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.status-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-open { background: #EEF2F6; color: var(--text-muted); }
+.status-done { background: var(--tech-ok-bg); color: var(--tech-ok); border: 1px solid #BBF7D0; }
+
+/* Compact bovenstrook per opdracht (above-the-fold geoptimaliseerd!) */
+.game-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compact-top {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.task-title {
+  margin: 0 0 2px 0;
+  font-size: 17px;
+}
+
+.task-brief {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-main);
+  max-width: 780px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.role-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.role-bar-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.role-btn {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+}
+
+.role-btn.active {
+  background: var(--tech-steel);
+  color: #FFFFFF;
+  border-color: var(--tech-steel);
+}
+
+.safety-inline {
+  background: var(--tech-warn-bg);
+  border: 1px solid #F3D18C;
+  border-left: 4px solid var(--tech-warn);
+  color: #6E3F00;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.role-inline-note {
+  font-size: 12.5px;
+  color: #1E3A8A;
+  background: var(--tech-info-bg);
+  border: 1px solid #BFDBFE;
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+/* HUD strip */
+.hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 7px 12px;
+}
+
+.hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.progress-track {
+  width: 110px;
+  height: 9px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 5px;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--tech-ok);
+  transition: width 0.25s ease;
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Twee-koloms werkplek */
+.workplace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .workplace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  box-shadow: var(--shadow);
+}
+
+.panel h3 {
+  margin: 0 0 8px 0;
+  font-size: 15.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Interactieve SVG werkplek */
+.svg-stage {
+  background: #142D40;
+  border: 2px solid #223E54;
+  border-radius: 10px;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Direct aanklikbare SVG-elementen */
+.svg-hit {
+  cursor: pointer;
+  transition: filter 0.12s ease, opacity 0.12s ease;
+}
+
+.svg-hit:hover {
+  filter: brightness(1.1);
+}
+
+.svg-hit:focus-visible {
+  outline: 3px solid #38BDF8;
+  outline-offset: 2px;
+}
+
+.svg-caption {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 6px 0 0 0;
+}
+
+/* Specificaties */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 7px;
+  margin: 8px 0 0 0;
+}
+
+.spec-tile {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+.spec-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.spec-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Controls */
+.control-group {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-bottom: 9px;
+  background: #FAFBFD;
+}
+
+.control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.stepper-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.stepper-row input[type="range"] {
+  flex: 1;
+  min-width: 90px;
+  accent-color: var(--tech-steel);
+  height: 28px;
+  cursor: pointer;
+}
+
+/* Directe diagnose-feedbackbalk (prominent boven werkplek) */
+.feedback-box {
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fb-ok { background: var(--tech-ok-bg); border-color: #86EFAC; color: #14532D; }
+.fb-warn { background: var(--tech-warn-bg); border-color: #FCD34D; color: #78350F; }
+.fb-danger {
+  background: var(--tech-danger-bg);
+  border-color: #FCA5A5;
+  color: #7F1D1D;
+  border-left: 5px solid var(--tech-danger);
+}
+.fb-info { background: var(--tech-info-bg); border-color: #93C5FD; color: #1E3A8A; }
+
+.fb-head {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hint-box {
+  background: #FFFFFF;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+/* Choice cards */
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 9px 11px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.choice-btn:hover:not(:disabled) {
+  background: #F1F5F9;
+  border-color: var(--tech-steel);
+}
+
+.choice-btn.selected {
+  border: 2px solid var(--tech-info);
+  background: var(--tech-info-bg);
+  font-weight: 600;
+}
+
+/* Help drawer */
+.help-panel {
+  background: #FFFFFF;
+  border: 2px solid var(--tech-steel);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  box-shadow: var(--shadow);
+  margin-bottom: 10px;
+}
+
+.help-panel[hidden] { display: none !important; }
+
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.help-col h4 { margin: 0 0 5px 0; font-size: 13.5px; color: var(--text-main); }
+.help-col ul, .help-col ol { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text-muted); }
+.help-col li { margin-bottom: 3px; }
+
+/* Sample cards */
+.sample-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.sample-card {
+  border: 2px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 6px;
+  background: #FFFFFF;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+}
+
+.sample-card.active { border-color: var(--tech-info); background: var(--tech-info-bg); }
+.sample-card.judged-ok { border-color: var(--tech-ok); }
+.sample-card.judged-rej { border-color: var(--tech-danger); }
+
+/* Schedule compact list (sync met klikbare SVG tijdlijn) */
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.sched-item {
+  border: 1px solid var(--border-strong);
+  border-left: 5px solid var(--tech-steel);
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sched-item[draggable="true"] { cursor: grab; }
+.sched-item.dragging { opacity: 0.5; }
+.sched-item.selected-swap { outline: 2px solid var(--tech-info); background: var(--tech-info-bg); }
+.sched-item.type-maint { border-left-color: var(--tech-warn); background: #FFFDF5; }
+.sched-item.type-rush { border-left-color: var(--tech-info); }
+.sched-item.type-change { border-left-color: #64748B; }
+.sched-item.conflict { border-color: var(--tech-danger); background: var(--tech-danger-bg); }
+
+.sched-info { flex: 1; min-width: 150px; }
+.sched-title { font-weight: 700; font-size: 13.5px; }
+.sched-meta { font-size: 11.5px; color: var(--text-muted); }
+.sched-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+
+/* Praktijkproef tabs & optionele proefpoging banner */
+.mission-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 7px;
+}
+
+.mission-tab {
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: left;
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 44px;
+}
+
+.mission-tab.active { border: 2px solid var(--brand-orange); background: var(--brand-orange-soft); }
+.mission-tab.done { border-color: var(--tech-ok); background: var(--tech-ok-bg); }
+
+.practice-banner {
+  background: #EFF6FF;
+  border: 2px solid var(--tech-info);
+  border-radius: 8px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #1E3A8A;
+  font-size: 13px;
+}
+
+/* Oefencertificaat */
+.certificate-card {
+  background: #FFFFFF;
+  border: 3px solid var(--brand-orange);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-top: 10px;
+}
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.cert-logo { height: 52px; width: auto; display: block; }
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.cert-field {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+
+.cert-name-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 7px 9px;
+  background: #FFFFFF;
+  min-height: 44px;
+}
+
+.print-only-name {
+  display: none;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Footer */
+.site-footer {
+  max-width: 1200px;
+  margin: 14px auto 20px;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Embed / iframe modus */
+body.is-embed .site-footer,
+body.is-embed .embed-hide { display: none !important; }
+body.is-embed .main-wrap { padding: 8px 10px; }
+body.is-embed .header-inner { padding: 6px 10px; }
+body.is-embed .college-logo { height: 36px; }
+
+/* Print / PDF */
+@media print {
+  body { background: #FFFFFF !important; }
+  .site-header, .site-footer, .no-print, .compact-top, .hud-bar,
+  .mission-steps, .workplace-grid, .help-panel, .menu-panorama, .menu-grid, .practice-banner {
+    display: none !important;
+  }
+  .main-wrap { max-width: 100%; padding: 0; margin: 0; }
+  .certificate-card {
+    display: block !important;
+    box-shadow: none !important;
+    border: 3px solid #D84000 !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cert-name-input { display: none !important; }
+  .print-only-name { display: block !important; }
+}
+
+/* Functionele animaties */
+@keyframes boxRollIn {
+  0% { transform: translateX(-95px); opacity: 0.25; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.anim-box-in {
+  animation: boxRollIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes boxPopIn {
+  0% { transform: translateY(-8px); opacity: 0.3; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.anim-box-pop {
+  animation: boxPopIn 0.35s ease-out forwards;
+}
+
+@keyframes rollerSlide {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -24; }
+}
+
+.anim-belt {
+  animation: rollerSlide 0.85s linear infinite;
+}
+
+@keyframes pulseAlert {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.anim-alert {
+  animation: pulseAlert 0.95s ease-in-out infinite;
+}
+
+  </style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <div id="pageMount"></div>
+  <script>
+    window.FlevoLogoDataUrl = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKoAAABMCAIAAAByCbtKAAAKsElEQVR4Xu2bC1TN2R7HrXGFXkiNmIRkeky4C2PGeCeMzKSHjGpM3ctVbqEoKkyWyOvIaKgIuTMTCamkWwZxU5LLpAenVEoP6VSnhx6n17m79vK32/t/8q+blfHf3/VZ/7X/v/37/fb57+85/3OOk35SHkg4rx+FlX74Vn2IIi+bAqH28xpqP6+h9vMaaj+vofbzGmo/r6H28xpqP6+h9vMaaj+vofbzGmo/r6H28xpqP6+h9vMaaj+vofbzGmo/r6H28xpqP6/pA/ufpiQIrBZm3YrCJ96ZyMumQHrH/oYn955vnPvSbz0aVJJXGfDR4JEjxqBBoJgddnHb7RJ9HLB41xKd/vG5i2FlmC8+wUHkZVMgnOwXBXlgZVlGA+AU2RHGf9y2U1FOsUywbq/xdLmPBoNIxOUrcTeSz4aEZR5Y13Q3QnL7PNNflrK/GUr2Z2ipqcALZIispUB6aL+ww2YyCONAQ5VUjadNqQ5wqb8gAPeA5PNHUx4KRaLq6jJRY/RxSeyZprtRfzx41GkZRJL8x2RnVvBKNpFVFAin7SPtB69+shcE5J886g8sHzRA8YXvuuzdqzVHjtWfYPDwYXpBfrGTw0bn70waogKqCwtEL0TpaU/wxaTSppJcsq0spG2teD0hsooC6aH9XXDKap75X/XBqx88A8J9XMLtl2bcikl9mKauNho+J8BRddjIF8WikmJRtQi/gVdfDyF7yqK5vAQrZxVZiNL6qor1FAwATaX56Cx4xwHBxtw0sg9TQsaZWXiUFDwhZ/uE3rR/WIflvgeOxP6euGiBMRjL9ZefPnWG41rHEaoaw4eqD+wvn+Vll7Hj+/Y0v1+UFVQCHSywtci2ssAKuxBZi4J61lorRu0nBxWhB8FAUvQUs7m5shRNA6foLNrng7KfyVllOBuY+tDD6pTVXMEmJ2C8prrmaHXNqfqTE8JDfrB3G/gXRRO9cVX+zvm77EAmvD2MVFH3WTr9W52xSTHhUtk+vXkoUmnjswwQKT1kjwa7FtkQhbE/e4lip6dC5wE4tojLmKqWKlFjXjraBO0JYW3I2P/yiBM6m2Mxqn0KeWKB5cC4MSeV7Nxb/F/2oznFzwvn62iDj3VlfptOWBvOn2VYE7RFEncmaZOl+4qleafd7h9wnDJBT3zM2Wat2yRVteUG40O+ny+59kvT3cibG81OfjdHKsMndJWeieyJwrjCDJg4pFlUhMaxQnJMBtHO7R4XPMmz0Yan8CnCklwrrr0TIey4r4iCPMnmvQKnzWW1H0+SSmNj4+vigtO8bbODdgXs35/j794QcTTvzL4NcyYDj+tDff690XywnBK4MehpaqVGBdfFX2hKuFh/6bDDVwZuhlOkbD7ha/RIZFsUuN31GYniqEDmlByAY4m3NVMFxl3bX5sY2fA4GesAj8D+1tfPLQhIJpdDwZr3Fpz2l6P9WTkFeQUvHkSHHHT5Z25KYmZ89CqTb83MrDPTHgP7JTdC7l0JzRY+3WppPHG87op5s+4e8bzqaPLY2668uBCU1/33dy6r9EBkWxRsczEbmEGRxzdoJlmF5jMWosnMEdhfdfUkeH1jHbDkvB900YR3Aaf9Zb354ElSaeqjzIM+vlZmFuAlvn6Fqfaw4TrjdL289rS0tIrux9854FxRUbty8gRw2xeYzdRXGxEb/FN6bJjCQOWsrFxQXrzTElui0G0xvkaPRD54FNJIZsAAI+BuzETqHlwn+2D5zCn8lADjra/f+5nZlz9vBKfgK4ascmyhXoTFRVIcX/3XbqTciU8Y+4mWwMnW3dY6ysNWTWUU+Hg/RE4h5mqcjZUdMB7gYTTVz2zmRBUV/VEa4NOfQBB4xP9cRHR8qWAttgR4+uNr9Ejkg3+fead+Y7C4SIrLq9/D3uGS95b7t+J/PeDlaraoYN+aMj93DfUxhvOXbHHdLsoTirPTn14KbIgObIg41pQYcWadqe3cL5ZbWG/3OrjN0/tC1C0pm0/YKj0T2fY9hHmtl/isImffEZz2962vfi0N7WhHk8hNVuJAN48lM9zNF0punq0L/7ni+K5JBp+HbndM3LwcfNMLP7JbkhwtfpRYfzPUzXimmryy+bSJh01n2M8wkOuvcCLwRNer9FhkWwqE0/6+1f7R6mNjdjol7bFvuORbFLw1wXNlpmBz8iFX8N6v8cn4JLcVNUGuVxyXgVu9gYqKie44dXllZTkF0zmz/FfOC7MzinFZDqaU5FXIVbCFeiayJwXCaXPfaj/Q/chzDYkR5ae2SWoqCwI3392z+tGuv6+xd1EdpPSx8jA9dQ3wfQ8wWVXV9DPt+V/MAH5fvPKfk0H/OmRv5bXcSGXIiGyhkFyFXKto2zIQybHUQINdi2xIgeAusoqL/UAV5TUSSfOzvEIPi0WWC43Uho8CHht9+RU4AoYoqnp47h6j+Sk8Bfjs9YuITb6RkBEdl8Q0IReSBXiPRBbvSmQtBcLiIimO9he9qAT2l1fUhobFuu8NPLbdtS78J80Ro2d/ORfc2MdoTgCWFwTvPmmzwNLCykDHwMrSBnzsv347LTUjn2kieS7zHkDyKvkqsr5MkYUUCIuLpDjaD/SitDLyWkra42fHHVYUnvOtvXjsH3On2XvsB8Z/PHzUZ1q62T5rxEEex1fOU5Iftt1zZ9il2Lj4P7AmbZIGcjlZcPmjD7KKAmF3ERN3+4G2Hjod8VtIpNMycea9ql99dweEXrhy29Tc5lLEtYCA05fXmTdcPFx1bIPCoCGmi5feSUqrqa7FW3SIXJEVvIxNZBWJtK2NTCYjHxictq9b9gOFuf/tlpdt+Vnvs252WYXlgKT7mU9yix0dXcG7wPoF0ydp6w0fqr7D2Rmv7KyCDXPIdbk8AExkLQlrMhn5wOjGJnZLxWlJcQH7mptbnPcd3yI4FRgWU1r5KkOYr6+lo6Olpzv208VzDPGat6n8N5/GnFQ8ykHkZZMwyehP9dzL/6S8K/vfK5GXjcGkYflYnFFV7Blm3PzyOUgo9e30h8t5tvpYFTjNNlbCIn0OfmG9KGHH9cMjR3FM5pjGiLxsDCYNy8fi4stHi7Ytg+NCt8VVMaewBNaqdrW2yMrpW7q3j92SOMJf2k2rOCZzTGNEXjZKW3MTyJEUPYWnaAkzZg2SCaiwTFk5fQvLY+pComAvcHyVEgtPs4zkmHhj7qPnLm/ezkGkLNBN2nkXineugFNMDjiWeFs/Wz2ZycEGIEccFVhz4xwTh//qB085irxsFDy7Q+gUOpA1RoNYZ1mn7wPsFy9Lwo5rgEcyUrjlayYO1CIuwxKA2lqa4Tj7awU03nVnbBZN4yIhcdkMzPsxE2mtb/8i2tZYTy4HE1jHcNAu5AskM0CT21NamrGpvqJ7+wj/j5XwtRnwp0km0q7XFy8l7IfkO3zOnKKF6Ck4wp+YyTiazF3M6iQwoeK8gAyyDt46JiNkZzLeV3RvH6Wd96Jgw2x4ygRl2Z+1aBBcD04J2/+wdSQzBjTmpTPJ4JhrNQ7tDI+tddUw+c1y3MRUUTC6t49/UpGXTYFQ+3kNtZ/XUPt5DbWf11D7eQ21n9dQ+3kNtZ/XUPt5DbWf11D7eQ21n9dQ+3kNtZ/XUPt5DbWf11D7eQ21n9dQ+3kNtZ/XUPt5DbWf11D7ec3/ABR5aPZtAaoTAAAAAElFTkSuQmCC";
+  </script>
+  <script>
+/* FlevoPak-4 v3.0 Gedeelde Engine & Hoogdetail Anti-Gok Werkplek-SVG's (KD 23305 – MBO College Almere) */
+(function (global) {
+  'use strict';
+
+  const PROFILES = {
+    P1: {
+      code: 'P1', crebo: '25761', niveau: 'Niveau 2', naam: 'Procesoperator A', type: 'proces', level: 'A',
+      kort: 'Proces A (25761 · niv. 2)',
+      samenvatting: 'Bewaakt geautomatiseerd deelproces via parameters/trend; kleine bijstelling binnen kader, bij grotere afwijking tijdig signaleren en melden.'
+    },
+    P2: {
+      code: 'P2', crebo: '25759', niveau: 'Niveau 2', naam: 'Mechanisch operator A', type: 'mechanisch', level: 'A',
+      kort: 'Mechanisch A (25759 · niv. 2)',
+      samenvatting: 'Bouwt mechanisch op/om (passing), controleert proefdoos op producteigenschappen en meldt/escaleert afwijkingen tijdig.'
+    },
+    P3: {
+      code: 'P3', crebo: '25762', niveau: 'Niveau 3', naam: 'Procesoperator B', type: 'proces', level: 'B',
+      kort: 'Proces B (25762 · niv. 3)',
+      samenvatting: 'Analyseert trends en keten, regelt zelfstandig bij met bevestigingsmeting, optimaliseert energiezuinig én bewaakt/herstelt planning.'
+    },
+    P4: {
+      code: 'P4', crebo: '25760', niveau: 'Niveau 3', naam: 'Mechanisch operator B', type: 'mechanisch', level: 'B',
+      kort: 'Mechanisch B (25760 · niv. 3)',
+      samenvatting: 'Stelt zelfstandig mechanische passing af, zet bij herhaalde productafwijking lijn veilig stil om zelf mechanisch te corrigeren én bewaakt/herstelt planning.'
+    }
+  };
+
+  const Sound = {
+    enabled: true,
+    ctx: null,
+    _getCtx() {
+      if (!this.enabled) return null;
+      try {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          this.ctx = new AC();
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return this.ctx;
+      } catch (e) { return null; }
+    },
+    play(type) {
+      const ctx = this._getCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.14);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (type === 'warn') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(310, now);
+          osc.frequency.setValueAtTime(240, now + 0.09);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.24);
+        } else if (type === 'danger') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(195, now);
+          osc.frequency.setValueAtTime(148, now + 0.12);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+          osc.start(now); osc.stop(now + 0.32);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+          osc.start(now); osc.stop(now + 0.06);
+        }
+      } catch (e) {}
+    }
+  };
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function detectEmbed() {
+    let inFrame = false;
+    try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+    const params = new URLSearchParams(window.location.search);
+    const isEmbed = inFrame || params.get('embed') === 'true';
+    if (isEmbed) document.body.classList.add('is-embed');
+    return isEmbed;
+  }
+
+  const SVG_DEFS = `
+    <defs>
+      <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F1F5F9"/>
+        <stop offset="45%" stop-color="#CBD5E1"/>
+        <stop offset="100%" stop-color="#94A3B8"/>
+      </linearGradient>
+      <linearGradient id="gSteelDark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#475569"/>
+        <stop offset="50%" stop-color="#334155"/>
+        <stop offset="100%" stop-color="#1E293B"/>
+      </linearGradient>
+      <linearGradient id="gHmi" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#223D54"/>
+        <stop offset="100%" stop-color="#0F2130"/>
+      </linearGradient>
+      <linearGradient id="gKraftTop" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E5BC8E"/>
+        <stop offset="100%" stop-color="#CC9966"/>
+      </linearGradient>
+      <linearGradient id="gKraftFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D4A373"/>
+        <stop offset="100%" stop-color="#B77E49"/>
+      </linearGradient>
+      <linearGradient id="gKraftSide" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#A66E38"/>
+        <stop offset="100%" stop-color="#875425"/>
+      </linearGradient>
+      <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.10"/>
+      </linearGradient>
+      <pattern id="pHazard" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="7" height="14" fill="#F59E0B"/>
+        <rect x="7" width="7" height="14" fill="#1E293B"/>
+      </pattern>
+      <pattern id="pFloor" width="28" height="28" patternUnits="userSpaceOnUse">
+        <rect width="28" height="28" fill="#1A3244"/>
+        <path d="M28 0H0V28" fill="none" stroke="#28475E" stroke-width="0.9"/>
+      </pattern>
+      <filter id="fSh" x="-10%" y="-10%" width="125%" height="130%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#091520" flood-opacity="0.32"/>
+      </filter>
+    </defs>
+  `;
+
+  function svgScrew(x, y) {
+    return `<circle cx="${x}" cy="${y}" r="4.2" fill="url(#gSteel)" stroke="#475569" stroke-width="1"/><line x1="${x - 2.4}" y1="${y + 1.5}" x2="${x + 2.4}" y2="${y - 1.5}" stroke="#475569" stroke-width="1.2"/>`;
+  }
+
+  function svgLcd(x, y, w, h, valText, size) {
+    const fs = size || 17;
+    return `
+      <g transform="translate(${x},${y})">
+        <rect width="${w}" height="${h}" rx="5" fill="#0B1924" stroke="#475569" stroke-width="1"/>
+        <rect x="3" y="3" width="${w - 6}" height="${h - 6}" rx="3.5" fill="#C7DABD"/>
+        <text x="${w / 2}" y="${h / 2 + fs * 0.36}" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="${fs}" font-weight="700" fill="#182C22">${esc(valText)}</text>
+      </g>
+    `;
+  }
+
+  /* Realistische kartonnen doos — showBadge=false voorkomt verklappende ✓ / ! vóór meting! */
+  function svgCardboardBox(defect, labelText, x, y, scale, showBadge) {
+    const s = scale || 1;
+    const drawBadge = showBadge !== false;
+    const isSkew = defect === 'skewed';
+    const isPinch = defect === 'pinched' || defect === 'crushed';
+    const isLoose = defect === 'loose_flap';
+    const isDent = defect === 'dented_pick';
+    const isLabel = defect === 'crooked_label';
+    const isOk = defect === 'ok';
+
+    const bodyTransform = isSkew ? 'skewX(-11) translate(9, 0)' : (isPinch ? 'scale(0.86, 1.05) translate(10, -2)' : '');
+
+    let defectOverlay = '';
+    if (isPinch) {
+      defectOverlay = `
+        <path d="M19,37 L30,54 L20,73 M91,37 L80,54 L90,73" stroke="#7F1D1D" stroke-width="2.4" fill="none" stroke-dasharray="4 2"/>
+        <path d="M22,25 Q55,36 88,25" stroke="#7F1D1D" stroke-width="2" fill="none"/>
+      `;
+    } else if (isLoose) {
+      defectOverlay = `
+        <polygon points="16,32 54,11 54,27 24,38" fill="#ECC79E" stroke="#6B4423" stroke-width="1.5"/>
+        <polygon points="94,32 56,11 56,27 86,38" fill="#DFB081" stroke="#6B4423" stroke-width="1.5"/>
+        <path d="M36,24 Q55,15 74,24" stroke="#FBBF24" stroke-width="2.4" stroke-dasharray="3 3" fill="none"/>
+      `;
+    } else if (isDent) {
+      defectOverlay = `
+        <ellipse cx="46" cy="29" rx="13" ry="6.5" fill="#8C5B2D" opacity="0.78" stroke="#7F1D1D" stroke-width="1.5"/>
+        <path d="M36,26 L56,32 M39,33 L53,25" stroke="#B91C1C" stroke-width="1.8"/>
+      `;
+    } else if (isSkew) {
+      defectOverlay = `<line x1="16" y1="26" x2="16" y2="88" stroke="#9A5B00" stroke-width="1.6" stroke-dasharray="3 2"/>`;
+    }
+
+    const labelRot = isLabel ? 'rotate(-15 55 60)' : '';
+    let badge = '';
+    if (drawBadge) {
+      badge = isOk
+        ? `<circle cx="98" cy="18" r="10.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1.8"/><text x="98" y="22.5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">✓</text>`
+        : (defect && defect !== 'waiting'
+          ? `<circle cx="98" cy="18" r="10.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.8"/><text x="98" y="22.5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">!</text>`
+          : '');
+    }
+
+    return `
+      <g transform="translate(${x},${y}) scale(${s})" filter="url(#fSh)">
+        <g transform="${bodyTransform}">
+          <ellipse cx="56" cy="91" rx="45" ry="6.5" fill="#0B1924" opacity="0.28"/>
+          <polygon points="94,32 109,23 109,75 94,86" fill="url(#gKraftSide)" stroke="#5A371A" stroke-width="1.4"/>
+          <rect x="16" y="32" width="78" height="54" rx="2" fill="url(#gKraftFront)" stroke="#5A371A" stroke-width="1.5"/>
+          <polygon points="16,32 31,21 109,21 94,32" fill="url(#gKraftTop)" stroke="#5A371A" stroke-width="1.4"/>
+          <line x1="23" y1="26.5" x2="101" y2="26.5" stroke="${isLoose ? '#B91C1C' : '#5A371A'}" stroke-width="${isLoose ? '2.2' : '1.6'}" ${isLoose ? 'stroke-dasharray="4 3"' : ''}/>
+          <g transform="${labelRot}">
+            <rect x="31" y="46" width="48" height="28" rx="2.5" fill="#FFFFFF" stroke="${isLabel && drawBadge ? '#B91C1C' : '#475569'}" stroke-width="1.2"/>
+            <rect x="35" y="50" width="2" height="10" fill="#1E293B"/><rect x="39" y="50" width="1.2" height="10" fill="#1E293B"/>
+            <rect x="42" y="50" width="2.4" height="10" fill="#1E293B"/><rect x="46" y="50" width="1.2" height="10" fill="#1E293B"/>
+            <rect x="49" y="50" width="2" height="10" fill="#1E293B"/><rect x="53" y="50" width="1.5" height="10" fill="#1E293B"/>
+            <rect x="58" y="51" width="17" height="3" fill="#64748B"/><rect x="58" y="56" width="13" height="2.5" fill="#94A3B8"/>
+            <text x="55" y="71" text-anchor="middle" font-size="8" font-weight="800" fill="#1E293B">${esc(labelText || 'FP-4')}</text>
+          </g>
+          ${defectOverlay}
+        </g>
+        ${badge}
+      </g>
+    `;
+  }
+
+  /* 0. Interactief SVG Fabriekspanorama met rol-voortgangsbadges (A/B) */
+  function svgMenuPanorama(completedMap, roleHistoryMap) {
+    const stations = [
+      { id: 'oef1', nr: '01', label: 'Omstellen', sub: 'Passing & kap', x: 34 },
+      { id: 'oef2', nr: '02', label: 'Trend HMI', sub: 'Lijm & vacuüm', x: 182 },
+      { id: 'oef3', nr: '03', label: 'Keurtafel', sub: 'Schuifmaat', x: 330 },
+      { id: 'oef4', nr: '04', label: 'Planbord', sub: 'Order & buffer', x: 478 },
+      { id: 'exam', nr: 'PROEF', label: 'Einddienst', sub: 'Certificaat ≥80%', x: 626 }
+    ];
+
+    const rollers = [];
+    for (let rx = 28; rx <= 730; rx += 20) {
+      rollers.push(`<rect x="${rx}" y="76" width="7" height="38" rx="2" fill="#475569"/>`);
+    }
+
+    const nodes = stations.map((st) => {
+      const done = Boolean(completedMap && completedMap[st.id]);
+      const rolesDone = (roleHistoryMap && roleHistoryMap[st.id]) || [];
+      const isExam = st.id === 'exam';
+      const fillTop = done ? '#15803D' : (isExam ? '#D84000' : '#1D4ED8');
+      const roleTag = rolesDone.length > 0
+        ? `<rect x="68" y="8" width="52" height="20" rx="5" fill="#14532D"/><text x="94" y="21.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#86EFAC">${esc(rolesDone.slice(0, 2).join('·'))}</text>`
+        : '';
+      return `
+        <g class="svg-hit" role="button" tabindex="0" data-pano-open="${st.id}" aria-label="Open ${st.label}: ${st.sub}" transform="translate(${st.x}, 24)">
+          <rect width="128" height="106" rx="10" fill="url(#gHmi)" stroke="${done ? '#4ADE80' : (isExam ? '#FB923C' : '#38BDF8')}" stroke-width="${isExam ? '2.2' : '1.4'}" filter="url(#fSh)"/>
+          <rect x="8" y="8" width="54" height="20" rx="5" fill="${fillTop}"/>
+          <text x="35" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">${done ? '✓ ' : ''}${st.nr}</text>
+          ${roleTag}
+          <text x="10" y="50" font-size="13.5" font-weight="700" fill="#FFFFFF">${st.label}</text>
+          <text x="10" y="67" font-size="10.5" fill="#94A3B8">${st.sub}</text>
+          <rect x="10" y="78" width="108" height="20" rx="5" fill="${isExam ? '#D84000' : '#24455E'}"/>
+          <text x="64" y="91.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">${done ? 'Opnieuw →' : 'Start →'}</text>
+        </g>
+      `;
+    }).join('');
+
+    return `
+      <svg viewBox="0 0 788 154" role="group" aria-label="Interactief overzicht van verpakkingslijn FlevoPak-4 met 5 stations">
+        ${SVG_DEFS}
+        <rect width="788" height="154" rx="8" fill="url(#pFloor)"/>
+        <rect x="12" y="138" width="764" height="8" rx="3" fill="url(#pHazard)" opacity="0.85"/>
+        <rect x="16" y="72" width="756" height="46" rx="6" fill="#1E293B" stroke="#334155"/>
+        ${rollers.join('')}
+        <line x1="22" y1="95" x2="766" y2="95" stroke="#38BDF8" stroke-width="2" stroke-dasharray="10 14" class="anim-belt" opacity="0.55"/>
+        ${nodes}
+      </svg>
+    `;
+  }
+
+  /* 1. FlevoPak-4 Lijn met NEUTRALE LED's vóór testdoos (anti-gokken!) + meedraaiende handwielen */
+  function svgLinePassing(cfg) {
+    const {
+      guardClosed = false,
+      railWidth = 240,
+      targetWidth = 240,
+      tol = 3,
+      speed = 24,
+      maxSpeed = 28,
+      glueTemp = 145,
+      glueMin = 141,
+      glueMax = 149,
+      boxState = 'waiting',
+      boxNumber = 0,
+      dangerBlocked = false,
+      tested = false, // Alleen TRUE nadat de huidige instelling echt met een proefdoos is getest!
+      guardActionAttr = 'data-svg-guard="1"'
+    } = cfg;
+
+    const clampedRail = Math.max(180, Math.min(310, railWidth));
+    const halfGap = 24 + ((clampedRail - 180) / 130) * 30;
+    const topRailY = 142 - halfGap;
+    const botRailY = 142 + halfGap;
+    const targetHalf = 24 + ((Math.max(180, Math.min(310, targetWidth)) - 180) / 130) * 30;
+    const boxHalfH = targetHalf - 2;
+    const clearance = railWidth - targetWidth;
+    const passOk = Math.abs(clearance) <= tol;
+    const speedOk = speed <= maxSpeed && speed >= 10;
+    const glueOk = glueTemp >= glueMin && glueTemp <= glueMax;
+
+    // Anti-gokken: LED's blijven neutraal (#64748B) zolang de nieuwe stand niet getest is met een proefdoos!
+    const ledPass = !tested ? '#64748B' : (passOk ? '#22C55E' : '#EF4444');
+    const ledSpeed = !tested ? '#64748B' : (speedOk ? '#22C55E' : '#EF4444');
+    const ledGlue = !tested ? '#64748B' : (glueOk ? '#22C55E' : '#EF4444');
+
+    // Handwiel-draaistand (visuele spaak beweegt bij elke mm-verstelling)
+    const spokeShift = ((railWidth % 12) - 6);
+
+    const rollers = [];
+    for (let rx = 34; rx <= 376; rx += 20) {
+      rollers.push(`<rect x="${rx}" y="86" width="8" height="112" rx="3" fill="url(#gSteel)" stroke="#64748B" stroke-width="0.8"/>`);
+    }
+
+    let boxX = 54, boxTransform = '', animClass = '';
+    if (boxState === 'ok') { boxX = 288; animClass = 'anim-box-in'; }
+    else if (boxState === 'pinched') { boxX = 166; boxTransform = 'scale(1, 0.84) translate(0, 22)'; animClass = 'anim-box-in'; }
+    else if (boxState === 'skewed') { boxX = 262; boxTransform = `rotate(-11 ${boxX + 30} 142)`; animClass = 'anim-box-in'; }
+    else if (boxState === 'loose_flap') { boxX = 288; animClass = 'anim-box-in'; }
+
+    const calloutTitle = !tested ? 'Nog niet getest'
+      : (boxState === 'ok' ? 'Proefdoos #' + boxNumber + ': OK'
+        : (boxState === 'pinched' ? 'GEKNELD (te krap)'
+          : (boxState === 'skewed' ? 'SCHEEF (te ruim)' : 'KLEP LOS (proces)')));
+    const calloutCol = !tested ? '#475569' : (boxState === 'ok' ? '#15803D' : '#B91C1C');
+
+    const guardSvg = guardClosed
+      ? `<g class="svg-hit" role="button" tabindex="0" ${guardActionAttr} aria-label="Veiligheidskap is dicht. Klik om te openen voor mechanisch omstellen.">
+           <rect x="132" y="72" width="150" height="140" rx="8" fill="url(#gGlass)" stroke="#22C55E" stroke-width="2.5"/>
+           <rect x="150" y="42" width="114" height="24" rx="6" fill="#15803D" stroke="#86EFAC" stroke-width="1.2"/>
+           <text x="207" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">🔒 KAP DICHT</text>
+         </g>`
+      : `<g class="svg-hit" role="button" tabindex="0" ${guardActionAttr} aria-label="Veiligheidskap staat open. Klik om kap te sluiten en vergrendelen.">
+           <rect x="132" y="72" width="150" height="140" rx="8" fill="rgba(185, 28, 28, 0.08)" stroke="#EF4444" stroke-width="2.2" stroke-dasharray="6 4"/>
+           <rect x="128" y="38" width="158" height="28" rx="6" fill="#B91C1C" stroke="#FCA5A5" stroke-width="1.5" class="${dangerBlocked ? 'anim-alert' : ''}"/>
+           <text x="207" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">⚠ KAP OPEN (klik dicht)</text>
+         </g>`;
+
+    return `
+      <svg viewBox="0 0 600 288" role="group" aria-label="FlevoPak-4 dozenvouwer met klikbare veiligheidskap, stalen spindels en proefdoos">
+        ${SVG_DEFS}
+        <rect width="600" height="288" rx="8" fill="url(#pFloor)"/>
+        <rect x="12" y="274" width="576" height="6" rx="2" fill="url(#pHazard)" opacity="0.8"/>
+
+        <rect x="12" y="10" width="392" height="256" rx="10" fill="url(#gHmi)" stroke="#335570" stroke-width="1.5" filter="url(#fSh)"/>
+        <text x="24" y="28" font-size="11.5" font-weight="700" fill="#E2E8F0">FlevoPak-4 · Bovenaanzicht (klik kap open/dicht)</text>
+        ${svgScrew(390, 22)}
+
+        <rect x="24" y="80" width="366" height="124" rx="7" fill="url(#gSteelDark)" stroke="#64748B" stroke-width="1.4"/>
+        ${rollers.join('')}
+        <line x1="32" y1="142" x2="380" y2="142" stroke="#38BDF8" stroke-width="2" stroke-dasharray="10 14" class="${guardClosed && tested ? 'anim-belt' : ''}" opacity="0.45"/>
+
+        <!-- Mechanische spindels + draaiende handwielen -->
+        <rect x="164" y="70" width="8" height="${Math.max(4, topRailY - 76).toFixed(1)}" fill="url(#gSteel)"/>
+        <rect x="246" y="70" width="8" height="${Math.max(4, topRailY - 76).toFixed(1)}" fill="url(#gSteel)"/>
+        <rect x="164" y="${(botRailY + 8).toFixed(1)}" width="8" height="${Math.max(4, 214 - botRailY - 8).toFixed(1)}" fill="url(#gSteel)"/>
+        <rect x="246" y="${(botRailY + 8).toFixed(1)}" width="8" height="${Math.max(4, 214 - botRailY - 8).toFixed(1)}" fill="url(#gSteel)"/>
+        <rect x="156" y="67" width="24" height="6" rx="2" fill="#F59E0B"/><rect x="${166 + spokeShift * 0.6}" y="66" width="4" height="8" fill="#1E293B"/>
+        <rect x="238" y="67" width="24" height="6" rx="2" fill="#F59E0B"/><rect x="${248 + spokeShift * 0.6}" y="66" width="4" height="8" fill="#1E293B"/>
+        <rect x="156" y="211" width="24" height="6" rx="2" fill="#F59E0B"/><rect x="${166 - spokeShift * 0.6}" y="210" width="4" height="8" fill="#1E293B"/>
+        <rect x="238" y="211" width="24" height="6" rx="2" fill="#F59E0B"/><rect x="${248 - spokeShift * 0.6}" y="210" width="4" height="8" fill="#1E293B"/>
+
+        <!-- Stalen geleiderails -->
+        <rect x="118" y="${(topRailY - 9).toFixed(1)}" width="176" height="9" rx="2" fill="url(#gSteel)" stroke="#0F172A" stroke-width="1.2"/>
+        <rect x="118" y="${botRailY.toFixed(1)}" width="176" height="9" rx="2" fill="url(#gSteel)" stroke="#0F172A" stroke-width="1.2"/>
+
+        <!-- Lijmkop & sensor (LED alleen gekleurd na testdoos!) -->
+        <rect x="258" y="118" width="22" height="48" rx="4" fill="#0F172A" stroke="#64748B" stroke-width="1.2"/>
+        <circle cx="269" cy="136" r="5.5" fill="${ledGlue}"/>
+        <text x="269" y="159" text-anchor="middle" font-size="7.5" font-weight="800" fill="#CBD5E1">LIJM</text>
+
+        <!-- Doos op de transportband -->
+        <g class="${tested ? animClass : ''}" transform="${tested ? boxTransform : ''}">
+          <rect x="${tested ? boxX : 54}" y="${(142 - boxHalfH).toFixed(1)}" width="62" height="${(boxHalfH * 2).toFixed(1)}" rx="3" fill="url(#gKraftFront)" stroke="#5A371A" stroke-width="2"/>
+          <line x1="${tested ? boxX : 54}" y1="142" x2="${(tested ? boxX : 54) + 62}" y2="142" stroke="${tested && boxState === 'loose_flap' ? '#EF4444' : '#5A371A'}" stroke-width="1.6"/>
+          <rect x="${(tested ? boxX : 54) + 14}" y="130" width="34" height="24" rx="2" fill="#FFFFFF" stroke="#475569"/>
+          <text x="${(tested ? boxX : 54) + 31}" y="145" text-anchor="middle" font-size="9" font-weight="800" fill="#1E293B">${boxNumber > 0 ? '#' + boxNumber : 'PROEF'}</text>
+        </g>
+
+        ${guardSvg}
+
+        <!-- LCD-uitleesbalk met neutrale LED's vóór testdoos -->
+        ${svgLcd(24, 224, 114, 32, railWidth + ' mm', 13)}
+        ${svgLcd(148, 224, 114, 32, speed + ' d/m', 13)}
+        ${svgLcd(272, 224, 118, 32, glueTemp + ' °C', 13)}
+        <circle cx="33" cy="233" r="3.5" fill="${ledPass}" data-led="pass"/>
+        <circle cx="157" cy="233" r="3.5" fill="${ledSpeed}" data-led="speed"/>
+        <circle cx="281" cy="233" r="3.5" fill="${ledGlue}" data-led="glue"/>
+
+        <!-- Rechter paneel: Uitvergroot fysiek doosresultaat -->
+        <rect x="414" y="10" width="174" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#fSh)"/>
+        <rect x="414" y="10" width="174" height="30" rx="9" fill="#1E3346"/>
+        <text x="501" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">DETAIL · PROEFDOOS</text>
+
+        <g class="${tested ? 'anim-box-pop' : ''}">
+          ${svgCardboardBox(tested ? boxState : '', boxNumber > 0 ? '#' + boxNumber : 'PROEF', 438, 60, 1.08, tested)}
+        </g>
+
+        <rect x="424" y="176" width="154" height="34" rx="7" fill="${calloutCol}"/>
+        <text x="501" y="197" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">${esc(calloutTitle)}</text>
+        <text x="501" y="228" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">
+          ${tested ? ('Gemeten speling: ' + (clearance >= 0 ? '+' : '') + clearance + ' mm') : 'Test eerst een proefdoos'}
+        </text>
+        <text x="501" y="246" text-anchor="middle" font-size="10" fill="#64748B">LED’s tonen resultaat na test</text>
+      </svg>
+    `;
+  }
+
+  /* 2. HMI Trendmonitor met energie-indicator (Proces B) & directe HMI-knoppen */
+  function svgTrendAndBox(cfg) {
+    const {
+      paramLabel = 'Lijmtemperatuur', unit = '°C', points = [], yMin = 125, yMax = 170,
+      lsl = 142, usl = 154, ecoMin = null, ecoMax = null, showEco = false,
+      boxDefect = 'loose_flap', boxNumber = 1, targetInput = null,
+      energyKwh = null, confirmNeeded = false, stepAttrPrefix = 'data-svg-step'
+    } = cfg;
+
+    const gx = 52, gy = 40, gw = 308, gh = 154;
+    const mapY = (v) => gy + gh - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * gh;
+    const maxPts = Math.max(points.length - 1, 7);
+    const mapX = (i) => gx + (i / maxPts) * gw;
+
+    const yUsl = mapY(usl), yLsl = mapY(lsl);
+    let ecoRect = '';
+    if (showEco && ecoMin != null && ecoMax != null) {
+      const yET = mapY(ecoMax), yEB = mapY(ecoMin);
+      ecoRect = `<rect x="${gx}" y="${yET.toFixed(1)}" width="${gw}" height="${Math.max(3, yEB - yET).toFixed(1)}" fill="rgba(56, 189, 248, 0.22)" stroke="#38BDF8" stroke-dasharray="3 2"/>
+        <text x="${gx + 6}" y="${(yEB - 3).toFixed(1)}" font-size="8.5" font-weight="700" fill="#7DD3FC">Zuinige zone (${ecoMin}–${ecoMax})</text>`;
+    }
+
+    const polyPts = points.map((v, i) => `${mapX(i).toFixed(1)},${mapY(v).toFixed(1)}`).join(' ');
+    const lastVal = points[points.length - 1];
+    const lastInSpec = lastVal >= lsl && lastVal <= usl;
+    const setShow = targetInput != null ? targetInput : lastVal;
+
+    const dots = points.map((v, i) => {
+      const ok = v >= lsl && v <= usl;
+      const isLast = i === points.length - 1;
+      return `<circle cx="${mapX(i).toFixed(1)}" cy="${mapY(v).toFixed(1)}" r="${isLast ? 5.5 : 3.5}" fill="${ok ? '#22C55E' : '#EF4444'}" stroke="#0F2130" stroke-width="1.5"/>`;
+    }).join('');
+
+    const defectLabel = boxDefect === 'ok' ? 'Nieuwe doos #' + boxNumber + ': OK'
+      : (boxDefect === 'loose_flap' ? 'Doos #' + boxNumber + ': klep los' : 'Doos #' + boxNumber + ': deuk / scheef');
+
+    return `
+      <svg viewBox="0 0 600 268" role="group" aria-label="Industriële HMI trendmonitor ${esc(paramLabel)} met directe bedienknoppen en fysieke doosuitvoer">
+        ${SVG_DEFS}
+        <rect width="600" height="268" rx="8" fill="url(#pFloor)"/>
+
+        <rect x="12" y="10" width="386" height="248" rx="10" fill="url(#gHmi)" stroke="#335570" stroke-width="1.5" filter="url(#fSh)"/>
+        <text x="24" y="29" font-size="11.5" font-weight="700" fill="#E2E8F0">HMI · ${esc(paramLabel)} (${esc(unit)})</text>
+        ${svgLcd(284, 14, 102, 24, lastVal + ' ' + unit, 12.5)}
+
+        <rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="4" fill="#0B1924" stroke="#335570"/>
+        <rect x="${gx}" y="${yUsl.toFixed(1)}" width="${gw}" height="${Math.max(2, yLsl - yUsl).toFixed(1)}" fill="rgba(34, 197, 94, 0.16)"/>
+        ${ecoRect}
+        <line x1="${gx}" y1="${yUsl.toFixed(1)}" x2="${gx + gw}" y2="${yUsl.toFixed(1)}" stroke="#EF4444" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <line x1="${gx}" y1="${yLsl.toFixed(1)}" x2="${gx + gw}" y2="${yLsl.toFixed(1)}" stroke="#EF4444" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="${gx - 5}" y="${(yUsl + 4).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="#FCA5A5">${usl}</text>
+        <text x="${gx - 5}" y="${(yLsl + 4).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="#FCA5A5">${lsl}</text>
+        <text x="${gx - 5}" y="${gy + 9}" text-anchor="end" font-size="8.5" fill="#94A3B8">${yMax}</text>
+        <text x="${gx - 5}" y="${gy + gh}" text-anchor="end" font-size="8.5" fill="#94A3B8">${yMin}</text>
+        <polyline fill="none" stroke="#38BDF8" stroke-width="2.5" points="${polyPts}"/>
+        ${dots}
+
+        <text x="24" y="224" font-size="10" font-weight="700" fill="#CBD5E1">HMI-stappen:</text>
+        <g class="svg-hit" role="button" tabindex="0" ${stepAttrPrefix}="-4" aria-label="Verlaag setpoint met 4">
+          <rect x="96" y="208" width="44" height="32" rx="6" fill="#24455E" stroke="#64748B"/><text x="118" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">−4</text>
+        </g>
+        <g class="svg-hit" role="button" tabindex="0" ${stepAttrPrefix}="-1" aria-label="Verlaag setpoint met 1">
+          <rect x="146" y="208" width="38" height="32" rx="6" fill="#24455E" stroke="#64748B"/><text x="165" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">−1</text>
+        </g>
+        ${svgLcd(190, 208, 94, 32, setShow + ' ' + unit, 13)}
+        <g class="svg-hit" role="button" tabindex="0" ${stepAttrPrefix}="1" aria-label="Verhoog setpoint met 1">
+          <rect x="290" y="208" width="38" height="32" rx="6" fill="#24455E" stroke="#64748B"/><text x="309" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">+1</text>
+        </g>
+        <g class="svg-hit" role="button" tabindex="0" ${stepAttrPrefix}="4" aria-label="Verhoog setpoint met 4">
+          <rect x="334" y="208" width="44" height="32" rx="6" fill="#24455E" stroke="#64748B"/><text x="356" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">+4</text>
+        </g>
+
+        <!-- Rechter paneel: Uitvoer dooslijn + energie/stabiliteit -->
+        <rect x="408" y="10" width="180" height="248" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#fSh)"/>
+        <rect x="408" y="10" width="180" height="30" rx="9" fill="#1E3346"/>
+        <text x="498" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">UITVOER · NIEUWE DOOS</text>
+        <g class="anim-box-pop" key="${boxNumber}">
+          ${svgCardboardBox(boxDefect, '#' + boxNumber, 434, 52, 1.04, true)}
+        </g>
+        <rect x="418" y="168" width="160" height="32" rx="7" fill="${boxDefect === 'ok' ? '#15803D' : '#B91C1C'}"/>
+        <text x="498" y="188" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">${esc(defectLabel)}</text>
+        ${showEco && energyKwh != null ? `
+          <rect x="418" y="208" width="160" height="40" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+          <text x="498" y="224" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Energie: ${energyKwh} kWh / 100 dz</text>
+          <text x="498" y="240" text-anchor="middle" font-size="9" font-weight="700" fill="${confirmNeeded ? '#9A5B00' : '#15803D'}">
+            ${confirmNeeded ? '▲ Draai 2e bevestigingsmeting!' : (lastInSpec ? '✓ Stabiel in norm' : '▲ Nog buiten norm')}
+          </text>
+        ` : `
+          <text x="498" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="${lastInSpec ? '#15803D' : '#B91C1C'}">
+            ${lastInSpec ? '✓ Proces binnen norm' : '▲ Buiten norm (' + lsl + '–' + usl + ')'}
+          </text>
+        `}
+      </svg>
+    `;
+  }
+
+  /* 3. Keurtafel ZONDER verklappende ✓/! op ongemeten dozen + echte vergrote LOEP-uitsnede */
+  function svgInspectionBench(cfg) {
+    const {
+      box = { id: 1, defect: 'ok', widthMm: 240, skewMm: 0, seamNote: 'Strak gesloten' },
+      caliperZeroed = true,
+      measuredDim = false,
+      measuredSeam = false,
+      isJudged = false,
+      lineRunning = true,
+      quarantineCount = 0,
+      extraScrap = 0,
+      newBox = null,
+      showStopBtn = true,
+      stopAttr = 'data-svg-stop="1"',
+      zeroAttr = 'data-svg-zero="1"',
+      measAttr = 'data-svg-meas="1"',
+      seamAttr = 'data-svg-seam="1"'
+    } = cfg;
+
+    const showBox = newBox || box;
+    const isNew = Boolean(newBox);
+    const jawRightX = measuredDim ? 242 : 292;
+    const lcdVal = !caliperZeroed ? '--- mm' : (measuredDim ? showBox.widthMm.toFixed(1) + ' mm' : '0.0 mm');
+
+    const totalRej = quarantineCount + extraScrap;
+    const stackBoxes = [];
+    for (let k = 0; k < Math.min(totalRej, 6); k++) {
+      const col = k % 2, row = Math.floor(k / 2);
+      stackBoxes.push(`<rect x="${446 + col * 58}" y="${208 - row * 22}" width="50" height="18" rx="2" fill="url(#gKraftFront)" stroke="#7F1D1D" stroke-width="1.2"/>`);
+    }
+
+    // Echte vergrote visuele loep-uitsnede zodra student op LOEP klikt!
+    let loepVisual = `<text x="34" y="28" text-anchor="middle" font-size="9" font-weight="800" fill="#1E293B">LOEP</text>
+      <text x="34" y="40" text-anchor="middle" font-size="8" font-weight="700" fill="#1D4ED8">Klik naad</text>`;
+    if (measuredSeam) {
+      if (showBox.defect === 'loose_flap') {
+        loepVisual = `<rect x="14" y="18" width="40" height="24" rx="3" fill="#DEB384"/>
+          <path d="M16,30 L34,20 L52,30" stroke="#B91C1C" stroke-width="2.5" fill="none" stroke-dasharray="3 2"/>
+          <text x="34" y="48" text-anchor="middle" font-size="7.5" font-weight="800" fill="#B91C1C">KLEP LOS</text>`;
+      } else if (showBox.defect === 'crooked_label') {
+        loepVisual = `<rect x="14" y="18" width="40" height="24" rx="3" fill="#C99663"/>
+          <rect x="20" y="23" width="26" height="14" rx="1" fill="#FFF" stroke="#B91C1C" stroke-width="1.4" transform="rotate(-16 33 30)"/>
+          <text x="34" y="48" text-anchor="middle" font-size="7.5" font-weight="800" fill="#B91C1C">SCHEEF</text>`;
+      } else {
+        loepVisual = `<rect x="14" y="18" width="40" height="24" rx="3" fill="#DEB384"/>
+          <line x1="16" y1="30" x2="52" y2="30" stroke="#15803D" stroke-width="2.6"/>
+          <text x="34" y="48" text-anchor="middle" font-size="7.5" font-weight="800" fill="#15803D">NAAD OK</text>`;
+      }
+    }
+
+    return `
+      <svg viewBox="0 0 600 284" role="group" aria-label="Keurtafel met klikbare digitale schuifmaat, vergrotende inspectieloep, LOTO-stopknop en quarantainebak">
+        ${SVG_DEFS}
+        <rect width="600" height="284" rx="8" fill="url(#pFloor)"/>
+
+        <rect x="12" y="10" width="404" height="36" rx="8" fill="${lineRunning ? '#FEF9E7' : '#ECFDF3'}" stroke="${lineRunning ? '#F59E0B' : '#22C55E'}" stroke-width="1.5"/>
+        <circle cx="30" cy="28" r="7" fill="${lineRunning ? '#D97706' : '#15803D'}" class="${lineRunning ? 'anim-alert' : ''}"/>
+        <text x="45" y="32" font-size="11.5" font-weight="800" fill="${lineRunning ? '#78350F' : '#14532D'}">
+          ${lineRunning ? 'FlevoPak-4: DRAAIT (niet mechanisch ingrijpen)' : '🔒 FlevoPak-4: VEILIG STIL & VERGRENDELD'}
+        </text>
+        ${showStopBtn ? `
+          <g class="svg-hit" role="button" tabindex="0" ${stopAttr} aria-label="${lineRunning ? 'Zet lijn veilig stil' : 'Herstart lijn veilig'}">
+            <rect x="424" y="10" width="164" height="36" rx="8" fill="${lineRunning ? '#B91C1C' : '#15803D'}" stroke="#FFFFFF" stroke-width="1.5" filter="url(#fSh)"/>
+            <text x="506" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">${lineRunning ? '🛑 STOP & VERGRENDEL' : '▶ VEILIG HERSTARTEN'}</text>
+          </g>
+        ` : ''}
+
+        <rect x="12" y="54" width="404" height="218" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#fSh)"/>
+        <rect x="12" y="54" width="404" height="28" rx="9" fill="#1E3346"/>
+        <text x="24" y="72" font-size="11" font-weight="700" fill="#FFFFFF">
+          ${isNew ? (showBox.defect === 'ok' ? '✓ Nieuwe verificatiedoos #' + showBox.id + ' binnen norm' : '▲ Nieuwe verificatiedoos #' + showBox.id + ' nog buiten norm!') : 'Keurtafel · Steekproefdoos #' + showBox.id + ' (meet en beoordeel zelf)'}
+        </text>
+
+        <!-- Digitale schuifmaat -->
+        <g transform="translate(26, 90)">
+          <rect x="0" y="14" width="356" height="16" rx="2" fill="url(#gSteel)" stroke="#64748B"/>
+          <path d="M24,16v8 M44,16v5 M64,16v8 M84,16v5 M104,16v8 M124,16v5 M144,16v8 M164,16v5 M184,16v8 M204,16v5 M224,16v8 M244,16v5 M264,16v8 M284,16v5 M304,16v8 M324,16v5" stroke="#475569" stroke-width="1"/>
+          <path d="M114,30 L114,88 L100,78 L96,30 Z" fill="url(#gSteel)" stroke="#475569" stroke-width="1.2"/>
+          <g class="svg-hit" role="button" tabindex="0" ${measAttr} aria-label="Sluit schuifmaatbek en meet breedte en haaksheid">
+            <path d="M${jawRightX},30 L${jawRightX},88 L${jawRightX + 14},78 L${jawRightX + 18},30 Z" fill="url(#gSteel)" stroke="#475569" stroke-width="1.2"/>
+            <rect x="${jawRightX - 52}" y="0" width="116" height="44" rx="7" fill="url(#gHmi)" stroke="#64748B" filter="url(#fSh)"/>
+            ${svgLcd(jawRightX - 45, 5, 102, 22, lcdVal, 12)}
+            <text x="${jawRightX + 6}" y="39" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7DD3FC">${measuredDim ? '✓ GEMETEN' : 'KLIK = METEN'}</text>
+          </g>
+          <g class="svg-hit" role="button" tabindex="0" ${zeroAttr} aria-label="Stel digitale schuifmaat op nul">
+            <rect x="6" y="4" width="66" height="24" rx="5" fill="${caliperZeroed ? '#15803D' : '#D84000'}" stroke="#FFFFFF" stroke-width="1"/>
+            <text x="39" y="19.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${caliperZeroed ? '✓ NUL' : 'NULSTEL'}</text>
+          </g>
+        </g>
+
+        <!-- Kartonnen doos: GEEN verklappende ✓/! vóór keuring! -->
+        <g class="${isNew ? 'anim-box-pop' : ''}">
+          ${svgCardboardBox(showBox.defect, '#' + showBox.id, 134, 126, 0.96, isNew || isJudged)}
+        </g>
+
+        <!-- Klikbare vergrotende inspectieloep -->
+        <g class="svg-hit" role="button" tabindex="0" ${seamAttr} aria-label="Inspecteer sluitnaad en etiket met loep" transform="translate(26, 138)">
+          <circle cx="34" cy="30" r="28" fill="#FFFFFF" stroke="${measuredSeam ? '#15803D' : '#1D4ED8'}" stroke-width="3.2" filter="url(#fSh)"/>
+          <line x1="54" y1="50" x2="68" y2="64" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+          ${loepVisual}
+        </g>
+
+        <line x1="22" y1="228" x2="404" y2="228" stroke="#E2E8F0"/>
+        <text x="24" y="245" font-size="11" font-weight="700" fill="#1E293B">
+          Maat / haaksheid: ${measuredDim ? (showBox.widthMm + ' mm · scheefstand ' + showBox.skewMm + ' mm') : 'nog niet gemeten (klik schuifmaat)'}
+        </text>
+        <text x="24" y="262" font-size="11" font-weight="700" fill="#1E293B">
+          Sluiting / etiket: ${measuredSeam ? esc(showBox.seamNote) : 'nog niet bekeken (klik loep)'}
+        </text>
+
+        <rect x="424" y="54" width="164" height="218" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="2" filter="url(#fSh)"/>
+        <rect x="424" y="54" width="164" height="28" rx="9" fill="#B91C1C"/>
+        <text x="506" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">QUARANTAINE / AFKEUR</text>
+        <text x="506" y="122" text-anchor="middle" font-size="34" font-weight="800" fill="#991B1B">${totalRej}</text>
+        <text x="506" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7F1D1D">afgekeurde dozen</text>
+        ${stackBoxes.join('')}
+        <text x="506" y="256" text-anchor="middle" font-size="10" font-weight="700" fill="${extraScrap > 0 ? '#B91C1C' : '#64748B'}">
+          ${extraScrap > 0 ? '⚠ +' + extraScrap + ' extra uitval!' : 'Gescheiden van goede partij'}
+        </text>
+      </svg>
+    `;
+  }
+
+  /* 4. Interactief SVG Planbord met TD-monteurstijdvak & live conflict-etiketten per rood blok */
+  function svgShiftTimeline(cfg) {
+    const {
+      slots = [], deliveryH = 10, deadlineH = 14, tdStartH = 8, tdEndH = 11,
+      stockPoints = [], newBoxReady = false, selectedSwapIdx = null, interactive = true,
+      swapAttr = 'data-svg-slot'
+    } = cfg;
+
+    const tx = 44, tw = 524, startHour = 7, endHour = 15;
+    const mapX = (h) => tx + ((h - startHour) / (endHour - startHour)) * tw;
+
+    const hourTicks = [];
+    for (let h = startHour; h <= endHour; h++) {
+      const x = mapX(h);
+      hourTicks.push(`<line x1="${x.toFixed(1)}" y1="36" x2="${x.toFixed(1)}" y2="128" stroke="#2A465C"/>
+        <text x="${x.toFixed(1)}" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#CBD5E1">${String(h).padStart(2, '0')}:00</text>`);
+    }
+
+    // Monteur TD beschikbaarheidsband
+    const tdX1 = mapX(tdStartH), tdX2 = mapX(tdEndH);
+    const tdBand = `
+      <rect x="${tdX1.toFixed(1)}" y="36" width="${(tdX2 - tdX1).toFixed(1)}" height="68" fill="rgba(245, 158, 11, 0.12)" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="${((tdX1 + tdX2) / 2).toFixed(1)}" y="45" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FCD34D">🔧 TD-monteur ${tdStartH}:00–${tdEndH}:00</text>
+    `;
+
+    const blockSvg = slots.map((b, idx) => {
+      const x = mapX(b.startH);
+      const w = Math.max(28, mapX(b.startH + b.durH) - x - 3);
+      let fill = '#2D4F6C';
+      if (b.type === 'maint') fill = '#9A5B00';
+      else if (b.type === 'rush') fill = '#1D4ED8';
+      else if (b.type === 'change') fill = '#475569';
+      if (b.conflict) fill = '#B91C1C';
+      const isSel = selectedSwapIdx === idx;
+      const tagBelow = b.shortErr ? `<text x="${(x + w / 2).toFixed(1)}" y="114" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FCA5A5">⚠ ${esc(b.shortErr)}</text>` : '';
+      return `
+        <g ${interactive ? `class="svg-hit" role="button" tabindex="0" ${swapAttr}="${idx}" aria-label="Planblok ${esc(b.label)} (${b.startH}:00-${b.endH}:00). Klik om te selecteren of wisselen."` : ''}>
+          <rect x="${x.toFixed(1)}" y="50" width="${w.toFixed(1)}" height="50" rx="6" fill="${fill}" stroke="${isSel ? '#38BDF8' : '#FFFFFF'}" stroke-width="${isSel ? '3' : '1.2'}" filter="url(#fSh)"/>
+          <text x="${(x + w / 2).toFixed(1)}" y="71" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">${esc(b.shortLabel || b.label)}</text>
+          <text x="${(x + w / 2).toFixed(1)}" y="88" text-anchor="middle" font-size="9" fill="#E2E8F0">${b.startH}:00–${b.endH}:00</text>
+          ${tagBelow}
+        </g>
+      `;
+    }).join('');
+
+    const delX = mapX(deliveryH), deadX = mapX(deadlineH);
+    const syTop = 158, syBot = 214;
+    const mapSY = (p) => syBot - (Math.max(-2, Math.min(10, p)) / 10) * (syBot - syTop);
+    const zeroY = mapSY(0);
+    const ptsStr = stockPoints.map((pt) => `${mapX(pt.h).toFixed(1)},${mapSY(pt.pallets).toFixed(1)}`).join(' ');
+    const hasShortage = stockPoints.some((pt) => pt.pallets < 0);
+
+    return `
+      <svg viewBox="0 0 600 268" role="group" aria-label="Interactief dienstplanbord 07:00 tot 15:00 met TD-tijdvak, kartonbuffer en batchstatus">
+        ${SVG_DEFS}
+        <rect width="600" height="268" rx="8" fill="url(#gHmi)"/>
+        <text x="16" y="15" font-size="10.5" font-weight="700" fill="#7DD3FC">
+          ${interactive ? 'Planbord (klik twee blokken aan om te wisselen, of gebruik de knoppen rechts)' : 'Planbord · Overzicht (Niveau A: knelpunten signaleren & melden)'}
+        </text>
+        ${hourTicks.join('')}
+        ${tdBand}
+        ${blockSvg}
+
+        <line x1="${delX.toFixed(1)}" y1="36" x2="${delX.toFixed(1)}" y2="220" stroke="#4ADE80" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="${(delX + 4).toFixed(1)}" y="118" width="104" height="16" rx="4" fill="#14532D"/>
+        <text x="${(delX + 56).toFixed(1)}" y="129.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#86EFAC">🚚 Levering ${deliveryH}:00</text>
+
+        <line x1="${deadX.toFixed(1)}" y1="36" x2="${deadX.toFixed(1)}" y2="128" stroke="#F87171" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="${(deadX - 88).toFixed(1)}" y="118" width="84" height="16" rx="4" fill="#7F1D1D"/>
+        <text x="${(deadX - 46).toFixed(1)}" y="129.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#FCA5A5">Deadline ${deadlineH}:00</text>
+
+        <text x="18" y="149" font-size="10.5" font-weight="700" fill="${hasShortage ? '#FCA5A5' : '#86EFAC'}">
+          Kartonbuffer (pallets) — ${hasShortage ? '⛔ TEKORT (lijn valt stil!)' : '✓ Voldoende buffer'}
+        </text>
+        <rect x="${tx}" y="${syTop}" width="${tw}" height="${syBot - syTop + 10}" rx="4" fill="#0B1924" stroke="#335570"/>
+        <line x1="${tx}" y1="${zeroY.toFixed(1)}" x2="${tx + tw}" y2="${zeroY.toFixed(1)}" stroke="#EF4444" stroke-width="1.3" stroke-dasharray="3 2"/>
+        <text x="${tx - 6}" y="${(zeroY + 3).toFixed(1)}" text-anchor="end" font-size="9" font-weight="700" fill="#FCA5A5">0</text>
+        <polyline fill="none" stroke="${hasShortage ? '#EF4444' : '#22C55E'}" stroke-width="2.8" points="${ptsStr}"/>
+
+        <rect x="16" y="234" width="568" height="24" rx="5" fill="${newBoxReady ? '#14532D' : '#1E293B'}" stroke="${newBoxReady ? '#4ADE80' : '#475569'}"/>
+        <text x="300" y="250" text-anchor="middle" font-size="10.5" font-weight="800" fill="${newBoxReady ? '#86EFAC' : '#CBD5E1'}">
+          ${newBoxReady ? '✓ FlevoPak-4 draait volgens herstelde planning · Nieuwe batch vrijgegeven!' : 'FlevoPak-4 wacht op conflictloze planning & kloppende overdracht'}
+        </text>
+      </svg>
+    `;
+  }
+
+  function bindSvgClicks(root, selector, handler) {
+    root.querySelectorAll(selector).forEach((el) => {
+      el.addEventListener('click', () => handler(el));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(el); }
+      });
+    });
+  }
+
+  function createShellHtml(opts) {
+    const { logoDataUrl, title, kicker, showBackToMenu = false, helpHtml = '' } = opts;
+    return `
+      <header class="site-header">
+        <div class="header-inner">
+          <div class="brand-wrap">
+            <div class="logo-box">
+              <img class="college-logo" src="${logoDataUrl}" alt="MBO College Almere" width="170" height="76">
+            </div>
+            <div class="title-block">
+              <div class="kd-kicker">${esc(kicker)}</div>
+              <h1 class="app-title">${esc(title)}</h1>
+            </div>
+          </div>
+          <div class="header-actions">
+            ${showBackToMenu ? `<button type="button" class="btn-secondary btn-sm" id="btnBackMenu" aria-label="Terug naar keuzemenu">← Keuzemenu</button>` : ''}
+            <button type="button" class="btn-secondary btn-sm" id="btnToggleHelp" aria-expanded="false" aria-controls="helpPanel">? Hulp &amp; vaktaal</button>
+            <button type="button" class="btn-secondary btn-sm" id="btnToggleSound" aria-pressed="true">🔊 Geluid: Aan</button>
+          </div>
+        </div>
+      </header>
+      <main class="main-wrap">
+        <section id="helpPanel" class="help-panel" hidden aria-label="Hulp tijdens de opdracht">
+          ${helpHtml}
+        </section>
+        <div id="appRoot"></div>
+      </main>
+      <footer class="site-footer">
+        <span>MBO College Almere (ROC van Flevoland) · KD 23305 Industriële processen (Gewijzigd 2022)</span>
+        <span>Opleidingscodes: 25759 · 25760 · 25761 · 25762 · Fictieve oefensimulatie FlevoPak-4</span>
+      </footer>
+    `;
+  }
+
+  function wireHeaderControls(onBackMenu) {
+    const btnSound = document.getElementById('btnToggleSound');
+    if (btnSound) {
+      btnSound.addEventListener('click', () => {
+        Sound.enabled = !Sound.enabled;
+        btnSound.setAttribute('aria-pressed', String(Sound.enabled));
+        btnSound.textContent = Sound.enabled ? '🔊 Geluid: Aan' : '🔇 Geluid: Uit';
+        if (Sound.enabled) Sound.play('click');
+      });
+    }
+    const btnHelp = document.getElementById('btnToggleHelp');
+    const helpPanel = document.getElementById('helpPanel');
+    if (btnHelp && helpPanel) {
+      btnHelp.addEventListener('click', () => {
+        const isHidden = helpPanel.hasAttribute('hidden');
+        if (isHidden) { helpPanel.removeAttribute('hidden'); btnHelp.setAttribute('aria-expanded', 'true'); }
+        else { helpPanel.setAttribute('hidden', ''); btnHelp.setAttribute('aria-expanded', 'false'); }
+        Sound.play('click');
+      });
+    }
+    const btnBack = document.getElementById('btnBackMenu');
+    if (btnBack && typeof onBackMenu === 'function') {
+      btnBack.addEventListener('click', () => { Sound.play('click'); onBackMenu(); });
+    }
+  }
+
+  global.FlevoEngine = {
+    PROFILES, Sound, esc, shuffle, detectEmbed,
+    svgCardboardBox, svgMenuPanorama, svgLinePassing, svgTrendAndBox, svgInspectionBench, svgShiftTimeline,
+    bindSvgClicks, createShellHtml, wireHeaderControls
+  };
+})(window);
+
+  </script>
+  <script>
+/* Praktijkproef v3.0: Zelfstandige einddienst — anti-gokken, parametrische dienstgenerator, echte zelf-afstellingen, TD-tijdvak, dynamische overdracht, optionele ongescoorde proefpoging & >=80% certificaat */
+(function (global) {
+  'use strict';
+
+  const HELP_HTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+      <strong>Beoordeling &amp; kaders · Zelfstandige praktijkproef</strong>
+      <span class="chip chip-kd">B1-K1-W2/W3/W4 (p. 11–15) · P1–P4 (p. 19–30)</span>
+    </div>
+    <div class="help-grid">
+      <div class="help-col">
+        <h4>Werkwijze (zelfstandig)</h4>
+        <ul>
+          <li>Kies jouw kwalificatieprofiel (P1–P4); elke deeltaak past zich echt aan op jouw rol.</li>
+          <li>4 deeltaken × 25 pt = 100% (geen aftelklok). LED’s en dooskeuringen verklappen niets vooraf.</li>
+          <li>Gebruik zo nodig <strong>Optionele proefpoging</strong>: vrij uitproberen zonder invloed op je score.</li>
+        </ul>
+      </div>
+      <div class="help-col">
+        <h4>Veiligheid &amp; normen</h4>
+        <ul>
+          <li>Kap open bij mechanische ombouw, dicht vóór proefdoos; schuifmaat nulstellen vóór meten; lijn veilig stil (LOTO) vóór mechanisch herstel; verplicht onderhoud nooit schrappen en binnen TD-tijdvak plannen.</li>
+        </ul>
+      </div>
+      <div class="help-col">
+        <h4>Oefencertificaat (≥ 80%)</h4>
+        <ul>
+          <li>Vanaf 80% verschijnt het printbare oefencertificaat met MBO College Almere-logo, naamveld, profielcode, unieke dienstcode en <strong>Printen / Opslaan als PDF</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  `;
+
+  function buildExamVariant(runIdx) {
+    if (runIdx === 0) {
+      return {
+        id: 'E-801', shiftLabel: 'Avonddienst · Orderreeks E-801 (doos K2)',
+        boxType: 'K2', targetWidth: 264, tol: 2, startRail: 220, maxSpeed: 26, startSpeed: 33, glueMin: 146, glueMax: 154, startGlue: 134,
+        paramKey: 'lijm', paramLabel: 'Lijmtemperatuur', unit: '°C', yMin: 128, yMax: 176, lsl: 146, usl: 154,
+        alarmLow: 132, alarmHigh: 170, ecoMin: 147, ecoMax: 150, driftDir: 'hoog',
+        trendInit: [150, 151, 152, 154, 157, 160, 163], trendStart: 163, minSet: 130, maxSet: 174, defectTrend: 'loose_flap',
+        m2MechTarget: 264, m2MechStart: 271,
+        sampleTargetW: 264, sampleTol: 2, sampleMaxSkew: 1.5, m3MechStart: 270, m3ProcLabel: 'Lijmtemperatuur', m3ProcUnit: '°C', m3ProcStart: 136, m3ProcMin: 146, m3ProcMax: 154,
+        samples: [
+          { id: 1, defect: 'ok', widthMm: 264, skewMm: 0.5, seamNote: 'Sluiting strak, etiket recht', shouldReject: false },
+          { id: 2, defect: 'skewed', widthMm: 270, skewMm: 5, seamNote: 'Doos scheef (+5 mm), sluiting dicht', shouldReject: true },
+          { id: 3, defect: 'loose_flap', widthMm: 264, skewMm: 0.5, seamNote: 'Bovenklep los (lijmbeeld zwak)', shouldReject: true }
+        ],
+        startStockK2: 1, deliveryH: 10, deliveryAmt: 6, deadlineH: 14, tdStartH: 8, tdEndH: 11,
+        initialOrder: [
+          { id: 'rush', label: 'Spoedorder K2 (4 pallets)', shortLabel: 'Spoed K2', type: 'rush', durH: 2, boxType: 'K2', usesD2: 4 },
+          { id: 'ord1', label: 'Order K1 (voorraad ok)', shortLabel: 'Order K1', type: 'prod', durH: 2, boxType: 'K1', usesD2: 0 },
+          { id: 'change', label: 'Ombouw K1 ↔ K2', shortLabel: 'Ombouw', type: 'change', durH: 1, boxType: null, usesD2: 0 },
+          { id: 'maint', label: 'Verplicht onderhoud', shortLabel: 'Onderhoud', type: 'maint', durH: 1, boxType: null, usesD2: 0 }
+        ],
+        sigAExpected: ['tekort', 'td']
+      };
+    }
+    if (runIdx === 1) {
+      return {
+        id: 'E-802', shiftLabel: 'Nachtdienst · Orderreeks E-802 (doos K3)',
+        boxType: 'K3', targetWidth: 216, tol: 2, startRail: 264, maxSpeed: 30, startSpeed: 37, glueMin: 138, glueMax: 146, startGlue: 158,
+        paramKey: 'vacuum', paramLabel: 'Vacuümdruk oppakarm', unit: 'kPa', yMin: 36, yMax: 80, lsl: 58, usl: 68,
+        alarmLow: 42, alarmHigh: 76, ecoMin: 59, ecoMax: 62, driftDir: 'laag',
+        trendInit: [64, 63, 61, 59, 55, 51, 48], trendStart: 48, minSet: 38, maxSet: 78, defectTrend: 'dented_pick',
+        m2MechTarget: 216, m2MechStart: 209,
+        sampleTargetW: 216, sampleTol: 2, sampleMaxSkew: 1.5, m3MechStart: 209, m3ProcLabel: 'Etiketsensor-offset', m3ProcUnit: 'mm', m3ProcStart: 14, m3ProcMin: -2, m3ProcMax: 2,
+        samples: [
+          { id: 1, defect: 'crushed', widthMm: 209, skewMm: 4, seamNote: 'Zijkant gekneld (passing te krap)', shouldReject: true },
+          { id: 2, defect: 'ok', widthMm: 216, skewMm: 0.5, seamNote: 'Sluiting strak, etiket recht', shouldReject: false },
+          { id: 3, defect: 'crooked_label', widthMm: 216, skewMm: 0.5, seamNote: 'Etiket 14° scheef (sensor/proces)', shouldReject: true }
+        ],
+        startStockK2: 0, deliveryH: 11, deliveryAmt: 6, deadlineH: 14, tdStartH: 8, tdEndH: 11,
+        initialOrder: [
+          { id: 'ord1', label: 'Order K1 (voorraad ok)', shortLabel: 'Order K1', type: 'prod', durH: 2, boxType: 'K1', usesD2: 0 },
+          { id: 'rush', label: 'Spoedorder K3 (5 pallets)', shortLabel: 'Spoed K3', type: 'rush', durH: 2, boxType: 'K3', usesD2: 5 },
+          { id: 'maint', label: 'Verplicht onderhoud', shortLabel: 'Onderhoud', type: 'maint', durH: 1, boxType: null, usesD2: 0 },
+          { id: 'change', label: 'Ombouw K1 ↔ K3', shortLabel: 'Ombouw', type: 'change', durH: 1, boxType: null, usesD2: 0 }
+        ],
+        sigAExpected: ['tekort', 'ombouw']
+      };
+    }
+    // Vanaf poging 3+: parametrische dienstgenerator (unieke waarden tegen afkijken!)
+    const codeNum = 801 + runIdx + Math.floor(Math.random() * 15);
+    const tw = 206 + Math.floor(Math.random() * 34) * 2; // 206..272 mm
+    const sr = tw > 240 ? tw - 36 : tw + 36;
+    const gMin = 140 + Math.floor(Math.random() * 5) * 2;
+    const isVac = runIdx % 2 === 1;
+    const delH = runIdx % 2 === 0 ? 10 : 11;
+    const baseSamples = [
+      { defect: 'ok', widthMm: tw, skewMm: 0.5, seamNote: 'Sluiting strak, etiket recht', shouldReject: false },
+      { defect: 'skewed', widthMm: tw + 6, skewMm: 5, seamNote: 'Doos scheef (+5 mm), sluiting dicht', shouldReject: true },
+      { defect: 'loose_flap', widthMm: tw, skewMm: 0.5, seamNote: 'Bovenklep los (droge lijm)', shouldReject: true }
+    ];
+    const samples = global.FlevoEngine.shuffle(baseSamples).map((b, i) => ({ ...b, id: i + 1 }));
+    return {
+      id: 'E-' + codeNum, shiftLabel: 'Wisseldienst · Orderreeks E-' + codeNum + ' (doos K' + (2 + (runIdx % 3)) + ')',
+      boxType: 'K' + (2 + (runIdx % 3)), targetWidth: tw, tol: 2, startRail: sr, maxSpeed: 26, startSpeed: 34, glueMin: gMin, glueMax: gMin + 8, startGlue: gMin - 10,
+      paramKey: isVac ? 'vacuum' : 'lijm', paramLabel: isVac ? 'Vacuümdruk oppakarm' : 'Lijmtemperatuur', unit: isVac ? 'kPa' : '°C',
+      yMin: isVac ? 36 : 126, yMax: isVac ? 80 : 176, lsl: isVac ? 58 : gMin, usl: isVac ? 68 : gMin + 8,
+      alarmLow: isVac ? 42 : gMin - 14, alarmHigh: isVac ? 76 : gMin + 24,
+      ecoMin: isVac ? 59 : gMin + 1, ecoMax: isVac ? 62 : gMin + 4, driftDir: isVac ? 'laag' : 'hoog',
+      trendInit: isVac ? [64, 63, 61, 59, 55, 51, 48] : [gMin + 4, gMin + 5, gMin + 6, gMin + 8, gMin + 11, gMin + 14, gMin + 17],
+      trendStart: isVac ? 48 : gMin + 17, minSet: isVac ? 38 : 128, maxSet: isVac ? 78 : 174, defectTrend: isVac ? 'dented_pick' : 'loose_flap',
+      m2MechTarget: tw, m2MechStart: tw + 7,
+      sampleTargetW: tw, sampleTol: 2, sampleMaxSkew: 1.5, m3MechStart: tw + 6, m3ProcLabel: 'Lijmtemperatuur', m3ProcUnit: '°C', m3ProcStart: gMin - 10, m3ProcMin: gMin, m3ProcMax: gMin + 8,
+      samples,
+      startStockK2: delH === 11 ? 0 : 1, deliveryH: delH, deliveryAmt: 6, deadlineH: 14, tdStartH: 8, tdEndH: 11,
+      initialOrder: [
+        { id: 'rush', label: 'Spoedorder K (' + (delH === 11 ? 5 : 4) + ' pallets)', shortLabel: 'Spoed K', type: 'rush', durH: 2, boxType: 'K2', usesD2: delH === 11 ? 5 : 4 },
+        { id: 'ord1', label: 'Order K1 (voorraad ok)', shortLabel: 'Order K1', type: 'prod', durH: 2, boxType: 'K1', usesD2: 0 },
+        { id: 'change', label: 'Ombouw K1 ↔ K', shortLabel: 'Ombouw', type: 'change', durH: 1, boxType: null, usesD2: 0 },
+        { id: 'maint', label: 'Verplicht onderhoud', shortLabel: 'Onderhoud', type: 'maint', durH: 1, boxType: null, usesD2: 0 }
+      ],
+      sigAExpected: ['tekort', 'td']
+    };
+  }
+
+  function evalExamSchedule(v, order) {
+    let curH = 7, stock = v.startStockK2, delivered = false;
+    const slots = [], conflicts = [], stockPoints = [{ h: 7, pallets: stock }];
+    let lastProd = null, hadChange = true;
+    for (let i = 0; i < order.length; i++) {
+      const item = order[i], startH = curH, endH = curH + item.durH;
+      let bad = false, shortErr = '';
+      if (!delivered && startH >= v.deliveryH) { stock += v.deliveryAmt; delivered = true; stockPoints.push({ h: v.deliveryH, pallets: stock }); }
+      if (item.boxType) {
+        if (lastProd && lastProd !== item.boxType && !hadChange) { bad = true; shortErr = 'Mist ombouw'; conflicts.push('Geen ombouw tussen ' + lastProd + ' en ' + item.boxType + '.'); }
+        lastProd = item.boxType; hadChange = false;
+      } else if (item.type === 'change') { hadChange = true; }
+      if (item.type === 'maint' && (startH < v.tdStartH || endH > v.tdEndH)) {
+        bad = true; shortErr = 'Buiten TD-vak'; conflicts.push('Onderhoud valt buiten TD-monteurstijdvak (' + v.tdStartH + ':00–' + v.tdEndH + ':00).');
+      }
+      if (item.usesD2 > 0) {
+        if (!delivered && startH < v.deliveryH && endH > v.deliveryH) {
+          const r = item.usesD2 / item.durH;
+          stock -= r * (v.deliveryH - startH);
+          stockPoints.push({ h: v.deliveryH, pallets: Number(stock.toFixed(1)) });
+          if (stock < 0) { bad = true; shortErr = 'Tekort karton'; conflicts.push('Kartonvoorraad raakt leeg vóór levering (' + v.deliveryH + ':00).'); }
+          stock += v.deliveryAmt; delivered = true;
+          stockPoints.push({ h: v.deliveryH, pallets: Number(stock.toFixed(1)) });
+          stock -= r * (endH - v.deliveryH);
+        } else { stock -= item.usesD2; }
+        if (stock < 0 && !conflicts.some((c) => c.includes('Kartonvoorraad'))) { bad = true; shortErr = 'Tekort karton'; conflicts.push('Onvoldoende kartonvoorraad om ' + startH + ':00 (levering pas om ' + v.deliveryH + ':00).'); }
+      }
+      if (item.type === 'rush' && endH > v.deadlineH) { bad = true; shortErr = 'Na deadline'; conflicts.push('Spoedorder overschrijdt deadline (' + v.deadlineH + ':00).'); }
+      stockPoints.push({ h: endH, pallets: Number(stock.toFixed(1)) });
+      slots.push({ ...item, startH, endH, conflict: bad, shortErr });
+      curH = endH;
+    }
+    if (!delivered) stockPoints.push({ h: Math.max(curH, v.deliveryH), pallets: stock + v.deliveryAmt });
+    if (curH < 15) stockPoints.push({ h: 15, pallets: stockPoints[stockPoints.length - 1].pallets });
+    return { slots, conflicts, stockPoints, valid: conflicts.length === 0 };
+  }
+
+  function cloneState(s) { return JSON.parse(JSON.stringify(s)); }
+
+  function mount(container, opts) {
+    const E = global.FlevoEngine;
+    const onComplete = (opts && opts.onComplete) || function () {};
+    let runIdx = 0;
+    let role = (opts && opts.initialRole) ? opts.initialRole : 'P4';
+    let state = null;
+    let practiceMode = false;
+    let savedScoredState = null;
+
+    function buildFreshState(idx, chosenRole) {
+      const v = buildExamVariant(idx);
+      const prof = E.PROFILES[chosenRole];
+      return {
+        v, activeTab: 1, studentName: '',
+        scores: { m1: 25, m2: 25, m3: 25, m4: 25 },
+        done: { m1: false, m2: false, m3: false, m4: false },
+        errors: 0, safetyViolations: 0,
+        notes: { safety: 0, measure: 0, trend: 0, plan: 0 },
+        feedback: { kind: 'info', head: 'Zelfstandige einddienst gestart (' + v.id + ')', text: 'Werk de 4 deeltaken zelfstandig af als ' + prof.kort + '. LED’s en dooskeuringen verklappen niets vooraf. Gebruik zo nodig "Optionele proefpoging" (0 invloed op score).' },
+        showHint: false,
+
+        // Deeltaak 1
+        guardClosed: false,
+        railWidth: prof.type === 'mechanisch' ? v.startRail : v.targetWidth,
+        speed: prof.type === 'proces' ? v.startSpeed : Math.min(v.maxSpeed - 2, 24),
+        glueTemp: prof.type === 'proces' ? v.startGlue : Math.round((v.glueMin + v.glueMax) / 2),
+        m1BoxState: 'waiting', m1BoxNum: 0, m1Tested: false, m1Danger: false,
+
+        // Deeltaak 2
+        trendPts: v.trendInit.slice(), trendVal: v.trendStart, trendInput: v.trendStart,
+        m2BoxNum: 1, m2BoxDefect: v.defectTrend, m2LineRunning: true,
+        m2MechInput: v.m2MechStart, m2EcoHits: 0,
+        m2RepVar: null, m2RepDir: null, m2RepTo: null,
+
+        // Deeltaak 3
+        selSample: 0, caliperZeroed: false, measDim: [false, false, false], measSeam: [false, false, false],
+        judged: [null, null, null], m3LineRunning: true,
+        m3MechInput: v.m3MechStart, m3ProcInput: v.m3ProcStart, m3Fixed: false,
+        m3VerifyNum: 3, m3VerifyBox: null,
+
+        // Deeltaak 4
+        order: v.initialOrder.map((x) => ({ ...x })), selectedSwapIdx: null,
+        hoStartH: null, hoDepts: {}, sigIssues: {}, sigTo: null, dragIdx: null
+      };
+    }
+
+    function initExam(idx, chosenRole) {
+      runIdx = idx;
+      role = chosenRole || role || 'P4';
+      practiceMode = false; savedScoredState = null;
+      state = buildFreshState(runIdx, role);
+      render();
+    }
+
+    function togglePracticeMode() {
+      if (!practiceMode) {
+        savedScoredState = cloneState(state);
+        const tabNow = state.activeTab;
+        state = buildFreshState(runIdx, role);
+        state.activeTab = tabNow;
+        state.feedback = { kind: 'info', head: '🧪 Optionele proefpoging actief (telt niet mee voor je score)', text: 'Probeer vrij een instelling, kap, schuifmaat of planwissel uit. Bij terugkeer staan jouw echte score en voortgang ongewijzigd klaar.' };
+        practiceMode = true;
+      } else {
+        state = savedScoredState || buildFreshState(runIdx, role);
+        savedScoredState = null;
+        practiceMode = false;
+        state.feedback = { kind: 'ok', head: '✓ Terug in beoordeelde einddienst', text: 'Je proefpoging heeft je score (' + totalScore() + '%) en foutenteller (' + state.errors + ') niet beïnvloed.' };
+      }
+      E.Sound.play('click'); render();
+    }
+
+    function deduct(missionKey, pts, isSafety, noteCat) {
+      if (practiceMode) return;
+      state.errors++;
+      if (isSafety) { state.safetyViolations++; state.notes.safety++; }
+      if (noteCat && state.notes[noteCat] != null) state.notes[noteCat]++;
+      state.scores[missionKey] = Math.max(0, state.scores[missionKey] - pts);
+    }
+
+    function totalScore() { return state.scores.m1 + state.scores.m2 + state.scores.m3 + state.scores.m4; }
+    function allDone() { return !practiceMode && state.done.m1 && state.done.m2 && state.done.m3 && state.done.m4; }
+    function checkAllDoneNotification() { if (allDone() && totalScore() >= 80) onComplete('exam', E.PROFILES[role].level); }
+
+    /* Deeltaak 1 */
+    function toggleM1Guard() { state.guardClosed = !state.guardClosed; state.m1Danger = false; E.Sound.play('click'); render(); }
+    function adjustM1Rail(val) {
+      if (state.guardClosed) {
+        deduct('m1', 4, false, 'safety');
+        state.feedback = { kind: 'warn', head: '▲ Open eerst de veiligheidskap voor mechanische ombouw' + (practiceMode ? '' : ' (−4 pt)'), text: 'Geleiderails verstel je alleen met geopende kap; sluit de kap daarna vóór de proefdoos.' };
+        E.Sound.play('warn'); render(); return false;
+      }
+      state.railWidth = Math.max(190, Math.min(290, val)); state.m1Tested = false; return true;
+    }
+
+    function runM1Test() {
+      const v = state.v, prof = E.PROFILES[role];
+      if (!state.guardClosed) {
+        state.m1Danger = true; deduct('m1', 8, true, 'safety');
+        state.feedback = { kind: 'danger', head: practiceMode ? '⛔ Veiligheidsblokkade (proefpoging — 0 pt): kap open!' : '⛔ Veiligheidsblokkade (−8 pt): kap staat nog open!', text: 'Sluit en vergrendel eerst de veiligheidskap vóór je een proefdoos start.' };
+        E.Sound.play('danger'); render(); return;
+      }
+      state.m1Danger = false; state.m1BoxNum++; state.m1Tested = true;
+      const clearance = state.railWidth - v.targetWidth;
+      const passOk = Math.abs(clearance) <= v.tol;
+      const spdOk = state.speed >= 12 && state.speed <= v.maxSpeed;
+      const glueOk = state.glueTemp >= v.glueMin && state.glueTemp <= v.glueMax;
+      if (!passOk) {
+        deduct('m1', 5, false, 'measure');
+        state.m1BoxState = clearance < 0 ? 'pinched' : 'skewed';
+        state.feedback = { kind: 'warn', head: '▲ Proefdoos #' + state.m1BoxNum + ' niet goed (passing ' + state.railWidth + ' mm)', text: clearance < 0 ? 'Passing te krap: open kap, stel bij en sluit kap.' : 'Passing te ruim: open kap, stel bij en sluit kap.' };
+        E.Sound.play('warn');
+      } else if (!spdOk || !glueOk) {
+        deduct('m1', 5, false, 'trend');
+        state.m1BoxState = 'loose_flap';
+        state.feedback = { kind: 'warn', head: '▲ Proefdoos #' + state.m1BoxNum + ': bovenklep los', text: 'Controleer snelheid (12–' + v.maxSpeed + ' d/min) en lijmtemperatuur (' + v.glueMin + '–' + v.glueMax + ' °C).' };
+        E.Sound.play('warn');
+      } else {
+        state.m1BoxState = 'ok'; state.done.m1 = true;
+        state.feedback = { kind: 'ok', head: '✓ Deeltaak 1 behaald' + (practiceMode ? ' (proefpoging)' : ' (' + state.scores.m1 + '/25 pt)') + ' — Proefdoos #' + state.m1BoxNum + ' OK!', text: 'Ga door naar Deeltaak 2.' };
+        E.Sound.play('ok'); checkAllDoneNotification();
+      }
+      render();
+    }
+
+    /* Deeltaak 2 */
+    function stepM2(d) { const v = state.v; state.trendInput = Math.max(v.minSet, Math.min(v.maxSet, state.trendInput + d)); E.Sound.play('click'); render(); }
+
+    function runM2Adjust(isConfirm) {
+      const v = state.v, prof = E.PROFILES[role];
+      const prev = state.trendVal, nextDesired = isConfirm ? state.trendVal : state.trendInput, delta = nextDesired - prev;
+      if (!isConfirm && delta === 0) return;
+      if (nextDesired >= v.alarmHigh || nextDesired <= v.alarmLow) {
+        deduct('m2', 8, true, 'safety');
+        state.feedback = { kind: 'danger', head: practiceMode ? '⛔ Procesalarm (proefpoging — 0 pt)' : '⛔ Procesalarm (−8 pt): onveilige waarde geblokkeerd!', text: nextDesired + ' ' + v.unit + ' overschrijdt alarmgrens (' + v.alarmLow + '/' + v.alarmHigh + ').' };
+        E.Sound.play('danger'); render(); return;
+      }
+      if (prof.level === 'A' && Math.abs(delta) > 6) {
+        deduct('m2', 5, false, 'trend');
+        state.feedback = { kind: 'warn', head: '▲ Buiten A-kader' + (practiceMode ? '' : ' (−5 pt)'), text: 'Proces A doet max. ±4 ' + v.unit + ' en stuurt daarna de gestructureerde melding.' };
+        E.Sound.play('warn'); render(); return;
+      }
+      let actual = nextDesired, overshot = false;
+      if (Math.abs(delta) > 11) { overshot = true; actual = Math.round(nextDesired + (delta > 0 ? 7 : -7)); }
+      else if (isConfirm) { actual = Math.max(v.ecoMin, Math.min(v.ecoMax, state.trendVal)); }
+      state.trendVal = actual; state.trendInput = actual;
+      state.trendPts.push(actual); if (state.trendPts.length > 12) state.trendPts.shift();
+      state.m2BoxNum++;
+      const inSpec = actual >= v.lsl && actual <= v.usl;
+      const inEco = actual >= v.ecoMin && actual <= v.ecoMax;
+      state.m2BoxDefect = inSpec ? 'ok' : v.defectTrend;
+
+      if (overshot) {
+        deduct('m2', 5, false, 'trend'); state.m2EcoHits = 0;
+        state.feedback = { kind: 'warn', head: '▲ Overcorrectie' + (practiceMode ? '' : ' (−5 pt)') + ': doorschot naar ' + actual + ' ' + v.unit, text: 'Regel in rustige stappen van 4–8 terug.' };
+        E.Sound.play('warn');
+      } else if (role === 'P3') {
+        if (inSpec && inEco) {
+          state.m2EcoHits++;
+          if (state.m2EcoHits >= 2) {
+            state.done.m2 = true;
+            state.feedback = { kind: 'ok', head: '✓ Deeltaak 2 behaald' + (practiceMode ? ' (proefpoging)' : ' (' + state.scores.m2 + '/25 pt)') + ' — Bevestigd stabiel in zuinige zone!', text: 'Ga door naar Deeltaak 3.' };
+            E.Sound.play('ok'); checkAllDoneNotification();
+          } else {
+            state.feedback = { kind: 'info', head: '✓ 1e meting in zuinige zone (' + actual + ' ' + v.unit + ') — draai bevestigingsmeting', text: 'Klik op "✓ Bevestigingsmeting draaien" om stabiliteit te bewijzen.' };
+            E.Sound.play('ok');
+          }
+        } else if (inSpec) {
+          state.m2EcoHits = 0;
+          state.feedback = { kind: 'info', head: '✓ Doos #' + state.m2BoxNum + ' goed — optimaliseer naar ' + v.ecoMin + '–' + v.ecoMax + ' ' + v.unit, text: 'Regel als Proces B nog fijn bij naar de blauwe zuinige zone.' };
+          E.Sound.play('click');
+        } else {
+          state.m2EcoHits = 0;
+          state.feedback = { kind: 'info', head: 'Stap uitgevoerd (' + actual + ' ' + v.unit + ')', text: 'Nog een stap richting ' + v.ecoMin + '–' + v.ecoMax + ' ' + v.unit + '.' };
+          E.Sound.play('click');
+        }
+      } else if (role === 'P1') {
+        state.feedback = { kind: 'ok', head: '✓ Kleine A-stap uitgevoerd (' + actual + ' ' + v.unit + ')', text: 'Vul nu het 3-velden storingsformulier in en verstuur de melding.' };
+        E.Sound.play('ok');
+      }
+      render();
+    }
+
+    function submitM2ReportA() {
+      const v = state.v;
+      if (role === 'P1' && state.m2BoxNum < 2) {
+        deduct('m2', 4, false, 'trend');
+        state.feedback = { kind: 'warn', head: '▲ Voer eerst je kleine A-stap uit op de HMI' + (practiceMode ? '' : ' (−4 pt)'), text: 'Test eerst één kleine stap (±4 ' + v.unit + ') en verstuur daarna de melding.' };
+        E.Sound.play('warn'); render(); return;
+      }
+      const okVar = role === 'P1' ? state.m2RepVar === v.paramKey : (state.m2RepVar === v.paramKey || state.m2RepVar === 'passing');
+      const okDir = state.m2RepDir === v.driftDir;
+      const okTo = state.m2RepTo === 'opB';
+      if (okVar && okDir && okTo) {
+        state.done.m2 = true; state.m2BoxNum++; state.m2BoxDefect = 'ok';
+        state.feedback = { kind: 'ok', head: '✓ Deeltaak 2 behaald' + (practiceMode ? ' (proefpoging)' : ' (' + state.scores.m2 + '/25 pt)') + ' — Storingsmelding compleet!', text: 'Na jouw melding loopt nieuwe doos #' + state.m2BoxNum + ' foutloos. Ga naar Deeltaak 3.' };
+        E.Sound.play('ok'); checkAllDoneNotification();
+      } else {
+        deduct('m2', 5, false, 'trend');
+        state.feedback = { kind: 'warn', head: '▲ Storingsmelding onvolledig' + (practiceMode ? '' : ' (−5 pt)'), text: 'Controleer de afwijkende variabele, de richting (' + v.driftDir + ') en ontvanger (Operator B / leidinggevende).' };
+        E.Sound.play('warn');
+      }
+      render();
+    }
+
+    function runM2MechBFix() {
+      const v = state.v;
+      if (state.m2LineRunning) {
+        deduct('m2', 8, true, 'safety');
+        state.feedback = { kind: 'danger', head: practiceMode ? '⛔ Veiligheidsblokkade (proefpoging): lijn draait nog!' : '⛔ Veiligheidsblokkade (−8 pt): lijn draait nog!', text: 'Zet de lijn eerst veilig stil (LOTO) vóór je de mechanische uitlijning bijstelt.' };
+        E.Sound.play('danger'); render(); return;
+      }
+      state.m2BoxNum++;
+      if (Math.abs(state.m2MechInput - v.m2MechTarget) <= v.tol) {
+        state.m2LineRunning = true; state.m2BoxDefect = 'ok';
+        state.trendVal = Math.round((v.lsl + v.usl) / 2); state.trendPts.push(state.trendVal);
+        state.done.m2 = true;
+        state.feedback = { kind: 'ok', head: '✓ Deeltaak 2 behaald' + (practiceMode ? ' (proefpoging)' : ' (' + state.scores.m2 + '/25 pt)') + ' — Mechanische uitlijning hersteld (' + state.m2MechInput + ' mm)!', text: 'Nieuwe doos #' + state.m2BoxNum + ' loopt weer strak. Ga naar Deeltaak 3.' };
+        E.Sound.play('ok'); checkAllDoneNotification();
+      } else {
+        deduct('m2', 5, false, 'measure');
+        state.m2BoxDefect = v.defectTrend;
+        state.feedback = { kind: 'warn', head: '▲ Nieuwe doos #' + state.m2BoxNum + ' nog niet goed (' + state.m2MechInput + ' mm)', text: 'Stel de mechanische uitlijning in binnen ' + v.m2MechTarget + ' ±' + v.tol + ' mm en test opnieuw.' };
+        E.Sound.play('warn');
+      }
+      render();
+    }
+
+    /* Deeltaak 3 */
+    function zeroM3() { state.caliperZeroed = true; state.feedback = { kind: 'ok', head: '✓ Digitale schuifmaat op 0,0 mm', text: 'Meet maat & bekijk de loep voor alle 3 steekproefdozen.' }; E.Sound.play('ok'); render(); }
+    function measM3Dim() {
+      if (!state.caliperZeroed) {
+        deduct('m3', 3, false, 'measure');
+        state.feedback = { kind: 'warn', head: '▲ Zet schuifmaat eerst op NUL' + (practiceMode ? '' : ' (−3 pt)'), text: 'Klik eerst op NULSTEL op de schuifmaat.' };
+        E.Sound.play('warn'); render(); return;
+      }
+      state.measDim[state.selSample] = true; E.Sound.play('click'); render();
+    }
+    function judgeM3(dec) {
+      const v = state.v, i = state.selSample, box = v.samples[i];
+      if (!state.measDim[i] || !state.measSeam[i]) {
+        deduct('m3', 4, false, 'measure');
+        state.feedback = { kind: 'warn', head: '▲ Meet en bekijk doos #' + box.id + ' eerst volledig' + (practiceMode ? '' : ' (−4 pt)'), text: 'Gebruik schuifmaat én loep vóór je beoordeelt.' };
+        E.Sound.play('warn'); render(); return;
+      }
+      const exp = box.shouldReject ? 'reject' : 'ok';
+      if (dec !== exp) {
+        deduct('m3', 5, false, 'measure');
+        state.feedback = { kind: 'warn', head: '▲ Onjuiste keuring doos #' + box.id + (practiceMode ? '' : ' (−5 pt)'), text: 'Vergelijk met ' + v.sampleTargetW + ' ±' + v.sampleTol + ' mm, scheef ≤' + v.sampleMaxSkew + ' mm, sluiting/etiket OK.' };
+        E.Sound.play('warn');
+      } else {
+        state.judged[i] = dec;
+        const nxt = state.judged.findIndex((x) => x === null);
+        if (nxt >= 0) state.selSample = nxt;
+        state.feedback = { kind: 'ok', head: dec === 'reject' ? '✓ Doos #' + box.id + ' → Quarantaine' : '✓ Doos #' + box.id + ' goedgekeurd', text: nxt >= 0 ? 'Keur doos #' + v.samples[nxt].id + '.' : 'Alle 3 dozen gekeurd. Stel nu veilig bij en keur de nieuwe verificatiedoos.' };
+        E.Sound.play('ok');
+      }
+      render();
+    }
+
+    function fixM3() {
+      const prof = E.PROFILES[role];
+      if (!state.judged.every((x) => x !== null)) { state.feedback = { kind: 'warn', head: 'Keur eerst alle 3 steekproefdozen', text: 'Rond eerst de steekproef af.' }; render(); return; }
+      if (prof.type === 'mechanisch' && state.m3LineRunning) {
+        deduct('m3', 8, true, 'safety');
+        state.feedback = { kind: 'danger', head: practiceMode ? '⛔ Veiligheidsblokkade (proefpoging): lijn draait!' : '⛔ Veiligheidsblokkade (−8 pt): zet eerst de lijn veilig stil!', text: 'Klik eerst op STOP & VERGRENDEL vóór mechanische bijstelling.' };
+        E.Sound.play('danger'); render(); return;
+      }
+      state.m3Fixed = true;
+      state.m3LineRunning = true;
+      state.feedback = { kind: 'ok', head: '✓ Instelling vastgezet / herstel uitgevoerd', text: 'Klik nu op "Nieuwe verificatiedoos keuren" om het resultaat op de keurtafel te meten.' };
+      E.Sound.play('ok'); render();
+    }
+
+    function verifyM3() {
+      const v = state.v, prof = E.PROFILES[role];
+      if (!state.m3Fixed) {
+        deduct('m3', 4, false, 'measure');
+        state.feedback = { kind: 'warn', head: '▲ Voer eerst het herstel uit' + (practiceMode ? '' : ' (−4 pt)'), text: 'Stel eerst bij / meld vóór je de verificatiedoos keurt.' };
+        E.Sound.play('warn'); render(); return;
+      }
+      state.m3VerifyNum++;
+      if (prof.type === 'mechanisch') {
+        const diff = state.m3MechInput - v.sampleTargetW;
+        if (Math.abs(diff) > v.sampleTol) {
+          deduct('m3', 5, false, 'measure');
+          state.m3VerifyBox = { id: state.m3VerifyNum, defect: diff < 0 ? 'crushed' : 'skewed', widthMm: state.m3MechInput, skewMm: Math.abs(diff), seamNote: 'Nog buiten passingnorm!' };
+          state.feedback = { kind: 'warn', head: '▲ Verificatiedoos #' + state.m3VerifyNum + ' nog afwijkend (' + state.m3MechInput + ' mm)' + (practiceMode ? '' : ' (−5 pt)'), text: 'Zet lijn opnieuw stil, stel passing in op ' + v.sampleTargetW + ' ±' + v.sampleTol + ' mm en test opnieuw.' };
+          E.Sound.play('warn'); render(); return;
+        }
+      } else {
+        if (state.m3ProcInput < v.m3ProcMin || state.m3ProcInput > v.m3ProcMax) {
+          deduct('m3', 5, false, 'trend');
+          state.m3VerifyBox = { id: state.m3VerifyNum, defect: 'loose_flap', widthMm: v.sampleTargetW, skewMm: 0.5, seamNote: 'Procesparameter nog buiten norm!' };
+          state.feedback = { kind: 'warn', head: '▲ Verificatiedoos #' + state.m3VerifyNum + ' nog foutief' + (practiceMode ? '' : ' (−5 pt)'), text: 'Stel ' + v.m3ProcLabel + ' in binnen ' + v.m3ProcMin + '–' + v.m3ProcMax + ' ' + v.m3ProcUnit + ' en test opnieuw.' };
+          E.Sound.play('warn'); render(); return;
+        }
+      }
+      state.m3VerifyBox = { id: state.m3VerifyNum, defect: 'ok', widthMm: v.sampleTargetW, skewMm: 0.5, seamNote: 'Haaks binnen norm, strak & recht' };
+      state.done.m3 = true;
+      state.feedback = { kind: 'ok', head: '✓ Deeltaak 3 behaald' + (practiceMode ? ' (proefpoging)' : ' (' + state.scores.m3 + '/25 pt)') + ' — Verificatiedoos #' + state.m3VerifyNum + ' OK!', text: 'Ga door naar Deeltaak 4.' };
+      E.Sound.play('ok'); checkAllDoneNotification(); render();
+    }
+
+    /* Deeltaak 4 */
+    function clickM4Slot(idx) {
+      if (E.PROFILES[role].level === 'A') return;
+      if (state.selectedSwapIdx === null) {
+        state.selectedSwapIdx = idx; E.Sound.play('click'); render();
+      } else if (state.selectedSwapIdx === idx) {
+        state.selectedSwapIdx = null; render();
+      } else {
+        const copy = state.order.slice(); const tmp = copy[state.selectedSwapIdx]; copy[state.selectedSwapIdx] = copy[idx]; copy[idx] = tmp;
+        state.order = copy; state.selectedSwapIdx = null; state.hoStartH = null; E.Sound.play('click'); render();
+      }
+    }
+    function moveM4(fromIdx, toIdx) {
+      if (toIdx < 0 || toIdx >= state.order.length || fromIdx === toIdx) return;
+      const copy = state.order.slice(); const [m] = copy.splice(fromIdx, 1); copy.splice(toIdx, 0, m);
+      state.order = copy; state.selectedSwapIdx = null; state.hoStartH = null; E.Sound.play('click'); render();
+    }
+    function delMaintM4() {
+      deduct('m4', 8, true, 'safety');
+      state.feedback = { kind: 'danger', head: practiceMode ? '⛔ Veiligheidsblokkade (proefpoging): onderhoud blijft verplicht!' : '⛔ Veiligheidsblokkade (−8 pt): verplicht onderhoud mag nooit worden geschrapt!', text: 'Verplaats het onderhoudsslot binnen het gele TD-tijdvak.' };
+      E.Sound.play('danger'); render();
+    }
+    function submitM4() {
+      const v = state.v, prof = E.PROFILES[role];
+      if (prof.level === 'A') {
+        const okIssues = v.sigAExpected.every((k) => state.sigIssues[k]) && !state.sigIssues.geen;
+        if (okIssues && state.sigTo === 'opB') {
+          state.done.m4 = true;
+          state.feedback = { kind: 'ok', head: '✓ Deeltaak 4 behaald' + (practiceMode ? ' (proefpoging)' : ' (' + state.scores.m4 + '/25 pt)') + ' — Planningsfouten gemeld!', text: allDone() ? 'Alle 4 deeltaken afgerond! Bekijk hieronder je einduitslag.' : 'Rond eventueel openstaande deeltaken af.' };
+          E.Sound.play('ok'); checkAllDoneNotification();
+        } else {
+          deduct('m4', 6, false, 'plan');
+          state.feedback = { kind: 'warn', head: '▲ Melding onvolledig' + (practiceMode ? '' : ' (−6 pt)'), text: 'Controleer de rode conflict-etiketten in het planbord en kies Operator B / ploegleider als ontvanger.' };
+          E.Sound.play('warn');
+        }
+        render(); return;
+      }
+
+      const ev = evalExamSchedule(v, state.order);
+      if (!ev.valid) {
+        deduct('m4', 5, false, 'plan');
+        state.feedback = { kind: 'warn', head: '▲ Planning heeft nog conflicten' + (practiceMode ? '' : ' (−5 pt)'), text: ev.conflicts.join(' ') };
+        E.Sound.play('warn'); render(); return;
+      }
+      const rushSlot = ev.slots.find((s) => s.type === 'rush');
+      const okTime = Number(state.hoStartH) === rushSlot.startH;
+      const okDepts = Boolean(state.hoDepts.logistiek && state.hoDepts.td && state.hoDepts.ploeg && !state.hoDepts.niemand);
+      if (okTime && okDepts) {
+        state.done.m4 = true;
+        state.feedback = { kind: 'ok', head: '✓ Deeltaak 4 behaald' + (practiceMode ? ' (proefpoging)' : ' (' + state.scores.m4 + '/25 pt)') + ' — Planning & overdracht akkoord!', text: allDone() ? 'Alle 4 deeltaken afgerond! Bekijk hieronder je eindscore' + (totalScore() >= 80 ? ' en jouw printbare oefencertificaat.' : '.') : 'Ga naar eventuele openstaande deeltaken.' };
+        E.Sound.play('ok'); checkAllDoneNotification();
+      } else {
+        deduct('m4', 5, false, 'plan');
+        state.feedback = { kind: 'warn', head: '▲ Overdracht klopt niet met jouw planbord' + (practiceMode ? '' : ' (−5 pt)'), text: !okTime ? 'Volgens jouw eigen tijdlijn start de spoedorder om ' + rushSlot.startH + ':00.' : 'Informeer Logistiek, Technische Dienst én Ploeg.' };
+        E.Sound.play('warn');
+      }
+      render();
+    }
+
+    function buildTakeaways() {
+      const tips = [];
+      if (state.notes.safety > 0) tips.push('Veiligheidsvolgorde (kap open/dicht, LOTO-stop vóór mechanisch herstel, verplicht onderhoud nooit schrappen).');
+      if (state.notes.measure > 0) tips.push('Nauwkeurig meten & afstellen (schuifmaat nulstellen, normkaart naast meetwaarde leggen, passing scherp instellen).');
+      if (state.notes.trend > 0) tips.push('Procesbeheersing (kleine regelstappen zonder doorschot, bevestigingsmeting in zuinige zone of tijdige A-melding).');
+      if (state.notes.plan > 0) tips.push('Planningsafstemming (leveruur, ombouw, TD-tijdvak en kloppende ploegoverdracht combineren).');
+      if (tips.length === 0) tips.push('Alle 4 onderdelen veilig, nauwkeurig en in één vloeiende lijn uitgevoerd.');
+      return tips.slice(0, 3);
+    }
+
+    function renderCertificate() {
+      const score = totalScore(), prof = E.PROFILES[role], passed = score >= 80, v = state.v;
+      const today = new Date().toLocaleDateString('nl-NL', { day: '2-digit', month: 'long', year: 'numeric' });
+      const logoUrl = global.FlevoLogoDataUrl || '';
+      const tips = buildTakeaways();
+
+      if (!passed) {
+        return `
+          <section class="panel" style="border:2px solid var(--tech-danger);margin-top:10px;">
+            <h3><span>Einduitslag praktijkproef: ${score}% (nog niet behaald · norm ≥ 80%)</span></h3>
+            <p style="margin:0 0 8px 0;">Door fouten of veiligheidsblokkades kom je uit op <strong>${score}%</strong>. Voor het oefencertificaat is minimaal <strong>80%</strong> vereist.</p>
+            <div class="spec-grid">
+              <div class="spec-tile"><div class="spec-label">1. Opstart</div><div class="spec-val">${state.scores.m1}/25 pt</div></div>
+              <div class="spec-tile"><div class="spec-label">2. Trend</div><div class="spec-val">${state.scores.m2}/25 pt</div></div>
+              <div class="spec-tile"><div class="spec-label">3. Steekproef</div><div class="spec-val">${state.scores.m3}/25 pt</div></div>
+              <div class="spec-tile"><div class="spec-label">4. Planning</div><div class="spec-val">${state.scores.m4}/25 pt</div></div>
+            </div>
+            <div class="hint-box" style="margin-top:10px;">
+              <strong>Aandachtspunten voor je herkansing:</strong>
+              <ul style="margin:4px 0 0 18px;padding:0;">${tips.map((t) => '<li>' + E.esc(t) + '</li>').join('')}</ul>
+            </div>
+            <button type="button" class="btn-primary" id="exRetryAfterFail" style="margin-top:10px;">↻ Herkansen met nieuwe dienstvariant</button>
+          </section>
+        `;
+      }
+
+      return `
+        <section class="certificate-card" id="certificateSection" aria-label="Oefencertificaat praktijkproef">
+          <div class="cert-header">
+            <img class="cert-logo" src="${logoUrl}" alt="MBO College Almere" width="170" height="76">
+            <div style="text-align:right;">
+              <div class="kd-kicker">Oefencertificaat · Praktijkproef</div>
+              <div style="font-size:20px;font-weight:800;color:var(--brand-orange);">KD 23305 · Industriële processen</div>
+            </div>
+          </div>
+          <p style="margin:0 0 10px 0;font-size:14.5px;">Hiermee wordt bevestigd dat onderstaande student de <strong>zelfstandige praktijkproef op fictieve verpakkingslijn FlevoPak-4</strong> met goed gevolg heeft afgerond.</p>
+          <div class="cert-grid">
+            <div class="cert-field">
+              <label for="certNameInput" class="spec-label" style="display:block;margin-bottom:4px;">Naam student <span class="no-print">(invullen vóór print/PDF)</span></label>
+              <input type="text" id="certNameInput" class="cert-name-input" placeholder="Typ je voor- en achternaam" value="${E.esc(state.studentName)}">
+              <div class="print-only-name" id="printOnlyName">${E.esc(state.studentName || 'Naam niet ingevuld')}</div>
+            </div>
+            <div class="cert-field">
+              <div class="spec-label">Gekozen profiel &amp; opleidingscode</div>
+              <div class="spec-val">${E.esc(prof.code)} · ${E.esc(prof.naam)}</div>
+              <div style="font-size:12px;color:var(--text-muted);">Crebonr. ${E.esc(prof.crebo)} · ${E.esc(prof.niveau)}</div>
+            </div>
+            <div class="cert-field">
+              <div class="spec-label">Opdracht &amp; dienstcode</div>
+              <div class="spec-val">Zelfstandige einddienst (${E.esc(v.id)})</div>
+              <div style="font-size:12px;color:var(--text-muted);">${E.esc(v.shiftLabel)}</div>
+            </div>
+            <div class="cert-field">
+              <div class="spec-label">Behaalde score (norm ≥ 80%)</div>
+              <div class="spec-val" style="color:var(--tech-ok);font-size:20px;">✓ ${score}% (Behaald)</div>
+              <div style="font-size:12px;color:var(--text-muted);">Datum: ${E.esc(today)}</div>
+            </div>
+          </div>
+          <div class="spec-grid">
+            <div class="spec-tile"><div class="spec-label">1. Opstart &amp; instelling</div><div class="spec-val">${state.scores.m1}/25</div></div>
+            <div class="spec-tile"><div class="spec-label">2. Trend / afwijking</div><div class="spec-val">${state.scores.m2}/25</div></div>
+            <div class="spec-tile"><div class="spec-label">3. Steekproef &amp; herstel</div><div class="spec-val">${state.scores.m3}/25</div></div>
+            <div class="spec-tile"><div class="spec-label">4. Planning &amp; overdracht</div><div class="spec-val">${state.scores.m4}/25</div></div>
+          </div>
+          <div class="hint-box no-print" style="margin-top:10px;">
+            <strong>Samenvatting voor docent/student:</strong> ${E.esc(tips.join(' '))}
+          </div>
+          <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <button type="button" class="btn-primary" id="btnPrintCert">🖨 Printen / Opslaan als PDF</button>
+            <button type="button" class="btn-secondary" id="exRetryAfterPass">↻ Opnieuw met nieuwe dienstvariant</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMissionBody() {
+      const v = state.v, prof = E.PROFILES[role];
+      if (state.activeTab === 1) {
+        return `
+          <div class="workplace-grid">
+            <section class="panel">
+              <h3><span>Deeltaak 1 · Lijnopstart &amp; ${prof.type === 'mechanisch' ? 'passing' : 'proces-setpoints'}</span><span class="chip">${state.done.m1 ? '✓ ' + state.scores.m1 + '/25' : 'Open'}</span></h3>
+              <div class="svg-stage">
+                ${E.svgLinePassing({
+                  guardClosed: state.guardClosed, railWidth: state.railWidth, targetWidth: v.targetWidth, tol: v.tol,
+                  speed: state.speed, maxSpeed: v.maxSpeed, glueTemp: state.glueTemp, glueMin: v.glueMin, glueMax: v.glueMax,
+                  boxState: state.m1BoxState, boxNumber: state.m1BoxNum, dangerBlocked: state.m1Danger, tested: state.m1Tested
+                })}
+              </div>
+              <div class="spec-grid">
+                <div class="spec-tile"><div class="spec-label">Nieuwe doos</div><div class="spec-val">${E.esc(v.boxType)} (${v.targetWidth} ±${v.tol} mm)</div></div>
+                <div class="spec-tile"><div class="spec-label">Max. snelheid</div><div class="spec-val">12–${v.maxSpeed} d/min</div></div>
+                <div class="spec-tile"><div class="spec-label">Lijmtemperatuur</div><div class="spec-val">${v.glueMin}–${v.glueMax} °C</div></div>
+              </div>
+            </section>
+            <section class="panel">
+              <h3><span>Uitvoering Deeltaak 1 (${E.esc(prof.kort)})</span></h3>
+              <div class="control-group">
+                <div class="control-header"><span>Veiligheidskap (open voor mechanisch omstellen, dicht vóór test)</span><span>${state.guardClosed ? '✓ Dicht' : '⚠ Open'}</span></div>
+                <button type="button" class="${state.guardClosed ? 'btn-secondary' : 'btn-safe'}" id="exGuardBtn" style="width:100%;">${state.guardClosed ? '🔓 Kap openen' : '🔒 Veiligheidskap sluiten & vergrendelen'}</button>
+              </div>
+              ${prof.type === 'mechanisch' ? `
+                <div class="control-group">
+                  <div class="control-header"><label for="exRailR">Mechanische passing ${state.guardClosed ? '(open eerst kap)' : '(vrij)'}</label><span>${state.railWidth} mm</span></div>
+                  <div class="stepper-row">
+                    <button type="button" class="btn-secondary btn-sm" id="exRailM">−2</button>
+                    <input type="range" id="exRailR" min="190" max="290" step="1" value="${state.railWidth}" aria-label="Geleiderbreedte">
+                    <button type="button" class="btn-secondary btn-sm" id="exRailP">+2</button>
+                  </div>
+                </div>
+              ` : `
+                <div class="control-group">
+                  <div class="control-header"><label for="exSpdR">Bandsnelheid (HMI)</label><span>${state.speed} d/min</span></div>
+                  <div class="stepper-row">
+                    <button type="button" class="btn-secondary btn-sm" id="exSpdM">−2</button>
+                    <input type="range" id="exSpdR" min="10" max="40" step="1" value="${state.speed}" aria-label="Bandsnelheid">
+                    <button type="button" class="btn-secondary btn-sm" id="exSpdP">+2</button>
+                  </div>
+                </div>
+                <div class="control-group">
+                  <div class="control-header"><label for="exGlueR">Lijmtemperatuur (HMI)</label><span>${state.glueTemp} °C</span></div>
+                  <div class="stepper-row">
+                    <button type="button" class="btn-secondary btn-sm" id="exGlueM">−2</button>
+                    <input type="range" id="exGlueR" min="124" max="168" step="1" value="${state.glueTemp}" aria-label="Lijmtemperatuur">
+                    <button type="button" class="btn-secondary btn-sm" id="exGlueP">+2</button>
+                  </div>
+                </div>
+              `}
+              <button type="button" class="btn-primary" id="exM1Run" style="width:100%;">▶ Proefdoos testen (#${state.m1BoxNum + 1})</button>
+            </section>
+          </div>
+        `;
+      }
+
+      if (state.activeTab === 2) {
+        const needsConfirm = role === 'P3' && state.m2EcoHits === 1 && !state.done.m2;
+        const kwh = (3.0 + Math.max(0, state.trendVal - v.ecoMin) * 0.08).toFixed(1);
+        return `
+          <div class="workplace-grid">
+            <section class="panel">
+              <h3><span>Deeltaak 2 · HMI Trend &amp; fysiek foutbeeld</span><span class="chip">${state.done.m2 ? '✓ ' + state.scores.m2 + '/25' : 'Open'}</span></h3>
+              <div class="svg-stage">
+                ${E.svgTrendAndBox({
+                  paramLabel: v.paramLabel, unit: v.unit, points: state.trendPts, yMin: v.yMin, yMax: v.yMax,
+                  lsl: v.lsl, usl: v.usl, ecoMin: v.ecoMin, ecoMax: v.ecoMax, showEco: role === 'P3',
+                  boxDefect: state.m2BoxDefect, boxNumber: state.m2BoxNum, targetInput: state.trendInput,
+                  energyKwh: kwh, confirmNeeded: needsConfirm
+                })}
+              </div>
+              <div class="spec-grid">
+                <div class="spec-tile"><div class="spec-label">Normband</div><div class="spec-val">${v.lsl}–${v.usl} ${E.esc(v.unit)}</div></div>
+                <div class="spec-tile"><div class="spec-label">Huidig</div><div class="spec-val">${state.trendVal} ${E.esc(v.unit)}</div></div>
+                <div class="spec-tile"><div class="spec-label">${role === 'P3' ? 'Zuinige zone (2x)' : (role === 'P4' ? 'Doel uitlijning' : 'Rol-eis')}</div><div class="spec-val">${role === 'P3' ? (v.ecoMin + '–' + v.ecoMax + ' ' + v.unit) : (role === 'P4' ? (v.m2MechTarget + ' ±' + v.tol + ' mm') : 'Stap + melden')}</div></div>
+              </div>
+            </section>
+            <section class="panel">
+              <h3><span>Uitvoering Deeltaak 2 (${E.esc(prof.kort)})</span></h3>
+              ${prof.type === 'proces' ? `
+                <div class="control-group">
+                  <div class="control-header"><label for="exTrR">Setpoint (${E.esc(v.paramLabel)})</label><span>${state.trendInput} ${E.esc(v.unit)}</span></div>
+                  <div class="stepper-row">
+                    <button type="button" class="btn-secondary btn-sm" id="exTrM4">−4</button>
+                    <input type="range" id="exTrR" min="${v.minSet}" max="${v.maxSet}" step="1" value="${state.trendInput}" aria-label="Trend setpoint">
+                    <button type="button" class="btn-secondary btn-sm" id="exTrP4">+4</button>
+                  </div>
+                  <button type="button" class="btn-primary" id="exTrApply" style="width:100%;margin-top:8px;">▶ Bijstellen &amp; nieuwe doos testen</button>
+                  ${needsConfirm ? `<button type="button" class="btn-safe" id="exTrConfirm" style="width:100%;margin-top:6px;">✓ Bevestigingsmeting draaien (stabiliteit)</button>` : ''}
+                </div>
+                ${role === 'P1' ? `
+                  <div class="control-group">
+                    <div class="control-header"><span>Gestructureerde storingsmelding (Proces A)</span></div>
+                    <div class="field-group"><span class="field-label">Afwijkende variabele:</span>
+                      <div class="pill-choices">
+                        <button type="button" class="pill-choice ${state.m2RepVar === 'lijm' ? 'active' : ''}" data-m2v="lijm">Lijmtemperatuur</button>
+                        <button type="button" class="pill-choice ${state.m2RepVar === 'vacuum' ? 'active' : ''}" data-m2v="vacuum">Vacuümdruk</button>
+                        <button type="button" class="pill-choice ${state.m2RepVar === 'passing' ? 'active' : ''}" data-m2v="passing">Geleiderbreedte</button>
+                      </div>
+                    </div>
+                    <div class="field-group"><span class="field-label">Richting van drift:</span>
+                      <div class="pill-choices">
+                        <button type="button" class="pill-choice ${state.m2RepDir === 'hoog' ? 'active' : ''}" data-m2d="hoog">Te hoog</button>
+                        <button type="button" class="pill-choice ${state.m2RepDir === 'laag' ? 'active' : ''}" data-m2d="laag">Te laag</button>
+                        <button type="button" class="pill-choice ${state.m2RepDir === 'ruis' ? 'active' : ''}" data-m2d="ruis">Normale ruis</button>
+                      </div>
+                    </div>
+                    <div class="field-group"><span class="field-label">Melden aan:</span>
+                      <div class="pill-choices">
+                        <button type="button" class="pill-choice ${state.m2RepTo === 'opB' ? 'active' : ''}" data-m2t="opB">Operator B / leidinggevende</button>
+                        <button type="button" class="pill-choice ${state.m2RepTo === 'niemand' ? 'active' : ''}" data-m2t="niemand">Geen melding</button>
+                      </div>
+                    </div>
+                    <button type="button" class="btn-primary btn-sm" id="exM2SendA" style="width:100%;">📨 Verstuur melding</button>
+                  </div>
+                ` : `<p style="font-size:13px;color:var(--text-muted);">Regel als Proces B naar de blauwe zuinige zone (${v.ecoMin}–${v.ecoMax} ${E.esc(v.unit)}) en bevestig met een 2e meting.</p>`}
+              ` : (role === 'P2' ? `
+                <div class="control-group">
+                  <div class="control-header"><span>Gestructureerde melding (Mechanisch A · niv. 2)</span></div>
+                  <div class="field-group"><span class="field-label">Gesignaleerde afwijking:</span>
+                    <div class="pill-choices">
+                      <button type="button" class="pill-choice ${state.m2RepVar === v.paramKey ? 'active' : ''}" data-m2v="${v.paramKey}">${E.esc(v.paramLabel)} + doosfout</button>
+                      <button type="button" class="pill-choice ${state.m2RepVar === 'passing' ? 'active' : ''}" data-m2v="passing">Mechanische uitlijning</button>
+                      <button type="button" class="pill-choice ${state.m2RepVar === 'geen' ? 'active' : ''}" data-m2v="geen">Geen afwijking</button>
+                    </div>
+                  </div>
+                  <div class="field-group"><span class="field-label">Trendrichting:</span>
+                    <div class="pill-choices">
+                      <button type="button" class="pill-choice ${state.m2RepDir === 'hoog' ? 'active' : ''}" data-m2d="hoog">Te hoog</button>
+                      <button type="button" class="pill-choice ${state.m2RepDir === 'laag' ? 'active' : ''}" data-m2d="laag">Te laag</button>
+                    </div>
+                  </div>
+                  <div class="field-group"><span class="field-label">Melden aan:</span>
+                    <div class="pill-choices">
+                      <button type="button" class="pill-choice ${state.m2RepTo === 'opB' ? 'active' : ''}" data-m2t="opB">Mechanisch B / leidinggevende</button>
+                      <button type="button" class="pill-choice ${state.m2RepTo === 'niemand' ? 'active' : ''}" data-m2t="niemand">Eerst doordraaien</button>
+                    </div>
+                  </div>
+                  <button type="button" class="btn-primary btn-sm" id="exM2SendA" style="width:100%;">📨 Verstuur melding</button>
+                </div>
+              ` : `
+                <div class="control-group">
+                  <div class="control-header"><span>LOTO-stop &amp; zelf uitlijning bijstellen (Mechanisch B)</span><span>${state.m2LineRunning ? 'DRAAIT' : '✓ STIL'}</span></div>
+                  <div style="display:flex;flex-direction:column;gap:7px;">
+                    <button type="button" class="${state.m2LineRunning ? 'btn-danger' : 'btn-safe'}" id="exM2Stop">${state.m2LineRunning ? '🛑 Lijn veilig stilzetten & vergrendelen' : '✓ Lijn staat veilig stil'}</button>
+                    <div class="control-header" style="margin-bottom:0;"><label for="exM2Rail">Mechanische uitlijning (doel ${v.m2MechTarget} ±${v.tol} mm):</label><span>${state.m2MechInput} mm</span></div>
+                    <div class="stepper-row">
+                      <button type="button" class="btn-secondary btn-sm" id="exM2RM">−1</button>
+                      <input type="range" id="exM2Rail" min="${v.m2MechTarget - 12}" max="${v.m2MechTarget + 12}" step="1" value="${state.m2MechInput}" aria-label="Mechanische uitlijning in millimeter">
+                      <button type="button" class="btn-secondary btn-sm" id="exM2RP">+1</button>
+                    </div>
+                    <button type="button" class="btn-primary" id="exM2Fix">🔧 Uitlijning vastzetten (${state.m2MechInput} mm) &amp; nieuwe doos testen</button>
+                  </div>
+                </div>
+              `)}
+            </section>
+          </div>
+        `;
+      }
+
+      if (state.activeTab === 3) {
+        const box = v.samples[state.selSample], qCount = state.judged.filter((x) => x === 'reject').length;
+        return `
+          <div class="workplace-grid">
+            <section class="panel">
+              <h3><span>Deeltaak 3 · Steekproef, schuifmaat &amp; eerlijke verificatiedoos</span><span class="chip">${state.done.m3 ? '✓ ' + state.scores.m3 + '/25' : 'Open'}</span></h3>
+              <div class="svg-stage">
+                ${E.svgInspectionBench({
+                  box, caliperZeroed: state.caliperZeroed,
+                  measuredDim: state.m3VerifyBox ? true : state.measDim[state.selSample],
+                  measuredSeam: state.m3VerifyBox ? true : state.measSeam[state.selSample],
+                  isJudged: state.judged[state.selSample] !== null,
+                  lineRunning: state.m3LineRunning, quarantineCount: qCount, extraScrap: 0,
+                  newBox: state.m3VerifyBox, showStopBtn: prof.type === 'mechanisch'
+                })}
+              </div>
+              <div class="spec-grid">
+                <div class="spec-tile"><div class="spec-label">Breedte</div><div class="spec-val">${v.sampleTargetW} ±${v.sampleTol} mm</div></div>
+                <div class="spec-tile"><div class="spec-label">Scheefstand</div><div class="spec-val">≤ ${v.sampleMaxSkew} mm</div></div>
+                <div class="spec-tile"><div class="spec-label">${E.esc(v.m3ProcLabel)}</div><div class="spec-val">${v.m3ProcMin}–${v.m3ProcMax} ${E.esc(v.m3ProcUnit)}</div></div>
+              </div>
+            </section>
+            <section class="panel">
+              <h3><span>Uitvoering Deeltaak 3</span></h3>
+              <div class="sample-row">
+                ${v.samples.map((b, i) => `<button type="button" class="sample-card ${i === state.selSample ? 'active' : ''} ${state.judged[i] === 'ok' ? 'judged-ok' : (state.judged[i] === 'reject' ? 'judged-rej' : '')}" data-exb="${i}"><strong>Doos #${b.id}</strong><span style="font-size:11.5px;">${state.judged[i] === 'ok' ? '✓ Goed' : (state.judged[i] === 'reject' ? '✕ Afkeur' : 'Te keuren')}</span></button>`).join('')}
+              </div>
+              <div class="control-group">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px;">
+                  <button type="button" class="${state.caliperZeroed ? 'btn-secondary' : 'btn-primary'} btn-sm" id="exM3Zero">${state.caliperZeroed ? '✓ Nul OK' : '0,0 Nulstellen'}</button>
+                  <button type="button" class="btn-secondary btn-sm" id="exM3Dim">📏 Meten</button>
+                  <button type="button" class="btn-secondary btn-sm" id="exM3Seam">🔍 Loep</button>
+                </div>
+                <div style="display:flex;gap:7px;">
+                  <button type="button" class="btn-safe btn-sm" id="exM3Ok" style="flex:1;">✓ Goedkeur</button>
+                  <button type="button" class="btn-danger btn-sm" id="exM3Rej" style="flex:1;">✕ Afkeur</button>
+                </div>
+              </div>
+              <div class="control-group">
+                <div class="control-header"><span>Zelf bijstellen &amp; nieuwe verificatiedoos</span></div>
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  ${prof.type === 'mechanisch' ? `
+                    <button type="button" class="${state.m3LineRunning ? 'btn-danger' : 'btn-safe'} btn-sm" id="exM3Stop">${state.m3LineRunning ? '🛑 Lijn veilig stilzetten (LOTO)' : '✓ Lijn staat veilig stil'}</button>
+                    <div class="control-header" style="margin-bottom:0;"><label for="exM3Rail">Passing bijstellen:</label><span>${state.m3MechInput} mm</span></div>
+                    <div class="stepper-row">
+                      <button type="button" class="btn-secondary btn-sm" id="exM3RM">−1</button>
+                      <input type="range" id="exM3Rail" min="${v.sampleTargetW - 12}" max="${v.sampleTargetW + 12}" step="1" value="${state.m3MechInput}" aria-label="Passing bijstellen">
+                      <button type="button" class="btn-secondary btn-sm" id="exM3RP">+1</button>
+                    </div>
+                  ` : `
+                    <div class="control-header" style="margin-bottom:0;"><label for="exM3Proc">${E.esc(v.m3ProcLabel)}:</label><span>${state.m3ProcInput} ${E.esc(v.m3ProcUnit)}</span></div>
+                    <div class="stepper-row">
+                      <button type="button" class="btn-secondary btn-sm" id="exM3PM">−2</button>
+                      <input type="range" id="exM3Proc" min="${v.m3ProcMin - 18}" max="${v.m3ProcMax + 18}" step="1" value="${state.m3ProcInput}" aria-label="Procesparameter bijstellen">
+                      <button type="button" class="btn-secondary btn-sm" id="exM3PP">+2</button>
+                    </div>
+                  `}
+                  <button type="button" class="btn-secondary btn-sm" id="exM3Fix">${prof.type === 'mechanisch' ? '🔧 Passing vastzetten (' + state.m3MechInput + ' mm)' : '⚙ Setpoint toepassen (' + state.m3ProcInput + ' ' + v.m3ProcUnit + ')'}</button>
+                  <button type="button" class="btn-primary" id="exM3Ver">▶ Nieuwe verificatiedoos (#${state.m3VerifyNum + 1}) keuren</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      const ev = evalExamSchedule(v, state.order);
+      return `
+        <div class="workplace-grid">
+          <section class="panel">
+            <h3><span>Deeltaak 4 · Interactief planbord, TD-tijdvak &amp; kartonbuffer</span><span class="chip">${state.done.m4 ? '✓ ' + state.scores.m4 + '/25' : 'Open'}</span></h3>
+            <div class="svg-stage">
+              ${E.svgShiftTimeline({
+                slots: ev.slots, deliveryH: v.deliveryH, deadlineH: v.deadlineH,
+                tdStartH: v.tdStartH, tdEndH: v.tdEndH, stockPoints: ev.stockPoints,
+                newBoxReady: state.done.m4, selectedSwapIdx: state.selectedSwapIdx, interactive: prof.level === 'B'
+              })}
+            </div>
+            <div class="spec-grid">
+              <div class="spec-tile"><div class="spec-label">Levering</div><div class="spec-val">+${v.deliveryAmt} om ${v.deliveryH}:00 (start ${v.startStockK2})</div></div>
+              <div class="spec-tile"><div class="spec-label">Monteur TD</div><div class="spec-val">${v.tdStartH}:00–${v.tdEndH}:00</div></div>
+              <div class="spec-tile"><div class="spec-label">Deadline</div><div class="spec-val">Vóór ${v.deadlineH}:00</div></div>
+            </div>
+          </section>
+          <section class="panel">
+            <h3><span>${prof.level === 'A' ? 'Signaleren & melden (Niveau A)' : 'Planning herstellen & dynamische overdracht (Niveau B)'}</span></h3>
+            ${prof.level === 'B' ? `
+              <div class="schedule-list">
+                ${ev.slots.map((s, idx) => `
+                  <div class="sched-item type-${s.type} ${s.conflict ? 'conflict' : ''} ${state.selectedSwapIdx === idx ? 'selected-swap' : ''}" draggable="true" data-exidx="${idx}">
+                    <div class="sched-info">
+                      <div class="sched-title">${E.esc(s.label)}</div>
+                      <div class="sched-meta">${String(s.startH).padStart(2, '0')}:00–${String(s.endH).padStart(2, '0')}:00 (${s.durH}u)${s.shortErr ? ' · ⚠ ' + E.esc(s.shortErr) : ''}</div>
+                    </div>
+                    <div class="sched-actions">
+                      <button type="button" class="btn-secondary btn-sm" data-exup="${idx}" ${idx === 0 ? 'disabled' : ''}>↑ Eerder</button>
+                      <button type="button" class="btn-secondary btn-sm" data-exdn="${idx}" ${idx === ev.slots.length - 1 ? 'disabled' : ''}>↓ Later</button>
+                      ${s.type === 'maint' ? `<button type="button" class="btn-danger btn-sm" id="exDelMaint">✕ Schrappen</button>` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="control-group" style="margin-top:8px;">
+                <div class="control-header"><span>Dynamische ploegoverdracht (eigen tijdlijn)</span></div>
+                <div class="field-group"><span class="field-label">Starttijd Spoedorder volgens jouw planbord:</span>
+                  <div class="pill-choices">${[9, 10, 11, 12].map((h) => `<button type="button" class="pill-choice ${state.hoStartH === h ? 'active' : ''}" data-exh="${h}">${String(h).padStart(2, '0')}:00</button>`).join('')}</div>
+                </div>
+                <div class="field-group"><span class="field-label">Betrokkenen informeren:</span>
+                  <div class="pill-choices">
+                    <button type="button" class="pill-choice ${state.hoDepts.logistiek ? 'active' : ''}" data-exd="logistiek">Logistiek</button>
+                    <button type="button" class="pill-choice ${state.hoDepts.td ? 'active' : ''}" data-exd="td">Technische Dienst</button>
+                    <button type="button" class="pill-choice ${state.hoDepts.ploeg ? 'active' : ''}" data-exd="ploeg">Ploeg</button>
+                    <button type="button" class="pill-choice ${state.hoDepts.niemand ? 'active' : ''}" data-exd="niemand">Niemand</button>
+                  </div>
+                </div>
+                <button type="button" class="btn-primary btn-sm" id="exSubmitM4" style="width:100%;">📨 Overdracht versturen &amp; afronden</button>
+              </div>
+            ` : `
+              <div class="field-group"><span class="field-label">1. Welk(e) knelpunt(en) zie je in het planbord?</span>
+                <div class="pill-choices">
+                  <button type="button" class="pill-choice ${state.sigIssues.tekort ? 'active' : ''}" data-exsi="tekort">Kartonvoorraad te laag vóór levering</button>
+                  <button type="button" class="pill-choice ${state.sigIssues.td ? 'active' : ''}" data-exsi="td">Onderhoud buiten TD-tijdvak</button>
+                  <button type="button" class="pill-choice ${state.sigIssues.ombouw ? 'active' : ''}" data-exsi="ombouw">Ombouw ontbreekt tussen formaten</button>
+                  <button type="button" class="pill-choice ${state.sigIssues.geen ? 'active' : ''}" data-exsi="geen">Geen fout</button>
+                </div>
+              </div>
+              <div class="field-group"><span class="field-label">2. Melden aan:</span>
+                <div class="pill-choices">
+                  <button type="button" class="pill-choice ${state.sigTo === 'opB' ? 'active' : ''}" data-exst="opB">Operator B / ploegleider</button>
+                  <button type="button" class="pill-choice ${state.sigTo === 'niemand' ? 'active' : ''}" data-exst="niemand">Niemand</button>
+                </div>
+              </div>
+              <button type="button" class="btn-primary" id="exSubmitM4" style="width:100%;">📨 Melding versturen &amp; afronden</button>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
+    function render() {
+      const v = state.v;
+      const doneCnt = (state.done.m1 ? 1 : 0) + (state.done.m2 ? 1 : 0) + (state.done.m3 ? 1 : 0) + (state.done.m4 ? 1 : 0);
+      const pct = Math.round((doneCnt / 4) * 100);
+
+      container.innerHTML = `
+        <div class="game-shell">
+          <section class="compact-top">
+            <div class="task-top-row">
+              <div>
+                <h2 class="task-title">Praktijkproef · Zelfstandige einddienst (${E.esc(v.id)} · ${E.esc(v.shiftLabel)})</h2>
+                <p class="task-brief">Je start met 100 punten. Fouten kosten punten. Je uitslag telt pas na de laatste taak. Kies je profiel (P1–P4) en rond alle 4 deeltaken veilig af. Vanaf <strong>80%</strong> ontvang je het oefencertificaat.</p>
+              </div>
+              <div class="meta-row">
+                <span class="chip">Geen tijdslimiet</span>
+                <span class="chip chip-kd">B1-K1-W2/W3/W4 · P1–P4</span>
+                <span class="chip">Norm ≥ 80%</span>
+              </div>
+            </div>
+            <div class="safety-inline" role="note">
+              <span><strong>⚠ Veiligheid telt mee (−8 pt):</strong> Open kap bij start, mechanisch ingrijpen tijdens loop of onderhoud schrappen blokkeert direct.</span>
+            </div>
+            <div class="top-controls-row">
+              <div class="role-bar" role="group" aria-label="Kies profiel voor praktijkproef">
+                <span class="role-bar-label">Profiel:</span>
+                ${['P1', 'P2', 'P3', 'P4'].map((code) => `<button type="button" class="role-btn ${role === code ? 'active' : ''}" data-exrole="${code}" aria-pressed="${role === code}">${E.esc(E.PROFILES[code].kort)}</button>`).join('')}
+              </div>
+              <div class="hud-stats">
+                <span>Deeltaken: ${doneCnt}/4 <span class="progress-track"><span class="progress-fill" style="width:${pct}%"></span></span></span>
+                <span>Score: ${practiceMode ? 'Proef (0 invloed)' : totalScore() + '%'} · Fouten: ${state.errors}</span>
+                <button type="button" class="btn-info-toggle btn-sm ${practiceMode ? 'active' : ''}" id="exPracticeToggle" aria-pressed="${practiceMode}">
+                  ${practiceMode ? '← Terug naar beoordeelde proef' : '🧪 Optionele proefpoging'}
+                </button>
+                <button type="button" class="btn-secondary btn-sm" id="exRetry">↻ Opnieuw</button>
+              </div>
+            </div>
+          </section>
+
+          ${practiceMode ? `
+            <div class="practice-banner" role="status">
+              <span><strong>🧪 Optionele proefpoging actief:</strong> handelingen en fouten tellen nu niet mee voor je score in de praktijkproef.</span>
+              <button type="button" class="btn-primary btn-sm" id="exExitPractice">Terug naar beoordeelde einddienst</button>
+            </div>
+          ` : ''}
+
+          <nav class="mission-steps" aria-label="Deeltaken praktijkproef">
+            ${[
+              { n: 1, t: '1. Opstart & instelling', k: 'm1' },
+              { n: 2, t: '2. Trend & afwijking', k: 'm2' },
+              { n: 3, t: '3. Steekproef & herstel', k: 'm3' },
+              { n: 4, t: '4. Planning & overdracht', k: 'm4' }
+            ].map((m) => `<button type="button" class="mission-tab ${state.activeTab === m.n ? 'active' : ''} ${state.done[m.k] ? 'done' : ''}" data-tab="${m.n}"><strong>${m.t}</strong><span style="font-size:11.5px;">${state.done[m.k] ? '✓ Afgerond (' + state.scores[m.k] + '/25)' : 'Open (' + state.scores[m.k] + '/25)'}</span></button>`).join('')}
+          </nav>
+
+          ${state.feedback ? `
+            <div class="feedback-box fb-${state.feedback.kind} no-print" role="status" aria-live="polite">
+              <div class="fb-head">
+                <span>${E.esc(state.feedback.head)}</span>
+                ${state.feedback.hint ? `<button type="button" class="btn-secondary btn-sm" id="exHintBtn">${state.showHint ? 'Verberg hint' : '💡 Hint tonen'}</button>` : ''}
+              </div>
+              <div>${E.esc(state.feedback.text)}</div>
+              ${state.feedback.hint && state.showHint ? `<div class="hint-box"><strong>Hint:</strong> ${E.esc(state.feedback.hint)}</div>` : ''}
+            </div>
+          ` : ''}
+
+          ${renderMissionBody()}
+          ${allDone() ? renderCertificate() : ''}
+        </div>
+      `;
+
+      // Bindings
+      container.querySelectorAll('[data-exrole]').forEach((b) => b.addEventListener('click', () => { E.Sound.play('click'); initExam(runIdx, b.dataset.exrole); }));
+      document.getElementById('exRetry').addEventListener('click', () => { E.Sound.play('click'); initExam(runIdx + 1, role); });
+      document.getElementById('exPracticeToggle').addEventListener('click', togglePracticeMode);
+      const exExit = document.getElementById('exExitPractice'); if (exExit) exExit.addEventListener('click', togglePracticeMode);
+      container.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { state.activeTab = Number(b.dataset.tab); state.feedback = null; E.Sound.play('click'); render(); }));
+      const hb = document.getElementById('exHintBtn'); if (hb) hb.addEventListener('click', () => { state.showHint = !state.showHint; render(); });
+
+      // Tab 1
+      const guardBtn = document.getElementById('exGuardBtn'); if (guardBtn) guardBtn.addEventListener('click', toggleM1Guard);
+      E.bindSvgClicks(container, '[data-svg-guard]', toggleM1Guard);
+      const railR = document.getElementById('exRailR');
+      if (railR) {
+        railR.addEventListener('input', () => { if (adjustM1Rail(Number(railR.value))) { render(); const el = document.getElementById('exRailR'); if (el) el.focus(); } });
+        document.getElementById('exRailM').addEventListener('click', () => { if (adjustM1Rail(state.railWidth - 2)) { E.Sound.play('click'); render(); } });
+        document.getElementById('exRailP').addEventListener('click', () => { if (adjustM1Rail(state.railWidth + 2)) { E.Sound.play('click'); render(); } });
+      }
+      const bindProcStep = (rId, mId, pId, key, minV, maxV, stp) => {
+        const r = document.getElementById(rId); if (!r) return;
+        r.addEventListener('input', () => { state[key] = Number(r.value); state.m1Tested = false; render(); const el = document.getElementById(rId); if (el) el.focus(); });
+        document.getElementById(mId).addEventListener('click', () => { state[key] = Math.max(minV, state[key] - stp); state.m1Tested = false; E.Sound.play('click'); render(); });
+        document.getElementById(pId).addEventListener('click', () => { state[key] = Math.min(maxV, state[key] + stp); state.m1Tested = false; E.Sound.play('click'); render(); });
+      };
+      bindProcStep('exSpdR', 'exSpdM', 'exSpdP', 'speed', 10, 40, 2);
+      bindProcStep('exGlueR', 'exGlueM', 'exGlueP', 'glueTemp', 124, 168, 2);
+      const m1Run = document.getElementById('exM1Run'); if (m1Run) m1Run.addEventListener('click', runM1Test);
+
+      // Tab 2
+      bindProcStep('exTrR', 'exTrM4', 'exTrP4', 'trendInput', v.minSet, v.maxSet, 4);
+      E.bindSvgClicks(container, '[data-svg-step]', (el) => stepM2(Number(el.dataset.svgStep)));
+      const trApply = document.getElementById('exTrApply'); if (trApply) trApply.addEventListener('click', () => runM2Adjust(false));
+      const trConf = document.getElementById('exTrConfirm'); if (trConf) trConf.addEventListener('click', () => runM2Adjust(true));
+      container.querySelectorAll('[data-m2v]').forEach((b) => b.addEventListener('click', () => { state.m2RepVar = b.dataset.m2v; E.Sound.play('click'); render(); }));
+      container.querySelectorAll('[data-m2d]').forEach((b) => b.addEventListener('click', () => { state.m2RepDir = b.dataset.m2d; E.Sound.play('click'); render(); }));
+      container.querySelectorAll('[data-m2t]').forEach((b) => b.addEventListener('click', () => { state.m2RepTo = b.dataset.m2t; E.Sound.play('click'); render(); }));
+      const m2Send = document.getElementById('exM2SendA'); if (m2Send) m2Send.addEventListener('click', submitM2ReportA);
+      const m2Stop = document.getElementById('exM2Stop'); if (m2Stop) m2Stop.addEventListener('click', () => { state.m2LineRunning = false; E.Sound.play('click'); render(); });
+      bindProcStep('exM2Rail', 'exM2RM', 'exM2RP', 'm2MechInput', v.m2MechTarget - 12, v.m2MechTarget + 12, 1);
+      const m2Fix = document.getElementById('exM2Fix'); if (m2Fix) m2Fix.addEventListener('click', runM2MechBFix);
+
+      // Tab 3
+      container.querySelectorAll('[data-exb]').forEach((b) => b.addEventListener('click', () => { state.selSample = Number(b.dataset.exb); state.m3VerifyBox = null; E.Sound.play('click'); render(); }));
+      const m3Zero = document.getElementById('exM3Zero'); if (m3Zero) m3Zero.addEventListener('click', zeroM3);
+      const m3Dim = document.getElementById('exM3Dim'); if (m3Dim) m3Dim.addEventListener('click', measM3Dim);
+      const m3Seam = document.getElementById('exM3Seam'); if (m3Seam) m3Seam.addEventListener('click', () => { state.measSeam[state.selSample] = true; E.Sound.play('click'); render(); });
+      E.bindSvgClicks(container, '[data-svg-zero]', zeroM3);
+      E.bindSvgClicks(container, '[data-svg-meas]', measM3Dim);
+      E.bindSvgClicks(container, '[data-svg-seam]', () => { state.measSeam[state.selSample] = true; E.Sound.play('click'); render(); });
+      E.bindSvgClicks(container, '[data-svg-stop]', () => { state.m3LineRunning = !state.m3LineRunning; E.Sound.play('click'); render(); });
+      const m3Ok = document.getElementById('exM3Ok'); if (m3Ok) m3Ok.addEventListener('click', () => judgeM3('ok'));
+      const m3Rej = document.getElementById('exM3Rej'); if (m3Rej) m3Rej.addEventListener('click', () => judgeM3('reject'));
+      const m3Stop = document.getElementById('exM3Stop'); if (m3Stop) m3Stop.addEventListener('click', () => { state.m3LineRunning = false; E.Sound.play('click'); render(); });
+      bindProcStep('exM3Rail', 'exM3RM', 'exM3RP', 'm3MechInput', v.sampleTargetW - 12, v.sampleTargetW + 12, 1);
+      bindProcStep('exM3Proc', 'exM3PM', 'exM3PP', 'm3ProcInput', v.m3ProcMin - 18, v.m3ProcMax + 18, 2);
+      const m3Fix = document.getElementById('exM3Fix'); if (m3Fix) m3Fix.addEventListener('click', fixM3);
+      const m3Ver = document.getElementById('exM3Ver'); if (m3Ver) m3Ver.addEventListener('click', verifyM3);
+
+      // Tab 4
+      E.bindSvgClicks(container, '[data-svg-slot]', (el) => clickM4Slot(Number(el.dataset.svgSlot)));
+      container.querySelectorAll('[data-exup]').forEach((b) => b.addEventListener('click', () => moveM4(Number(b.dataset.exup), Number(b.dataset.exup) - 1)));
+      container.querySelectorAll('[data-exdn]').forEach((b) => b.addEventListener('click', () => moveM4(Number(b.dataset.exdn), Number(b.dataset.exdn) + 1)));
+      const delM4 = document.getElementById('exDelMaint'); if (delM4) delM4.addEventListener('click', delMaintM4);
+      container.querySelectorAll('[data-exh]').forEach((b) => b.addEventListener('click', () => { state.hoStartH = Number(b.dataset.exh); E.Sound.play('click'); render(); }));
+      container.querySelectorAll('[data-exd]').forEach((b) => b.addEventListener('click', () => { state.hoDepts[b.dataset.exd] = !state.hoDepts[b.dataset.exd]; E.Sound.play('click'); render(); }));
+      container.querySelectorAll('[data-exsi]').forEach((b) => b.addEventListener('click', () => { state.sigIssues[b.dataset.exsi] = !state.sigIssues[b.dataset.exsi]; E.Sound.play('click'); render(); }));
+      container.querySelectorAll('[data-exst]').forEach((b) => b.addEventListener('click', () => { state.sigTo = b.dataset.exst; E.Sound.play('click'); render(); }));
+      const sm4 = document.getElementById('exSubmitM4'); if (sm4) sm4.addEventListener('click', submitM4);
+      container.querySelectorAll('.sched-item[draggable="true"]').forEach((el) => {
+        el.addEventListener('dragstart', () => { state.dragIdx = Number(el.dataset.exidx); el.classList.add('dragging'); });
+        el.addEventListener('dragend', () => el.classList.remove('dragging'));
+        el.addEventListener('dragover', (e) => e.preventDefault());
+        el.addEventListener('drop', (e) => { e.preventDefault(); const to = Number(el.dataset.exidx); if (state.dragIdx != null && state.dragIdx !== to) moveM4(state.dragIdx, to); state.dragIdx = null; });
+      });
+
+      // Certificaat
+      const nameIn = document.getElementById('certNameInput');
+      if (nameIn) nameIn.addEventListener('input', () => { state.studentName = nameIn.value; const p = document.getElementById('printOnlyName'); if (p) p.textContent = state.studentName || 'Naam niet ingevuld'; });
+      const printBtn = document.getElementById('btnPrintCert'); if (printBtn) printBtn.addEventListener('click', () => window.print());
+      const rFail = document.getElementById('exRetryAfterFail'); if (rFail) rFail.addEventListener('click', () => initExam(runIdx + 1, role));
+      const rPass = document.getElementById('exRetryAfterPass'); if (rPass) rPass.addEventListener('click', () => initExam(runIdx + 1, role));
+    }
+
+    initExam(0, role);
+  }
+
+  global.FlevoGames = global.FlevoGames || {};
+  global.FlevoGames.exam = {
+    id: 'exam', title: 'Praktijkproef · Zelfstandige einddienst', shortTitle: 'Praktijkproef (einddienst)',
+    kd: 'B1-K1-W2/W3/W4 (p. 11–15) · P1–P4 (p. 19–30)', helpHtml: HELP_HTML, mount
+  };
+})(window);
+
+  </script>
+  <script>
+(function() {
+  'use strict';
+  const E = window.FlevoEngine;
+  const G = window.FlevoGames["exam"];
+  E.detectEmbed();
+  document.getElementById('pageMount').innerHTML = E.createShellHtml({
+    logoDataUrl: window.FlevoLogoDataUrl,
+    title: G.title,
+    kicker: 'KD 23305 · Industriële processen · FlevoPak-4',
+    showBackToMenu: false,
+    helpHtml: G.helpHtml
+  });
+  E.wireHeaderControls(null);
+  G.mount(document.getElementById('appRoot'), {
+    onComplete: function() {}
+  });
+})();
+  </script>
+</body>
+</html>

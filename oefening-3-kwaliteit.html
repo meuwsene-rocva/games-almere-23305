@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productkwaliteit & steekproef · MBO College Almere · KD 23305</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23D84000%27/%3E%3Crect x=%277%27 y=%279%27 width=%2718%27 height=%2714%27 rx=%272%27 fill=%27%23FFFFFF%27/%3E%3Cline x1=%277%27 y1=%2716%27 x2=%2725%27 y2=%2716%27 stroke=%27%23D84000%27 stroke-width=%272%27/%3E%3C/svg%3E">
+  <style>
+:root {
+  --brand-orange: #D84000;
+  --brand-orange-hover: #C12800;
+  --brand-orange-soft: #FFF3ED;
+  --text-main: #36404D;
+  --text-muted: #5B6777;
+  --bg-page: #F4F5F7;
+  --bg-card: #FFFFFF;
+  --border-subtle: #DCE2E8;
+  --border-strong: #B8C4D0;
+  /* Vaktechnische & veiligheidskleuren (strikt gescheiden van merkkleur oranje) */
+  --tech-ok: #15803D;
+  --tech-ok-bg: #ECFDF3;
+  --tech-warn: #9A5B00;
+  --tech-warn-bg: #FEF9E7;
+  --tech-danger: #B91C1C;
+  --tech-danger-bg: #FEF2F2;
+  --tech-info: #1D4ED8;
+  --tech-info-bg: #EFF6FF;
+  --tech-steel: #1E3346;
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(20, 45, 64, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--brand-orange); }
+
+/* Header met ongewijzigd MBO College Almere logo op wit */
+.site-header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-subtle);
+  position: static;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.logo-box {
+  background: #FFFFFF;
+  padding: 2px 6px 2px 0;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.college-logo {
+  height: 42px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.title-block {
+  border-left: 2px solid var(--border-subtle);
+  padding-left: 12px;
+  min-width: 0;
+}
+
+.kd-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Knoppen */
+button, .btn {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 7px 13px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  text-decoration: none;
+  color: var(--text-main);
+  background: var(--bg-card);
+}
+
+button:focus-visible, .btn:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--tech-info);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--brand-orange);
+  color: #FFFFFF;
+  border-color: var(--brand-orange);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-orange-hover);
+  border-color: var(--brand-orange-hover);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #EEF2F6;
+}
+
+.btn-danger {
+  background: var(--tech-danger);
+  color: #FFFFFF;
+  border-color: var(--tech-danger);
+}
+
+.btn-danger:hover:not(:disabled) { background: #991B1B; }
+
+.btn-safe {
+  background: var(--tech-ok);
+  color: #FFFFFF;
+  border-color: var(--tech-ok);
+}
+
+.btn-safe:hover:not(:disabled) { background: #166534; }
+
+.btn-info-toggle {
+  background: var(--tech-info-bg);
+  color: var(--tech-info);
+  border: 1px solid #93C5FD;
+}
+
+.btn-info-toggle.active {
+  background: var(--tech-info);
+  color: #FFFFFF;
+  border-color: var(--tech-info);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+/* Main container */
+.main-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 16px 16px;
+}
+
+/* Menu panorama + kaartjes */
+.menu-panorama {
+  background: #142D40;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  color: #FFFFFF;
+}
+
+.menu-pano-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.menu-pano-top h2 {
+  margin: 2px 0 4px 0;
+  font-size: 20px;
+  color: #FFFFFF;
+}
+
+.menu-pano-top p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #CBD5E1;
+  max-width: 720px;
+}
+
+.menu-role-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.menu-role-btn {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #F1F5F9;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.menu-role-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.menu-role-btn.active {
+  background: var(--brand-orange);
+  border-color: #FB923C;
+  color: #FFFFFF;
+}
+
+.field-group {
+  margin-bottom: 8px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.pill-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill-choice {
+  min-height: 38px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+  border-radius: 7px;
+}
+
+.pill-choice:hover:not(:disabled) {
+  background: #F1F5F9;
+}
+
+.pill-choice.active {
+  background: var(--tech-info-bg);
+  border: 2px solid var(--tech-info);
+  color: #1E3A8A;
+  font-weight: 700;
+}
+
+.pano-svg-wrap {
+  background: #0F2333;
+  border: 1px solid #2A465C;
+  border-radius: 10px;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.pano-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.profile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #EEF2F6;
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.chip-dark {
+  background: rgba(255, 255, 255, 0.12);
+  color: #F1F5F9;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.chip-kd {
+  background: var(--tech-info-bg);
+  color: var(--tech-info);
+  border-color: #BFDBFE;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+  gap: 14px;
+}
+
+.game-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.game-card.exam-card {
+  border: 2px solid var(--brand-orange);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.card-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #EEF2F6;
+  color: var(--text-main);
+}
+
+.exam-card .card-badge {
+  background: var(--brand-orange-soft);
+  color: var(--brand-orange);
+}
+
+.card-time {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.game-card h3 { margin: 4px 0; font-size: 16.5px; }
+.game-card p { margin: 0 0 6px 0; font-size: 13.5px; color: var(--text-muted); }
+
+.card-kd {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-page);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.status-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-open { background: #EEF2F6; color: var(--text-muted); }
+.status-done { background: var(--tech-ok-bg); color: var(--tech-ok); border: 1px solid #BBF7D0; }
+
+/* Compact bovenstrook per opdracht (above-the-fold geoptimaliseerd!) */
+.game-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compact-top {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.task-title {
+  margin: 0 0 2px 0;
+  font-size: 17px;
+}
+
+.task-brief {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-main);
+  max-width: 780px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.role-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.role-bar-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.role-btn {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+}
+
+.role-btn.active {
+  background: var(--tech-steel);
+  color: #FFFFFF;
+  border-color: var(--tech-steel);
+}
+
+.safety-inline {
+  background: var(--tech-warn-bg);
+  border: 1px solid #F3D18C;
+  border-left: 4px solid var(--tech-warn);
+  color: #6E3F00;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.role-inline-note {
+  font-size: 12.5px;
+  color: #1E3A8A;
+  background: var(--tech-info-bg);
+  border: 1px solid #BFDBFE;
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+/* HUD strip */
+.hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 7px 12px;
+}
+
+.hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.progress-track {
+  width: 110px;
+  height: 9px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 5px;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--tech-ok);
+  transition: width 0.25s ease;
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Twee-koloms werkplek */
+.workplace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .workplace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  box-shadow: var(--shadow);
+}
+
+.panel h3 {
+  margin: 0 0 8px 0;
+  font-size: 15.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Interactieve SVG werkplek */
+.svg-stage {
+  background: #142D40;
+  border: 2px solid #223E54;
+  border-radius: 10px;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Direct aanklikbare SVG-elementen */
+.svg-hit {
+  cursor: pointer;
+  transition: filter 0.12s ease, opacity 0.12s ease;
+}
+
+.svg-hit:hover {
+  filter: brightness(1.1);
+}
+
+.svg-hit:focus-visible {
+  outline: 3px solid #38BDF8;
+  outline-offset: 2px;
+}
+
+.svg-caption {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 6px 0 0 0;
+}
+
+/* Specificaties */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 7px;
+  margin: 8px 0 0 0;
+}
+
+.spec-tile {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+.spec-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.spec-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Controls */
+.control-group {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-bottom: 9px;
+  background: #FAFBFD;
+}
+
+.control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.stepper-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.stepper-row input[type="range"] {
+  flex: 1;
+  min-width: 90px;
+  accent-color: var(--tech-steel);
+  height: 28px;
+  cursor: pointer;
+}
+
+/* Directe diagnose-feedbackbalk (prominent boven werkplek) */
+.feedback-box {
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fb-ok { background: var(--tech-ok-bg); border-color: #86EFAC; color: #14532D; }
+.fb-warn { background: var(--tech-warn-bg); border-color: #FCD34D; color: #78350F; }
+.fb-danger {
+  background: var(--tech-danger-bg);
+  border-color: #FCA5A5;
+  color: #7F1D1D;
+  border-left: 5px solid var(--tech-danger);
+}
+.fb-info { background: var(--tech-info-bg); border-color: #93C5FD; color: #1E3A8A; }
+
+.fb-head {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hint-box {
+  background: #FFFFFF;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+/* Choice cards */
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 9px 11px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.choice-btn:hover:not(:disabled) {
+  background: #F1F5F9;
+  border-color: var(--tech-steel);
+}
+
+.choice-btn.selected {
+  border: 2px solid var(--tech-info);
+  background: var(--tech-info-bg);
+  font-weight: 600;
+}
+
+/* Help drawer */
+.help-panel {
+  background: #FFFFFF;
+  border: 2px solid var(--tech-steel);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  box-shadow: var(--shadow);
+  margin-bottom: 10px;
+}
+
+.help-panel[hidden] { display: none !important; }
+
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.help-col h4 { margin: 0 0 5px 0; font-size: 13.5px; color: var(--text-main); }
+.help-col ul, .help-col ol { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text-muted); }
+.help-col li { margin-bottom: 3px; }
+
+/* Sample cards */
+.sample-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.sample-card {
+  border: 2px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 6px;
+  background: #FFFFFF;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+}
+
+.sample-card.active { border-color: var(--tech-info); background: var(--tech-info-bg); }
+.sample-card.judged-ok { border-color: var(--tech-ok); }
+.sample-card.judged-rej { border-color: var(--tech-danger); }
+
+/* Schedule compact list (sync met klikbare SVG tijdlijn) */
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.sched-item {
+  border: 1px solid var(--border-strong);
+  border-left: 5px solid var(--tech-steel);
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sched-item[draggable="true"] { cursor: grab; }
+.sched-item.dragging { opacity: 0.5; }
+.sched-item.selected-swap { outline: 2px solid var(--tech-info); background: var(--tech-info-bg); }
+.sched-item.type-maint { border-left-color: var(--tech-warn); background: #FFFDF5; }
+.sched-item.type-rush { border-left-color: var(--tech-info); }
+.sched-item.type-change { border-left-color: #64748B; }
+.sched-item.conflict { border-color: var(--tech-danger); background: var(--tech-danger-bg); }
+
+.sched-info { flex: 1; min-width: 150px; }
+.sched-title { font-weight: 700; font-size: 13.5px; }
+.sched-meta { font-size: 11.5px; color: var(--text-muted); }
+.sched-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+
+/* Praktijkproef tabs & optionele proefpoging banner */
+.mission-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 7px;
+}
+
+.mission-tab {
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: left;
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 44px;
+}
+
+.mission-tab.active { border: 2px solid var(--brand-orange); background: var(--brand-orange-soft); }
+.mission-tab.done { border-color: var(--tech-ok); background: var(--tech-ok-bg); }
+
+.practice-banner {
+  background: #EFF6FF;
+  border: 2px solid var(--tech-info);
+  border-radius: 8px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #1E3A8A;
+  font-size: 13px;
+}
+
+/* Oefencertificaat */
+.certificate-card {
+  background: #FFFFFF;
+  border: 3px solid var(--brand-orange);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-top: 10px;
+}
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.cert-logo { height: 52px; width: auto; display: block; }
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.cert-field {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+
+.cert-name-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 7px 9px;
+  background: #FFFFFF;
+  min-height: 44px;
+}
+
+.print-only-name {
+  display: none;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Footer */
+.site-footer {
+  max-width: 1200px;
+  margin: 14px auto 20px;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Embed / iframe modus */
+body.is-embed .site-footer,
+body.is-embed .embed-hide { display: none !important; }
+body.is-embed .main-wrap { padding: 8px 10px; }
+body.is-embed .header-inner { padding: 6px 10px; }
+body.is-embed .college-logo { height: 36px; }
+
+/* Print / PDF */
+@media print {
+  body { background: #FFFFFF !important; }
+  .site-header, .site-footer, .no-print, .compact-top, .hud-bar,
+  .mission-steps, .workplace-grid, .help-panel, .menu-panorama, .menu-grid, .practice-banner {
+    display: none !important;
+  }
+  .main-wrap { max-width: 100%; padding: 0; margin: 0; }
+  .certificate-card {
+    display: block !important;
+    box-shadow: none !important;
+    border: 3px solid #D84000 !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cert-name-input { display: none !important; }
+  .print-only-name { display: block !important; }
+}
+
+/* Functionele animaties */
+@keyframes boxRollIn {
+  0% { transform: translateX(-95px); opacity: 0.25; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.anim-box-in {
+  animation: boxRollIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes boxPopIn {
+  0% { transform: translateY(-8px); opacity: 0.3; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.anim-box-pop {
+  animation: boxPopIn 0.35s ease-out forwards;
+}
+
+@keyframes rollerSlide {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -24; }
+}
+
+.anim-belt {
+  animation: rollerSlide 0.85s linear infinite;
+}
+
+@keyframes pulseAlert {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.anim-alert {
+  animation: pulseAlert 0.95s ease-in-out infinite;
+}
+
+  </style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <div id="pageMount"></div>
+  <script>
+    window.FlevoLogoDataUrl = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKoAAABMCAIAAAByCbtKAAAKsElEQVR4Xu2bC1TN2R7HrXGFXkiNmIRkeky4C2PGeCeMzKSHjGpM3ctVbqEoKkyWyOvIaKgIuTMTCamkWwZxU5LLpAenVEoP6VSnhx6n17m79vK32/t/8q+blfHf3/VZ/7X/v/37/fb57+85/3OOk35SHkg4rx+FlX74Vn2IIi+bAqH28xpqP6+h9vMaaj+vofbzGmo/r6H28xpqP6+h9vMaaj+vofbzGmo/r6H28xpqP6+h9vMaaj+vofbzGmo/r6H28xpqP6/pA/ufpiQIrBZm3YrCJ96ZyMumQHrH/oYn955vnPvSbz0aVJJXGfDR4JEjxqBBoJgddnHb7RJ9HLB41xKd/vG5i2FlmC8+wUHkZVMgnOwXBXlgZVlGA+AU2RHGf9y2U1FOsUywbq/xdLmPBoNIxOUrcTeSz4aEZR5Y13Q3QnL7PNNflrK/GUr2Z2ipqcALZIispUB6aL+ww2YyCONAQ5VUjadNqQ5wqb8gAPeA5PNHUx4KRaLq6jJRY/RxSeyZprtRfzx41GkZRJL8x2RnVvBKNpFVFAin7SPtB69+shcE5J886g8sHzRA8YXvuuzdqzVHjtWfYPDwYXpBfrGTw0bn70waogKqCwtEL0TpaU/wxaTSppJcsq0spG2teD0hsooC6aH9XXDKap75X/XBqx88A8J9XMLtl2bcikl9mKauNho+J8BRddjIF8WikmJRtQi/gVdfDyF7yqK5vAQrZxVZiNL6qor1FAwATaX56Cx4xwHBxtw0sg9TQsaZWXiUFDwhZ/uE3rR/WIflvgeOxP6euGiBMRjL9ZefPnWG41rHEaoaw4eqD+wvn+Vll7Hj+/Y0v1+UFVQCHSywtci2ssAKuxBZi4J61lorRu0nBxWhB8FAUvQUs7m5shRNA6foLNrng7KfyVllOBuY+tDD6pTVXMEmJ2C8prrmaHXNqfqTE8JDfrB3G/gXRRO9cVX+zvm77EAmvD2MVFH3WTr9W52xSTHhUtk+vXkoUmnjswwQKT1kjwa7FtkQhbE/e4lip6dC5wE4tojLmKqWKlFjXjraBO0JYW3I2P/yiBM6m2Mxqn0KeWKB5cC4MSeV7Nxb/F/2oznFzwvn62iDj3VlfptOWBvOn2VYE7RFEncmaZOl+4qleafd7h9wnDJBT3zM2Wat2yRVteUG40O+ny+59kvT3cibG81OfjdHKsMndJWeieyJwrjCDJg4pFlUhMaxQnJMBtHO7R4XPMmz0Yan8CnCklwrrr0TIey4r4iCPMnmvQKnzWW1H0+SSmNj4+vigtO8bbODdgXs35/j794QcTTvzL4NcyYDj+tDff690XywnBK4MehpaqVGBdfFX2hKuFh/6bDDVwZuhlOkbD7ha/RIZFsUuN31GYniqEDmlByAY4m3NVMFxl3bX5sY2fA4GesAj8D+1tfPLQhIJpdDwZr3Fpz2l6P9WTkFeQUvHkSHHHT5Z25KYmZ89CqTb83MrDPTHgP7JTdC7l0JzRY+3WppPHG87op5s+4e8bzqaPLY2668uBCU1/33dy6r9EBkWxRsczEbmEGRxzdoJlmF5jMWosnMEdhfdfUkeH1jHbDkvB900YR3Aaf9Zb354ElSaeqjzIM+vlZmFuAlvn6Fqfaw4TrjdL289rS0tIrux9854FxRUbty8gRw2xeYzdRXGxEb/FN6bJjCQOWsrFxQXrzTElui0G0xvkaPRD54FNJIZsAAI+BuzETqHlwn+2D5zCn8lADjra/f+5nZlz9vBKfgK4ascmyhXoTFRVIcX/3XbqTciU8Y+4mWwMnW3dY6ysNWTWUU+Hg/RE4h5mqcjZUdMB7gYTTVz2zmRBUV/VEa4NOfQBB4xP9cRHR8qWAttgR4+uNr9Ejkg3+fead+Y7C4SIrLq9/D3uGS95b7t+J/PeDlaraoYN+aMj93DfUxhvOXbHHdLsoTirPTn14KbIgObIg41pQYcWadqe3cL5ZbWG/3OrjN0/tC1C0pm0/YKj0T2fY9hHmtl/isImffEZz2962vfi0N7WhHk8hNVuJAN48lM9zNF0punq0L/7ni+K5JBp+HbndM3LwcfNMLP7JbkhwtfpRYfzPUzXimmryy+bSJh01n2M8wkOuvcCLwRNer9FhkWwqE0/6+1f7R6mNjdjol7bFvuORbFLw1wXNlpmBz8iFX8N6v8cn4JLcVNUGuVxyXgVu9gYqKie44dXllZTkF0zmz/FfOC7MzinFZDqaU5FXIVbCFeiayJwXCaXPfaj/Q/chzDYkR5ae2SWoqCwI3392z+tGuv6+xd1EdpPSx8jA9dQ3wfQ8wWVXV9DPt+V/MAH5fvPKfk0H/OmRv5bXcSGXIiGyhkFyFXKto2zIQybHUQINdi2xIgeAusoqL/UAV5TUSSfOzvEIPi0WWC43Uho8CHht9+RU4AoYoqnp47h6j+Sk8Bfjs9YuITb6RkBEdl8Q0IReSBXiPRBbvSmQtBcLiIimO9he9qAT2l1fUhobFuu8NPLbdtS78J80Ro2d/ORfc2MdoTgCWFwTvPmmzwNLCykDHwMrSBnzsv347LTUjn2kieS7zHkDyKvkqsr5MkYUUCIuLpDjaD/SitDLyWkra42fHHVYUnvOtvXjsH3On2XvsB8Z/PHzUZ1q62T5rxEEex1fOU5Iftt1zZ9il2Lj4P7AmbZIGcjlZcPmjD7KKAmF3ERN3+4G2Hjod8VtIpNMycea9ql99dweEXrhy29Tc5lLEtYCA05fXmTdcPFx1bIPCoCGmi5feSUqrqa7FW3SIXJEVvIxNZBWJtK2NTCYjHxictq9b9gOFuf/tlpdt+Vnvs252WYXlgKT7mU9yix0dXcG7wPoF0ydp6w0fqr7D2Rmv7KyCDXPIdbk8AExkLQlrMhn5wOjGJnZLxWlJcQH7mptbnPcd3yI4FRgWU1r5KkOYr6+lo6Olpzv208VzDPGat6n8N5/GnFQ8ykHkZZMwyehP9dzL/6S8K/vfK5GXjcGkYflYnFFV7Blm3PzyOUgo9e30h8t5tvpYFTjNNlbCIn0OfmG9KGHH9cMjR3FM5pjGiLxsDCYNy8fi4stHi7Ytg+NCt8VVMaewBNaqdrW2yMrpW7q3j92SOMJf2k2rOCZzTGNEXjZKW3MTyJEUPYWnaAkzZg2SCaiwTFk5fQvLY+pComAvcHyVEgtPs4zkmHhj7qPnLm/ezkGkLNBN2nkXineugFNMDjiWeFs/Wz2ZycEGIEccFVhz4xwTh//qB085irxsFDy7Q+gUOpA1RoNYZ1mn7wPsFy9Lwo5rgEcyUrjlayYO1CIuwxKA2lqa4Tj7awU03nVnbBZN4yIhcdkMzPsxE2mtb/8i2tZYTy4HE1jHcNAu5AskM0CT21NamrGpvqJ7+wj/j5XwtRnwp0km0q7XFy8l7IfkO3zOnKKF6Ck4wp+YyTiazF3M6iQwoeK8gAyyDt46JiNkZzLeV3RvH6Wd96Jgw2x4ygRl2Z+1aBBcD04J2/+wdSQzBjTmpTPJ4JhrNQ7tDI+tddUw+c1y3MRUUTC6t49/UpGXTYFQ+3kNtZ/XUPt5DbWf11D7eQ21n9dQ+3kNtZ/XUPt5DbWf11D7eQ21n9dQ+3kNtZ/XUPt5DbWf11D7eQ21n9dQ+3kNtZ/XUPt5DbWf11D7ec3/ABR5aPZtAaoTAAAAAElFTkSuQmCC";
+  </script>
+  <script>
+/* FlevoPak-4 v3.0 Gedeelde Engine & Hoogdetail Anti-Gok Werkplek-SVG's (KD 23305 – MBO College Almere) */
+(function (global) {
+  'use strict';
+
+  const PROFILES = {
+    P1: {
+      code: 'P1', crebo: '25761', niveau: 'Niveau 2', naam: 'Procesoperator A', type: 'proces', level: 'A',
+      kort: 'Proces A (25761 · niv. 2)',
+      samenvatting: 'Bewaakt geautomatiseerd deelproces via parameters/trend; kleine bijstelling binnen kader, bij grotere afwijking tijdig signaleren en melden.'
+    },
+    P2: {
+      code: 'P2', crebo: '25759', niveau: 'Niveau 2', naam: 'Mechanisch operator A', type: 'mechanisch', level: 'A',
+      kort: 'Mechanisch A (25759 · niv. 2)',
+      samenvatting: 'Bouwt mechanisch op/om (passing), controleert proefdoos op producteigenschappen en meldt/escaleert afwijkingen tijdig.'
+    },
+    P3: {
+      code: 'P3', crebo: '25762', niveau: 'Niveau 3', naam: 'Procesoperator B', type: 'proces', level: 'B',
+      kort: 'Proces B (25762 · niv. 3)',
+      samenvatting: 'Analyseert trends en keten, regelt zelfstandig bij met bevestigingsmeting, optimaliseert energiezuinig én bewaakt/herstelt planning.'
+    },
+    P4: {
+      code: 'P4', crebo: '25760', niveau: 'Niveau 3', naam: 'Mechanisch operator B', type: 'mechanisch', level: 'B',
+      kort: 'Mechanisch B (25760 · niv. 3)',
+      samenvatting: 'Stelt zelfstandig mechanische passing af, zet bij herhaalde productafwijking lijn veilig stil om zelf mechanisch te corrigeren én bewaakt/herstelt planning.'
+    }
+  };
+
+  const Sound = {
+    enabled: true,
+    ctx: null,
+    _getCtx() {
+      if (!this.enabled) return null;
+      try {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          this.ctx = new AC();
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return this.ctx;
+      } catch (e) { return null; }
+    },
+    play(type) {
+      const ctx = this._getCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.14);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (type === 'warn') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(310, now);
+          osc.frequency.setValueAtTime(240, now + 0.09);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.24);
+        } else if (type === 'danger') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(195, now);
+          osc.frequency.setValueAtTime(148, now + 0.12);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+          osc.start(now); osc.stop(now + 0.32);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+          osc.start(now); osc.stop(now + 0.06);
+        }
+      } catch (e) {}
+    }
+  };
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function detectEmbed() {
+    let inFrame = false;
+    try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+    const params = new URLSearchParams(window.location.search);
+    const isEmbed = inFrame || params.get('embed') === 'true';
+    if (isEmbed) document.body.classList.add('is-embed');
+    return isEmbed;
+  }
+
+  const SVG_DEFS = `
+    <defs>
+      <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F1F5F9"/>
+        <stop offset="45%" stop-color="#CBD5E1"/>
+        <stop offset="100%" stop-color="#94A3B8"/>
+      </linearGradient>
+      <linearGradient id="gSteelDark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#475569"/>
+        <stop offset="50%" stop-color="#334155"/>
+        <stop offset="100%" stop-color="#1E293B"/>
+      </linearGradient>
+      <linearGradient id="gHmi" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#223D54"/>
+        <stop offset="100%" stop-color="#0F2130"/>
+      </linearGradient>
+      <linearGradient id="gKraftTop" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E5BC8E"/>
+        <stop offset="100%" stop-color="#CC9966"/>
+      </linearGradient>
+      <linearGradient id="gKraftFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D4A373"/>
+        <stop offset="100%" stop-color="#B77E49"/>
+      </linearGradient>
+      <linearGradient id="gKraftSide" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#A66E38"/>
+        <stop offset="100%" stop-color="#875425"/>
+      </linearGradient>
+      <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.10"/>
+      </linearGradient>
+      <pattern id="pHazard" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="7" height="14" fill="#F59E0B"/>
+        <rect x="7" width="7" height="14" fill="#1E293B"/>
+      </pattern>
+      <pattern id="pFloor" width="28" height="28" patternUnits="userSpaceOnUse">
+        <rect width="28" height="28" fill="#1A3244"/>
+        <path d="M28 0H0V28" fill="none" stroke="#28475E" stroke-width="0.9"/>
+      </pattern>
+      <filter id="fSh" x="-10%" y="-10%" width="125%" height="130%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#091520" flood-opacity="0.32"/>
+      </filter>
+    </defs>
+  `;
+
+  function svgScrew(x, y) {
+    return `<circle cx="${x}" cy="${y}" r="4.2" fill="url(#gSteel)" stroke="#475569" stroke-width="1"/><line x1="${x - 2.4}" y1="${y + 1.5}" x2="${x + 2.4}" y2="${y - 1.5}" stroke="#475569" stroke-width="1.2"/>`;
+  }
+
+  function svgLcd(x, y, w, h, valText, size) {
+    const fs = size || 17;
+    return `
+      <g transform="translate(${x},${y})">
+        <rect width="${w}" height="${h}" rx="5" fill="#0B1924" stroke="#475569" stroke-width="1"/>
+        <rect x="3" y="3" width="${w - 6}" height="${h - 6}" rx="3.5" fill="#C7DABD"/>
+        <text x="${w / 2}" y="${h / 2 + fs * 0.36}" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="${fs}" font-weight="700" fill="#182C22">${esc(valText)}</text>
+      </g>
+    `;
+  }
+
+  /* Realistische kartonnen doos — showBadge=false voorkomt verklappende ✓ / ! vóór meting! */
+  function svgCardboardBox(defect, labelText, x, y, scale, showBadge) {
+    const s = scale || 1;
+    const drawBadge = showBadge !== false;
+    const isSkew = defect === 'skewed';
+    const isPinch = defect === 'pinched' || defect === 'crushed';
+    const isLoose = defect === 'loose_flap';
+    const isDent = defect === 'dented_pick';
+    const isLabel = defect === 'crooked_label';
+    const isOk = defect === 'ok';
+
+    const bodyTransform = isSkew ? 'skewX(-11) translate(9, 0)' : (isPinch ? 'scale(0.86, 1.05) translate(10, -2)' : '');
+
+    let defectOverlay = '';
+    if (isPinch) {
+      defectOverlay = `
+        <path d="M19,37 L30,54 L20,73 M91,37 L80,54 L90,73" stroke="#7F1D1D" stroke-width="2.4" fill="none" stroke-dasharray="4 2"/>
+        <path d="M22,25 Q55,36 88,25" stroke="#7F1D1D" stroke-width="2" fill="none"/>
+      `;
+    } else if (isLoose) {
+      defectOverlay = `
+        <polygon points="16,32 54,11 54,27 24,38" fill="#ECC79E" stroke="#6B4423" stroke-width="1.5"/>
+        <polygon points="94,32 56,11 56,27 86,38" fill="#DFB081" stroke="#6B4423" stroke-width="1.5"/>
+        <path d="M36,24 Q55,15 74,24" stroke="#FBBF24" stroke-width="2.4" stroke-dasharray="3 3" fill="none"/>
+      `;
+    } else if (isDent) {
+      defectOverlay = `
+        <ellipse cx="46" cy="29" rx="13" ry="6.5" fill="#8C5B2D" opacity="0.78" stroke="#7F1D1D" stroke-width="1.5"/>
+        <path d="M36,26 L56,32 M39,33 L53,25" stroke="#B91C1C" stroke-width="1.8"/>
+      `;
+    } else if (isSkew) {
+      defectOverlay = `<line x1="16" y1="26" x2="16" y2="88" stroke="#9A5B00" stroke-width="1.6" stroke-dasharray="3 2"/>`;
+    }
+
+    const labelRot = isLabel ? 'rotate(-15 55 60)' : '';
+    let badge = '';
+    if (drawBadge) {
+      badge = isOk
+        ? `<circle cx="98" cy="18" r="10.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1.8"/><text x="98" y="22.5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">✓</text>`
+        : (defect && defect !== 'waiting'
+          ? `<circle cx="98" cy="18" r="10.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.8"/><text x="98" y="22.5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">!</text>`
+          : '');
+    }
+
+    return `
+      <g transform="translate(${x},${y}) scale(${s})" filter="url(#fSh)">
+        <g transform="${bodyTransform}">
+          <ellipse cx="56" cy="91" rx="45" ry="6.5" fill="#0B1924" opacity="0.28"/>
+          <polygon points="94,32 109,23 109,75 94,86" fill="url(#gKraftSide)" stroke="#5A371A" stroke-width="1.4"/>
+          <rect x="16" y="32" width="78" height="54" rx="2" fill="url(#gKraftFront)" stroke="#5A371A" stroke-width="1.5"/>
+          <polygon points="16,32 31,21 109,21 94,32" fill="url(#gKraftTop)" stroke="#5A371A" stroke-width="1.4"/>
+          <line x1="23" y1="26.5" x2="101" y2="26.5" stroke="${isLoose ? '#B91C1C' : '#5A371A'}" stroke-width="${isLoose ? '2.2' : '1.6'}" ${isLoose ? 'stroke-dasharray="4 3"' : ''}/>
+          <g transform="${labelRot}">
+            <rect x="31" y="46" width="48" height="28" rx="2.5" fill="#FFFFFF" stroke="${isLabel && drawBadge ? '#B91C1C' : '#475569'}" stroke-width="1.2"/>
+            <rect x="35" y="50" width="2" height="10" fill="#1E293B"/><rect x="39" y="50" width="1.2" height="10" fill="#1E293B"/>
+            <rect x="42" y="50" width="2.4" height="10" fill="#1E293B"/><rect x="46" y="50" width="1.2" height="10" fill="#1E293B"/>
+            <rect x="49" y="50" width="2" height="10" fill="#1E293B"/><rect x="53" y="50" width="1.5" height="10" fill="#1E293B"/>
+            <rect x="58" y="51" width="17" height="3" fill="#64748B"/><rect x="58" y="56" width="13" height="2.5" fill="#94A3B8"/>
+            <text x="55" y="71" text-anchor="middle" font-size="8" font-weight="800" fill="#1E293B">${esc(labelText || 'FP-4')}</text>
+          </g>
+          ${defectOverlay}
+        </g>
+        ${badge}
+      </g>
+    `;
+  }
+
+  /* 0. Interactief SVG Fabriekspanorama met rol-voortgangsbadges (A/B) */
+  function svgMenuPanorama(completedMap, roleHistoryMap) {
+    const stations = [
+      { id: 'oef1', nr: '01', label: 'Omstellen', sub: 'Passing & kap', x: 34 },
+      { id: 'oef2', nr: '02', label: 'Trend HMI', sub: 'Lijm & vacuüm', x: 182 },
+      { id: 'oef3', nr: '03', label: 'Keurtafel', sub: 'Schuifmaat', x: 330 },
+      { id: 'oef4', nr: '04', label: 'Planbord', sub: 'Order & buffer', x: 478 },
+      { id: 'exam', nr: 'PROEF', label: 'Einddienst', sub: 'Certificaat ≥80%', x: 626 }
+    ];
+
+    const rollers = [];
+    for (let rx = 28; rx <= 730; rx += 20) {
+      rollers.push(`<rect x="${rx}" y="76" width="7" height="38" rx="2" fill="#475569"/>`);
+    }
+
+    const nodes = stations.map((st) => {
+      const done = Boolean(completedMap && completedMap[st.id]);
+      const rolesDone = (roleHistoryMap && roleHistoryMap[st.id]) || [];
+      const isExam = st.id === 'exam';
+      const fillTop = done ? '#15803D' : (isExam ? '#D84000' : '#1D4ED8');
+      const roleTag = rolesDone.length > 0
+        ? `<rect x="68" y="8" width="52" height="20" rx="5" fill="#14532D"/><text x="94" y="21.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#86EFAC">${esc(rolesDone.slice(0, 2).join('·'))}</text>`
+        : '';
+      return `
+        <g class="svg-hit" role="button" tabindex="0" data-pano-open="${st.id}" aria-label="Open ${st.label}: ${st.sub}" transform="translate(${st.x}, 24)">
+          <rect width="128" height="106" rx="10" fill="url(#gHmi)" stroke="${done ? '#4ADE80' : (isExam ? '#FB923C' : '#38BDF8')}" stroke-width="${isExam ? '2.2' : '1.4'}" filter="url(#fSh)"/>
+          <rect x="8" y="8" width="54" height="20" rx="5" fill="${fillTop}"/>
+          <text x="35" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">${done ? '✓ ' : ''}${st.nr}</text>
+          ${roleTag}
+          <text x="10" y="50" font-size="13.5" font-weight="700" fill="#FFFFFF">${st.label}</text>
+          <text x="10" y="67" font-size="10.5" fill="#94A3B8">${st.sub}</text>
+          <rect x="10" y="78" width="108" height="20" rx="5" fill="${isExam ? '#D84000' : '#24455E'}"/>
+          <text x="64" y="91.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">${done ? 'Opnieuw →' : 'Start →'}</text>
+        </g>
+      `;
+    }).join('');
+
+    return `
+      <svg viewBox="0 0 788 154" role="group" aria-label="Interactief overzicht van verpakkingslijn FlevoPak-4 met 5 stations">
+        ${SVG_DEFS}
+        <rect width="788" height="154" rx="8" fill="url(#pFloor)"/>
+        <rect x="12" y="138" width="764" height="8" rx="3" fill="url(#pHazard)" opacity="0.85"/>
+        <rect x="16" y="72" width="756" height="46" rx="6" fill="#1E293B" stroke="#334155"/>
+        ${rollers.join('')}
+        <line x1="22" y1="95" x2="766" y2="95" stroke="#38BDF8" stroke-width="2" stroke-dasharray="10 14" class="anim-belt" opacity="0.55"/>
+        ${nodes}
+      </svg>
+    `;
+  }
+
+  /* 1. FlevoPak-4 Lijn met NEUTRALE LED's vóór testdoos (anti-gokken!) + meedraaiende handwielen */
+  function svgLinePassing(cfg) {
+    const {
+      guardClosed = false,
+      railWidth = 240,
+      targetWidth = 240,
+      tol = 3,
+      speed = 24,
+      maxSpeed = 28,
+      glueTemp = 145,
+      glueMin = 141,
+      glueMax = 149,
+      boxState = 'waiting',
+      boxNumber = 0,
+      dangerBlocked = false,
+      tested = false, // Alleen TRUE nadat de huidige instelling echt met een proefdoos is getest!
+      guardActionAttr = 'data-svg-guard="1"'
+    } = cfg;
+
+    const clampedRail = Math.max(180, Math.min(310, railWidth));
+    const halfGap = 24 + ((clampedRail - 180) / 130) * 30;
+    const topRailY = 142 - halfGap;
+    const botRailY = 142 + halfGap;
+    const targetHalf = 24 + ((Math.max(180, Math.min(310, targetWidth)) - 180) / 130) * 30;
+    const boxHalfH = targetHalf - 2;
+    const clearance = railWidth - targetWidth;
+    const passOk = Math.abs(clearance) <= tol;
+    const speedOk = speed <= maxSpeed && speed >= 10;
+    const glueOk = glueTemp >= glueMin && glueTemp <= glueMax;
+
+    // Anti-gokken: LED's blijven neutraal (#64748B) zolang de nieuwe stand niet getest is met een proefdoos!
+    const ledPass = !tested ? '#64748B' : (passOk ? '#22C55E' : '#EF4444');
+    const ledSpeed = !tested ? '#64748B' : (speedOk ? '#22C55E' : '#EF4444');
+    const ledGlue = !tested ? '#64748B' : (glueOk ? '#22C55E' : '#EF4444');
+
+    // Handwiel-draaistand (visuele spaak beweegt bij elke mm-verstelling)
+    const spokeShift = ((railWidth % 12) - 6);
+
+    const rollers = [];
+    for (let rx = 34; rx <= 376; rx += 20) {
+      rollers.push(`<rect x="${rx}" y="86" width="8" height="112" rx="3" fill="url(#gSteel)" stroke="#64748B" stroke-width="0.8"/>`);
+    }
+
+    let boxX = 54, boxTransform = '', animClass = '';
+    if (boxState === 'ok') { boxX = 288; animClass = 'anim-box-in'; }
+    else if (boxState === 'pinched') { boxX = 166; boxTransform = 'scale(1, 0.84) translate(0, 22)'; animClass = 'anim-box-in'; }
+    else if (boxState === 'skewed') { boxX = 262; boxTransform = `rotate(-11 ${boxX + 30} 142)`; animClass = 'anim-box-in'; }
+    else if (boxState === 'loose_flap') { boxX = 288; animClass = 'anim-box-in'; }
+
+    const calloutTitle = !tested ? 'Nog niet getest'
+      : (boxState === 'ok' ? 'Proefdoos #' + boxNumber + ': OK'
+        : (boxState === 'pinched' ? 'GEKNELD (te krap)'
+          : (boxState === 'skewed' ? 'SCHEEF (te ruim)' : 'KLEP LOS (proces)')));
+    const calloutCol = !tested ? '#475569' : (boxState === 'ok' ? '#15803D' : '#B91C1C');
+
+    const guardSvg = guardClosed
+      ? `<g class="svg-hit" role="button" tabindex="0" ${guardActionAttr} aria-label="Veiligheidskap is dicht. Klik om te openen voor mechanisch omstellen.">
+           <rect x="132" y="72" width="150" height="140" rx="8" fill="url(#gGlass)" stroke="#22C55E" stroke-width="2.5"/>
+           <rect x="150" y="42" width="114" height="24" rx="6" fill="#15803D" stroke="#86EFAC" stroke-width="1.2"/>
+           <text x="207" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">🔒 KAP DICHT</text>
+         </g>`
+      : `<g class="svg-hit" role="button" tabindex="0" ${guardActionAttr} aria-label="Veiligheidskap staat open. Klik om kap te sluiten en vergrendelen.">
+           <rect x="132" y="72" width="150" height="140" rx="8" fill="rgba(185, 28, 28, 0.08)" stroke="#EF4444" stroke-width="2.2" stroke-dasharray="6 4"/>
+           <rect x="128" y="38" width="158" height="28" rx="6" fill="#B91C1C" stroke="#FCA5A5" stroke-width="1.5" class="${dangerBlocked ? 'anim-alert' : ''}"/>
+           <text x="207" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">⚠ KAP OPEN (klik dicht)</text>
+         </g>`;
+
+    return `
+      <svg viewBox="0 0 600 288" role="group" aria-label="FlevoPak-4 dozenvouwer met klikbare veiligheidskap, stalen spindels en proefdoos">
+        ${SVG_DEFS}
+        <rect width="600" height="288" rx="8" fill="url(#pFloor)"/>
+        <rect x="12" y="274" width="576" height="6" rx="2" fill="url(#pHazard)" opacity="0.8"/>
+
+        <rect x="12" y="10" width="392" height="256" rx="10" fill="url(#gHmi)" stroke="#335570" stroke-width="1.5" filter="url(#fSh)"/>
+        <text x="24" y="28" font-size="11.5" font-weight="700" fill="#E2E8F0">FlevoPak-4 · Bovenaanzicht (klik kap open/dicht)</text>
+        ${svgScrew(390, 22)}
+
+        <rect x="24" y="80" width="366" height="124" rx="7" fill="url(#gSteelDark)" stroke="#64748B" stroke-width="1.4"/>
+        ${rollers.join('')}
+        <line x1="32" y1="142" x2="380" y2="142" stroke="#38BDF8" stroke-width="2" stroke-dasharray="10 14" class="${guardClosed && tested ? 'anim-belt' : ''}" opacity="0.45"/>
+
+        <!-- Mechanische spindels + draaiende handwielen -->
+        <rect x="164" y="70" width="8" height="${Math.max(4, topRailY - 76).toFixed(1)}" fill="url(#gSteel)"/>
+        <rect x="246" y="70" width="8" height="${Math.max(4, topRailY - 76).toFixed(1)}" fill="url(#gSteel)"/>
+        <rect x="164" y="${(botRailY + 8).toFixed(1)}" width="8" height="${Math.max(4, 214 - botRailY - 8).toFixed(1)}" fill="url(#gSteel)"/>
+        <rect x="246" y="${(botRailY + 8).toFixed(1)}" width="8" height="${Math.max(4, 214 - botRailY - 8).toFixed(1)}" fill="url(#gSteel)"/>
+        <rect x="156" y="67" width="24" height="6" rx="2" fill="#F59E0B"/><rect x="${166 + spokeShift * 0.6}" y="66" width="4" height="8" fill="#1E293B"/>
+        <rect x="238" y="67" width="24" height="6" rx="2" fill="#F59E0B"/><rect x="${248 + spokeShift * 0.6}" y="66" width="4" height="8" fill="#1E293B"/>
+        <rect x="156" y="211" width="24" height="6" rx="2" fill="#F59E0B"/><rect x="${166 - spokeShift * 0.6}" y="210" width="4" height="8" fill="#1E293B"/>
+        <rect x="238" y="211" width="24" height="6" rx="2" fill="#F59E0B"/><rect x="${248 - spokeShift * 0.6}" y="210" width="4" height="8" fill="#1E293B"/>
+
+        <!-- Stalen geleiderails -->
+        <rect x="118" y="${(topRailY - 9).toFixed(1)}" width="176" height="9" rx="2" fill="url(#gSteel)" stroke="#0F172A" stroke-width="1.2"/>
+        <rect x="118" y="${botRailY.toFixed(1)}" width="176" height="9" rx="2" fill="url(#gSteel)" stroke="#0F172A" stroke-width="1.2"/>
+
+        <!-- Lijmkop & sensor (LED alleen gekleurd na testdoos!) -->
+        <rect x="258" y="118" width="22" height="48" rx="4" fill="#0F172A" stroke="#64748B" stroke-width="1.2"/>
+        <circle cx="269" cy="136" r="5.5" fill="${ledGlue}"/>
+        <text x="269" y="159" text-anchor="middle" font-size="7.5" font-weight="800" fill="#CBD5E1">LIJM</text>
+
+        <!-- Doos op de transportband -->
+        <g class="${tested ? animClass : ''}" transform="${tested ? boxTransform : ''}">
+          <rect x="${tested ? boxX : 54}" y="${(142 - boxHalfH).toFixed(1)}" width="62" height="${(boxHalfH * 2).toFixed(1)}" rx="3" fill="url(#gKraftFront)" stroke="#5A371A" stroke-width="2"/>
+          <line x1="${tested ? boxX : 54}" y1="142" x2="${(tested ? boxX : 54) + 62}" y2="142" stroke="${tested && boxState === 'loose_flap' ? '#EF4444' : '#5A371A'}" stroke-width="1.6"/>
+          <rect x="${(tested ? boxX : 54) + 14}" y="130" width="34" height="24" rx="2" fill="#FFFFFF" stroke="#475569"/>
+          <text x="${(tested ? boxX : 54) + 31}" y="145" text-anchor="middle" font-size="9" font-weight="800" fill="#1E293B">${boxNumber > 0 ? '#' + boxNumber : 'PROEF'}</text>
+        </g>
+
+        ${guardSvg}
+
+        <!-- LCD-uitleesbalk met neutrale LED's vóór testdoos -->
+        ${svgLcd(24, 224, 114, 32, railWidth + ' mm', 13)}
+        ${svgLcd(148, 224, 114, 32, speed + ' d/m', 13)}
+        ${svgLcd(272, 224, 118, 32, glueTemp + ' °C', 13)}
+        <circle cx="33" cy="233" r="3.5" fill="${ledPass}" data-led="pass"/>
+        <circle cx="157" cy="233" r="3.5" fill="${ledSpeed}" data-led="speed"/>
+        <circle cx="281" cy="233" r="3.5" fill="${ledGlue}" data-led="glue"/>
+
+        <!-- Rechter paneel: Uitvergroot fysiek doosresultaat -->
+        <rect x="414" y="10" width="174" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#fSh)"/>
+        <rect x="414" y="10" width="174" height="30" rx="9" fill="#1E3346"/>
+        <text x="501" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">DETAIL · PROEFDOOS</text>
+
+        <g class="${tested ? 'anim-box-pop' : ''}">
+          ${svgCardboardBox(tested ? boxState : '', boxNumber > 0 ? '#' + boxNumber : 'PROEF', 438, 60, 1.08, tested)}
+        </g>
+
+        <rect x="424" y="176" width="154" height="34" rx="7" fill="${calloutCol}"/>
+        <text x="501" y="197" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">${esc(calloutTitle)}</text>
+        <text x="501" y="228" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">
+          ${tested ? ('Gemeten speling: ' + (clearance >= 0 ? '+' : '') + clearance + ' mm') : 'Test eerst een proefdoos'}
+        </text>
+        <text x="501" y="246" text-anchor="middle" font-size="10" fill="#64748B">LED’s tonen resultaat na test</text>
+      </svg>
+    `;
+  }
+
+  /* 2. HMI Trendmonitor met energie-indicator (Proces B) & directe HMI-knoppen */
+  function svgTrendAndBox(cfg) {
+    const {
+      paramLabel = 'Lijmtemperatuur', unit = '°C', points = [], yMin = 125, yMax = 170,
+      lsl = 142, usl = 154, ecoMin = null, ecoMax = null, showEco = false,
+      boxDefect = 'loose_flap', boxNumber = 1, targetInput = null,
+      energyKwh = null, confirmNeeded = false, stepAttrPrefix = 'data-svg-step'
+    } = cfg;
+
+    const gx = 52, gy = 40, gw = 308, gh = 154;
+    const mapY = (v) => gy + gh - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * gh;
+    const maxPts = Math.max(points.length - 1, 7);
+    const mapX = (i) => gx + (i / maxPts) * gw;
+
+    const yUsl = mapY(usl), yLsl = mapY(lsl);
+    let ecoRect = '';
+    if (showEco && ecoMin != null && ecoMax != null) {
+      const yET = mapY(ecoMax), yEB = mapY(ecoMin);
+      ecoRect = `<rect x="${gx}" y="${yET.toFixed(1)}" width="${gw}" height="${Math.max(3, yEB - yET).toFixed(1)}" fill="rgba(56, 189, 248, 0.22)" stroke="#38BDF8" stroke-dasharray="3 2"/>
+        <text x="${gx + 6}" y="${(yEB - 3).toFixed(1)}" font-size="8.5" font-weight="700" fill="#7DD3FC">Zuinige zone (${ecoMin}–${ecoMax})</text>`;
+    }
+
+    const polyPts = points.map((v, i) => `${mapX(i).toFixed(1)},${mapY(v).toFixed(1)}`).join(' ');
+    const lastVal = points[points.length - 1];
+    const lastInSpec = lastVal >= lsl && lastVal <= usl;
+    const setShow = targetInput != null ? targetInput : lastVal;
+
+    const dots = points.map((v, i) => {
+      const ok = v >= lsl && v <= usl;
+      const isLast = i === points.length - 1;
+      return `<circle cx="${mapX(i).toFixed(1)}" cy="${mapY(v).toFixed(1)}" r="${isLast ? 5.5 : 3.5}" fill="${ok ? '#22C55E' : '#EF4444'}" stroke="#0F2130" stroke-width="1.5"/>`;
+    }).join('');
+
+    const defectLabel = boxDefect === 'ok' ? 'Nieuwe doos #' + boxNumber + ': OK'
+      : (boxDefect === 'loose_flap' ? 'Doos #' + boxNumber + ': klep los' : 'Doos #' + boxNumber + ': deuk / scheef');
+
+    return `
+      <svg viewBox="0 0 600 268" role="group" aria-label="Industriële HMI trendmonitor ${esc(paramLabel)} met directe bedienknoppen en fysieke doosuitvoer">
+        ${SVG_DEFS}
+        <rect width="600" height="268" rx="8" fill="url(#pFloor)"/>
+
+        <rect x="12" y="10" width="386" height="248" rx="10" fill="url(#gHmi)" stroke="#335570" stroke-width="1.5" filter="url(#fSh)"/>
+        <text x="24" y="29" font-size="11.5" font-weight="700" fill="#E2E8F0">HMI · ${esc(paramLabel)} (${esc(unit)})</text>
+        ${svgLcd(284, 14, 102, 24, lastVal + ' ' + unit, 12.5)}
+
+        <rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="4" fill="#0B1924" stroke="#335570"/>
+        <rect x="${gx}" y="${yUsl.toFixed(1)}" width="${gw}" height="${Math.max(2, yLsl - yUsl).toFixed(1)}" fill="rgba(34, 197, 94, 0.16)"/>
+        ${ecoRect}
+        <line x1="${gx}" y1="${yUsl.toFixed(1)}" x2="${gx + gw}" y2="${yUsl.toFixed(1)}" stroke="#EF4444" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <line x1="${gx}" y1="${yLsl.toFixed(1)}" x2="${gx + gw}" y2="${yLsl.toFixed(1)}" stroke="#EF4444" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="${gx - 5}" y="${(yUsl + 4).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="#FCA5A5">${usl}</text>
+        <text x="${gx - 5}" y="${(yLsl + 4).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="#FCA5A5">${lsl}</text>
+        <text x="${gx - 5}" y="${gy + 9}" text-anchor="end" font-size="8.5" fill="#94A3B8">${yMax}</text>
+        <text x="${gx - 5}" y="${gy + gh}" text-anchor="end" font-size="8.5" fill="#94A3B8">${yMin}</text>
+        <polyline fill="none" stroke="#38BDF8" stroke-width="2.5" points="${polyPts}"/>
+        ${dots}
+
+        <text x="24" y="224" font-size="10" font-weight="700" fill="#CBD5E1">HMI-stappen:</text>
+        <g class="svg-hit" role="button" tabindex="0" ${stepAttrPrefix}="-4" aria-label="Verlaag setpoint met 4">
+          <rect x="96" y="208" width="44" height="32" rx="6" fill="#24455E" stroke="#64748B"/><text x="118" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">−4</text>
+        </g>
+        <g class="svg-hit" role="button" tabindex="0" ${stepAttrPrefix}="-1" aria-label="Verlaag setpoint met 1">
+          <rect x="146" y="208" width="38" height="32" rx="6" fill="#24455E" stroke="#64748B"/><text x="165" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">−1</text>
+        </g>
+        ${svgLcd(190, 208, 94, 32, setShow + ' ' + unit, 13)}
+        <g class="svg-hit" role="button" tabindex="0" ${stepAttrPrefix}="1" aria-label="Verhoog setpoint met 1">
+          <rect x="290" y="208" width="38" height="32" rx="6" fill="#24455E" stroke="#64748B"/><text x="309" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">+1</text>
+        </g>
+        <g class="svg-hit" role="button" tabindex="0" ${stepAttrPrefix}="4" aria-label="Verhoog setpoint met 4">
+          <rect x="334" y="208" width="44" height="32" rx="6" fill="#24455E" stroke="#64748B"/><text x="356" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">+4</text>
+        </g>
+
+        <!-- Rechter paneel: Uitvoer dooslijn + energie/stabiliteit -->
+        <rect x="408" y="10" width="180" height="248" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#fSh)"/>
+        <rect x="408" y="10" width="180" height="30" rx="9" fill="#1E3346"/>
+        <text x="498" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">UITVOER · NIEUWE DOOS</text>
+        <g class="anim-box-pop" key="${boxNumber}">
+          ${svgCardboardBox(boxDefect, '#' + boxNumber, 434, 52, 1.04, true)}
+        </g>
+        <rect x="418" y="168" width="160" height="32" rx="7" fill="${boxDefect === 'ok' ? '#15803D' : '#B91C1C'}"/>
+        <text x="498" y="188" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">${esc(defectLabel)}</text>
+        ${showEco && energyKwh != null ? `
+          <rect x="418" y="208" width="160" height="40" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+          <text x="498" y="224" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Energie: ${energyKwh} kWh / 100 dz</text>
+          <text x="498" y="240" text-anchor="middle" font-size="9" font-weight="700" fill="${confirmNeeded ? '#9A5B00' : '#15803D'}">
+            ${confirmNeeded ? '▲ Draai 2e bevestigingsmeting!' : (lastInSpec ? '✓ Stabiel in norm' : '▲ Nog buiten norm')}
+          </text>
+        ` : `
+          <text x="498" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="${lastInSpec ? '#15803D' : '#B91C1C'}">
+            ${lastInSpec ? '✓ Proces binnen norm' : '▲ Buiten norm (' + lsl + '–' + usl + ')'}
+          </text>
+        `}
+      </svg>
+    `;
+  }
+
+  /* 3. Keurtafel ZONDER verklappende ✓/! op ongemeten dozen + echte vergrote LOEP-uitsnede */
+  function svgInspectionBench(cfg) {
+    const {
+      box = { id: 1, defect: 'ok', widthMm: 240, skewMm: 0, seamNote: 'Strak gesloten' },
+      caliperZeroed = true,
+      measuredDim = false,
+      measuredSeam = false,
+      isJudged = false,
+      lineRunning = true,
+      quarantineCount = 0,
+      extraScrap = 0,
+      newBox = null,
+      showStopBtn = true,
+      stopAttr = 'data-svg-stop="1"',
+      zeroAttr = 'data-svg-zero="1"',
+      measAttr = 'data-svg-meas="1"',
+      seamAttr = 'data-svg-seam="1"'
+    } = cfg;
+
+    const showBox = newBox || box;
+    const isNew = Boolean(newBox);
+    const jawRightX = measuredDim ? 242 : 292;
+    const lcdVal = !caliperZeroed ? '--- mm' : (measuredDim ? showBox.widthMm.toFixed(1) + ' mm' : '0.0 mm');
+
+    const totalRej = quarantineCount + extraScrap;
+    const stackBoxes = [];
+    for (let k = 0; k < Math.min(totalRej, 6); k++) {
+      const col = k % 2, row = Math.floor(k / 2);
+      stackBoxes.push(`<rect x="${446 + col * 58}" y="${208 - row * 22}" width="50" height="18" rx="2" fill="url(#gKraftFront)" stroke="#7F1D1D" stroke-width="1.2"/>`);
+    }
+
+    // Echte vergrote visuele loep-uitsnede zodra student op LOEP klikt!
+    let loepVisual = `<text x="34" y="28" text-anchor="middle" font-size="9" font-weight="800" fill="#1E293B">LOEP</text>
+      <text x="34" y="40" text-anchor="middle" font-size="8" font-weight="700" fill="#1D4ED8">Klik naad</text>`;
+    if (measuredSeam) {
+      if (showBox.defect === 'loose_flap') {
+        loepVisual = `<rect x="14" y="18" width="40" height="24" rx="3" fill="#DEB384"/>
+          <path d="M16,30 L34,20 L52,30" stroke="#B91C1C" stroke-width="2.5" fill="none" stroke-dasharray="3 2"/>
+          <text x="34" y="48" text-anchor="middle" font-size="7.5" font-weight="800" fill="#B91C1C">KLEP LOS</text>`;
+      } else if (showBox.defect === 'crooked_label') {
+        loepVisual = `<rect x="14" y="18" width="40" height="24" rx="3" fill="#C99663"/>
+          <rect x="20" y="23" width="26" height="14" rx="1" fill="#FFF" stroke="#B91C1C" stroke-width="1.4" transform="rotate(-16 33 30)"/>
+          <text x="34" y="48" text-anchor="middle" font-size="7.5" font-weight="800" fill="#B91C1C">SCHEEF</text>`;
+      } else {
+        loepVisual = `<rect x="14" y="18" width="40" height="24" rx="3" fill="#DEB384"/>
+          <line x1="16" y1="30" x2="52" y2="30" stroke="#15803D" stroke-width="2.6"/>
+          <text x="34" y="48" text-anchor="middle" font-size="7.5" font-weight="800" fill="#15803D">NAAD OK</text>`;
+      }
+    }
+
+    return `
+      <svg viewBox="0 0 600 284" role="group" aria-label="Keurtafel met klikbare digitale schuifmaat, vergrotende inspectieloep, LOTO-stopknop en quarantainebak">
+        ${SVG_DEFS}
+        <rect width="600" height="284" rx="8" fill="url(#pFloor)"/>
+
+        <rect x="12" y="10" width="404" height="36" rx="8" fill="${lineRunning ? '#FEF9E7' : '#ECFDF3'}" stroke="${lineRunning ? '#F59E0B' : '#22C55E'}" stroke-width="1.5"/>
+        <circle cx="30" cy="28" r="7" fill="${lineRunning ? '#D97706' : '#15803D'}" class="${lineRunning ? 'anim-alert' : ''}"/>
+        <text x="45" y="32" font-size="11.5" font-weight="800" fill="${lineRunning ? '#78350F' : '#14532D'}">
+          ${lineRunning ? 'FlevoPak-4: DRAAIT (niet mechanisch ingrijpen)' : '🔒 FlevoPak-4: VEILIG STIL & VERGRENDELD'}
+        </text>
+        ${showStopBtn ? `
+          <g class="svg-hit" role="button" tabindex="0" ${stopAttr} aria-label="${lineRunning ? 'Zet lijn veilig stil' : 'Herstart lijn veilig'}">
+            <rect x="424" y="10" width="164" height="36" rx="8" fill="${lineRunning ? '#B91C1C' : '#15803D'}" stroke="#FFFFFF" stroke-width="1.5" filter="url(#fSh)"/>
+            <text x="506" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">${lineRunning ? '🛑 STOP & VERGRENDEL' : '▶ VEILIG HERSTARTEN'}</text>
+          </g>
+        ` : ''}
+
+        <rect x="12" y="54" width="404" height="218" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#fSh)"/>
+        <rect x="12" y="54" width="404" height="28" rx="9" fill="#1E3346"/>
+        <text x="24" y="72" font-size="11" font-weight="700" fill="#FFFFFF">
+          ${isNew ? (showBox.defect === 'ok' ? '✓ Nieuwe verificatiedoos #' + showBox.id + ' binnen norm' : '▲ Nieuwe verificatiedoos #' + showBox.id + ' nog buiten norm!') : 'Keurtafel · Steekproefdoos #' + showBox.id + ' (meet en beoordeel zelf)'}
+        </text>
+
+        <!-- Digitale schuifmaat -->
+        <g transform="translate(26, 90)">
+          <rect x="0" y="14" width="356" height="16" rx="2" fill="url(#gSteel)" stroke="#64748B"/>
+          <path d="M24,16v8 M44,16v5 M64,16v8 M84,16v5 M104,16v8 M124,16v5 M144,16v8 M164,16v5 M184,16v8 M204,16v5 M224,16v8 M244,16v5 M264,16v8 M284,16v5 M304,16v8 M324,16v5" stroke="#475569" stroke-width="1"/>
+          <path d="M114,30 L114,88 L100,78 L96,30 Z" fill="url(#gSteel)" stroke="#475569" stroke-width="1.2"/>
+          <g class="svg-hit" role="button" tabindex="0" ${measAttr} aria-label="Sluit schuifmaatbek en meet breedte en haaksheid">
+            <path d="M${jawRightX},30 L${jawRightX},88 L${jawRightX + 14},78 L${jawRightX + 18},30 Z" fill="url(#gSteel)" stroke="#475569" stroke-width="1.2"/>
+            <rect x="${jawRightX - 52}" y="0" width="116" height="44" rx="7" fill="url(#gHmi)" stroke="#64748B" filter="url(#fSh)"/>
+            ${svgLcd(jawRightX - 45, 5, 102, 22, lcdVal, 12)}
+            <text x="${jawRightX + 6}" y="39" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7DD3FC">${measuredDim ? '✓ GEMETEN' : 'KLIK = METEN'}</text>
+          </g>
+          <g class="svg-hit" role="button" tabindex="0" ${zeroAttr} aria-label="Stel digitale schuifmaat op nul">
+            <rect x="6" y="4" width="66" height="24" rx="5" fill="${caliperZeroed ? '#15803D' : '#D84000'}" stroke="#FFFFFF" stroke-width="1"/>
+            <text x="39" y="19.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${caliperZeroed ? '✓ NUL' : 'NULSTEL'}</text>
+          </g>
+        </g>
+
+        <!-- Kartonnen doos: GEEN verklappende ✓/! vóór keuring! -->
+        <g class="${isNew ? 'anim-box-pop' : ''}">
+          ${svgCardboardBox(showBox.defect, '#' + showBox.id, 134, 126, 0.96, isNew || isJudged)}
+        </g>
+
+        <!-- Klikbare vergrotende inspectieloep -->
+        <g class="svg-hit" role="button" tabindex="0" ${seamAttr} aria-label="Inspecteer sluitnaad en etiket met loep" transform="translate(26, 138)">
+          <circle cx="34" cy="30" r="28" fill="#FFFFFF" stroke="${measuredSeam ? '#15803D' : '#1D4ED8'}" stroke-width="3.2" filter="url(#fSh)"/>
+          <line x1="54" y1="50" x2="68" y2="64" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+          ${loepVisual}
+        </g>
+
+        <line x1="22" y1="228" x2="404" y2="228" stroke="#E2E8F0"/>
+        <text x="24" y="245" font-size="11" font-weight="700" fill="#1E293B">
+          Maat / haaksheid: ${measuredDim ? (showBox.widthMm + ' mm · scheefstand ' + showBox.skewMm + ' mm') : 'nog niet gemeten (klik schuifmaat)'}
+        </text>
+        <text x="24" y="262" font-size="11" font-weight="700" fill="#1E293B">
+          Sluiting / etiket: ${measuredSeam ? esc(showBox.seamNote) : 'nog niet bekeken (klik loep)'}
+        </text>
+
+        <rect x="424" y="54" width="164" height="218" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="2" filter="url(#fSh)"/>
+        <rect x="424" y="54" width="164" height="28" rx="9" fill="#B91C1C"/>
+        <text x="506" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">QUARANTAINE / AFKEUR</text>
+        <text x="506" y="122" text-anchor="middle" font-size="34" font-weight="800" fill="#991B1B">${totalRej}</text>
+        <text x="506" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7F1D1D">afgekeurde dozen</text>
+        ${stackBoxes.join('')}
+        <text x="506" y="256" text-anchor="middle" font-size="10" font-weight="700" fill="${extraScrap > 0 ? '#B91C1C' : '#64748B'}">
+          ${extraScrap > 0 ? '⚠ +' + extraScrap + ' extra uitval!' : 'Gescheiden van goede partij'}
+        </text>
+      </svg>
+    `;
+  }
+
+  /* 4. Interactief SVG Planbord met TD-monteurstijdvak & live conflict-etiketten per rood blok */
+  function svgShiftTimeline(cfg) {
+    const {
+      slots = [], deliveryH = 10, deadlineH = 14, tdStartH = 8, tdEndH = 11,
+      stockPoints = [], newBoxReady = false, selectedSwapIdx = null, interactive = true,
+      swapAttr = 'data-svg-slot'
+    } = cfg;
+
+    const tx = 44, tw = 524, startHour = 7, endHour = 15;
+    const mapX = (h) => tx + ((h - startHour) / (endHour - startHour)) * tw;
+
+    const hourTicks = [];
+    for (let h = startHour; h <= endHour; h++) {
+      const x = mapX(h);
+      hourTicks.push(`<line x1="${x.toFixed(1)}" y1="36" x2="${x.toFixed(1)}" y2="128" stroke="#2A465C"/>
+        <text x="${x.toFixed(1)}" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#CBD5E1">${String(h).padStart(2, '0')}:00</text>`);
+    }
+
+    // Monteur TD beschikbaarheidsband
+    const tdX1 = mapX(tdStartH), tdX2 = mapX(tdEndH);
+    const tdBand = `
+      <rect x="${tdX1.toFixed(1)}" y="36" width="${(tdX2 - tdX1).toFixed(1)}" height="68" fill="rgba(245, 158, 11, 0.12)" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="${((tdX1 + tdX2) / 2).toFixed(1)}" y="45" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FCD34D">🔧 TD-monteur ${tdStartH}:00–${tdEndH}:00</text>
+    `;
+
+    const blockSvg = slots.map((b, idx) => {
+      const x = mapX(b.startH);
+      const w = Math.max(28, mapX(b.startH + b.durH) - x - 3);
+      let fill = '#2D4F6C';
+      if (b.type === 'maint') fill = '#9A5B00';
+      else if (b.type === 'rush') fill = '#1D4ED8';
+      else if (b.type === 'change') fill = '#475569';
+      if (b.conflict) fill = '#B91C1C';
+      const isSel = selectedSwapIdx === idx;
+      const tagBelow = b.shortErr ? `<text x="${(x + w / 2).toFixed(1)}" y="114" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FCA5A5">⚠ ${esc(b.shortErr)}</text>` : '';
+      return `
+        <g ${interactive ? `class="svg-hit" role="button" tabindex="0" ${swapAttr}="${idx}" aria-label="Planblok ${esc(b.label)} (${b.startH}:00-${b.endH}:00). Klik om te selecteren of wisselen."` : ''}>
+          <rect x="${x.toFixed(1)}" y="50" width="${w.toFixed(1)}" height="50" rx="6" fill="${fill}" stroke="${isSel ? '#38BDF8' : '#FFFFFF'}" stroke-width="${isSel ? '3' : '1.2'}" filter="url(#fSh)"/>
+          <text x="${(x + w / 2).toFixed(1)}" y="71" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">${esc(b.shortLabel || b.label)}</text>
+          <text x="${(x + w / 2).toFixed(1)}" y="88" text-anchor="middle" font-size="9" fill="#E2E8F0">${b.startH}:00–${b.endH}:00</text>
+          ${tagBelow}
+        </g>
+      `;
+    }).join('');
+
+    const delX = mapX(deliveryH), deadX = mapX(deadlineH);
+    const syTop = 158, syBot = 214;
+    const mapSY = (p) => syBot - (Math.max(-2, Math.min(10, p)) / 10) * (syBot - syTop);
+    const zeroY = mapSY(0);
+    const ptsStr = stockPoints.map((pt) => `${mapX(pt.h).toFixed(1)},${mapSY(pt.pallets).toFixed(1)}`).join(' ');
+    const hasShortage = stockPoints.some((pt) => pt.pallets < 0);
+
+    return `
+      <svg viewBox="0 0 600 268" role="group" aria-label="Interactief dienstplanbord 07:00 tot 15:00 met TD-tijdvak, kartonbuffer en batchstatus">
+        ${SVG_DEFS}
+        <rect width="600" height="268" rx="8" fill="url(#gHmi)"/>
+        <text x="16" y="15" font-size="10.5" font-weight="700" fill="#7DD3FC">
+          ${interactive ? 'Planbord (klik twee blokken aan om te wisselen, of gebruik de knoppen rechts)' : 'Planbord · Overzicht (Niveau A: knelpunten signaleren & melden)'}
+        </text>
+        ${hourTicks.join('')}
+        ${tdBand}
+        ${blockSvg}
+
+        <line x1="${delX.toFixed(1)}" y1="36" x2="${delX.toFixed(1)}" y2="220" stroke="#4ADE80" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="${(delX + 4).toFixed(1)}" y="118" width="104" height="16" rx="4" fill="#14532D"/>
+        <text x="${(delX + 56).toFixed(1)}" y="129.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#86EFAC">🚚 Levering ${deliveryH}:00</text>
+
+        <line x1="${deadX.toFixed(1)}" y1="36" x2="${deadX.toFixed(1)}" y2="128" stroke="#F87171" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="${(deadX - 88).toFixed(1)}" y="118" width="84" height="16" rx="4" fill="#7F1D1D"/>
+        <text x="${(deadX - 46).toFixed(1)}" y="129.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#FCA5A5">Deadline ${deadlineH}:00</text>
+
+        <text x="18" y="149" font-size="10.5" font-weight="700" fill="${hasShortage ? '#FCA5A5' : '#86EFAC'}">
+          Kartonbuffer (pallets) — ${hasShortage ? '⛔ TEKORT (lijn valt stil!)' : '✓ Voldoende buffer'}
+        </text>
+        <rect x="${tx}" y="${syTop}" width="${tw}" height="${syBot - syTop + 10}" rx="4" fill="#0B1924" stroke="#335570"/>
+        <line x1="${tx}" y1="${zeroY.toFixed(1)}" x2="${tx + tw}" y2="${zeroY.toFixed(1)}" stroke="#EF4444" stroke-width="1.3" stroke-dasharray="3 2"/>
+        <text x="${tx - 6}" y="${(zeroY + 3).toFixed(1)}" text-anchor="end" font-size="9" font-weight="700" fill="#FCA5A5">0</text>
+        <polyline fill="none" stroke="${hasShortage ? '#EF4444' : '#22C55E'}" stroke-width="2.8" points="${ptsStr}"/>
+
+        <rect x="16" y="234" width="568" height="24" rx="5" fill="${newBoxReady ? '#14532D' : '#1E293B'}" stroke="${newBoxReady ? '#4ADE80' : '#475569'}"/>
+        <text x="300" y="250" text-anchor="middle" font-size="10.5" font-weight="800" fill="${newBoxReady ? '#86EFAC' : '#CBD5E1'}">
+          ${newBoxReady ? '✓ FlevoPak-4 draait volgens herstelde planning · Nieuwe batch vrijgegeven!' : 'FlevoPak-4 wacht op conflictloze planning & kloppende overdracht'}
+        </text>
+      </svg>
+    `;
+  }
+
+  function bindSvgClicks(root, selector, handler) {
+    root.querySelectorAll(selector).forEach((el) => {
+      el.addEventListener('click', () => handler(el));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(el); }
+      });
+    });
+  }
+
+  function createShellHtml(opts) {
+    const { logoDataUrl, title, kicker, showBackToMenu = false, helpHtml = '' } = opts;
+    return `
+      <header class="site-header">
+        <div class="header-inner">
+          <div class="brand-wrap">
+            <div class="logo-box">
+              <img class="college-logo" src="${logoDataUrl}" alt="MBO College Almere" width="170" height="76">
+            </div>
+            <div class="title-block">
+              <div class="kd-kicker">${esc(kicker)}</div>
+              <h1 class="app-title">${esc(title)}</h1>
+            </div>
+          </div>
+          <div class="header-actions">
+            ${showBackToMenu ? `<button type="button" class="btn-secondary btn-sm" id="btnBackMenu" aria-label="Terug naar keuzemenu">← Keuzemenu</button>` : ''}
+            <button type="button" class="btn-secondary btn-sm" id="btnToggleHelp" aria-expanded="false" aria-controls="helpPanel">? Hulp &amp; vaktaal</button>
+            <button type="button" class="btn-secondary btn-sm" id="btnToggleSound" aria-pressed="true">🔊 Geluid: Aan</button>
+          </div>
+        </div>
+      </header>
+      <main class="main-wrap">
+        <section id="helpPanel" class="help-panel" hidden aria-label="Hulp tijdens de opdracht">
+          ${helpHtml}
+        </section>
+        <div id="appRoot"></div>
+      </main>
+      <footer class="site-footer">
+        <span>MBO College Almere (ROC van Flevoland) · KD 23305 Industriële processen (Gewijzigd 2022)</span>
+        <span>Opleidingscodes: 25759 · 25760 · 25761 · 25762 · Fictieve oefensimulatie FlevoPak-4</span>
+      </footer>
+    `;
+  }
+
+  function wireHeaderControls(onBackMenu) {
+    const btnSound = document.getElementById('btnToggleSound');
+    if (btnSound) {
+      btnSound.addEventListener('click', () => {
+        Sound.enabled = !Sound.enabled;
+        btnSound.setAttribute('aria-pressed', String(Sound.enabled));
+        btnSound.textContent = Sound.enabled ? '🔊 Geluid: Aan' : '🔇 Geluid: Uit';
+        if (Sound.enabled) Sound.play('click');
+      });
+    }
+    const btnHelp = document.getElementById('btnToggleHelp');
+    const helpPanel = document.getElementById('helpPanel');
+    if (btnHelp && helpPanel) {
+      btnHelp.addEventListener('click', () => {
+        const isHidden = helpPanel.hasAttribute('hidden');
+        if (isHidden) { helpPanel.removeAttribute('hidden'); btnHelp.setAttribute('aria-expanded', 'true'); }
+        else { helpPanel.setAttribute('hidden', ''); btnHelp.setAttribute('aria-expanded', 'false'); }
+        Sound.play('click');
+      });
+    }
+    const btnBack = document.getElementById('btnBackMenu');
+    if (btnBack && typeof onBackMenu === 'function') {
+      btnBack.addEventListener('click', () => { Sound.play('click'); onBackMenu(); });
+    }
+  }
+
+  global.FlevoEngine = {
+    PROFILES, Sound, esc, shuffle, detectEmbed,
+    svgCardboardBox, svgMenuPanorama, svgLinePassing, svgTrendAndBox, svgInspectionBench, svgShiftTimeline,
+    bindSvgClicks, createShellHtml, wireHeaderControls
+  };
+})(window);
+
+  </script>
+  <script>
+/* Oefening 3 v3.0: Productkwaliteit — geen verklappende ✓/! vóór keuring, vergrotende loep, echt zelf mechanisch/proces bijstellen met eerlijke verificatiedoos & gestructureerde A-melding */
+(function (global) {
+  'use strict';
+
+  const HELP_HTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+      <strong>Hulp &amp; vaktaal · Oefening 3: Productkwaliteit &amp; steekproef</strong>
+      <span class="chip chip-kd">B1-K1-W4 (p. 14–15) · P4-K1-W3 (p. 29)</span>
+    </div>
+    <div class="help-grid">
+      <div class="help-col">
+        <h4>Kort stappenplan</h4>
+        <ol>
+          <li>Stel de digitale schuifmaat op <strong>NUL</strong> (klik <code>NULSTEL</code>).</li>
+          <li>Meet maat/haaksheid én bekijk de vergrote <strong>LOEP</strong> voor alle 4 dozen (geen verklappende badges vooraf!).</li>
+          <li>Keur elke doos zelf aan de hand van de normkaart (<strong>Goedkeur</strong> of <strong>Afkeur → Quarantaine</strong>).</li>
+          <li><strong>Mechanisch B:</strong> zet lijn veilig stil (LOTO), stel de geleiding <strong>zelf</strong> terug op doelbreedte, herstart en keur een nieuwe verificatiedoos. <strong>Proces B:</strong> stel zelf het proces-setpoint bij. <strong>Niveau A:</strong> verstuur een gestructureerde QA-melding.</li>
+        </ol>
+      </div>
+      <div class="help-col">
+        <h4>Veiligheid</h4>
+        <ul>
+          <li>Mechanisch bijstellen tijdens een draaiende lijn is direct geblokkeerd (LOTO vereist).</li>
+          <li>Bij een onvolledige afstelling blijft de nieuwe verificatiedoos nog afwijken — herstel tot deze binnen norm ligt.</li>
+        </ul>
+      </div>
+      <div class="help-col">
+        <h4>Vaktaal</h4>
+        <ul>
+          <li><strong>Steekproef &amp; normkaart:</strong> meetwaarden vergelijken met de fictieve boven- en ondergrens.</li>
+          <li><strong>Quarantaine:</strong> fysiek scheiden van afgekeurde dozen.</li>
+          <li><strong>LOTO / veiligstellen:</strong> lijn stoppen en vergrendelen vóór mechanisch afstellen.</li>
+        </ul>
+      </div>
+    </div>
+  `;
+
+  const VARIANTS = [
+    {
+      id: 'Q1', batchName: 'Batch B-210 · Doos D2', targetWidth: 240, widthTol: 2, maxSkew: 2,
+      mechStartRail: 246, procLabel: 'Lijmtemperatuur', procUnit: '°C', procStart: 133, procMin: 142, procMax: 150, procSliderMin: 126, procSliderMax: 162,
+      expectedFaultType: 'beide',
+      boxes: [
+        { id: 1, defect: 'ok', widthMm: 240, skewMm: 1, seamOk: true, seamNote: 'Sluitnaad strak, etiket recht', shouldReject: false },
+        { id: 2, defect: 'skewed', widthMm: 246, skewMm: 5, seamOk: true, seamNote: 'Sluitnaad heel, doos scheef', shouldReject: true },
+        { id: 3, defect: 'loose_flap', widthMm: 240, skewMm: 1, seamOk: false, seamNote: 'Bovenklep los (droge lijm)', shouldReject: true },
+        { id: 4, defect: 'skewed', widthMm: 247, skewMm: 6, seamOk: true, seamNote: 'Sluitnaad heel, doos scheef', shouldReject: true }
+      ]
+    },
+    {
+      id: 'Q2', batchName: 'Batch B-214 · Doos D3', targetWidth: 278, widthTol: 2, maxSkew: 2,
+      mechStartRail: 271, procLabel: 'Lijmtemperatuur', procUnit: '°C', procStart: 135, procMin: 148, procMax: 156, procSliderMin: 130, procSliderMax: 168,
+      expectedFaultType: 'beide',
+      boxes: [
+        { id: 1, defect: 'crushed', widthMm: 271, skewMm: 4, seamOk: true, seamNote: 'Zijkant gekneld (te krap)', shouldReject: true },
+        { id: 2, defect: 'ok', widthMm: 278, skewMm: 1, seamOk: true, seamNote: 'Sluitnaad strak, etiket recht', shouldReject: false },
+        { id: 3, defect: 'ok', widthMm: 279, skewMm: 1, seamOk: true, seamNote: 'Sluitnaad strak, etiket recht', shouldReject: false },
+        { id: 4, defect: 'loose_flap', widthMm: 278, skewMm: 1, seamOk: false, seamNote: 'Bovenklep los (lijm te koud)', shouldReject: true }
+      ]
+    },
+    {
+      id: 'Q3', batchName: 'Batch B-219 · Doos D4 (strenge norm)', targetWidth: 204, widthTol: 1.5, maxSkew: 1.5,
+      mechStartRail: 209, procLabel: 'Etiketsensor-offset', procUnit: 'mm', procStart: 14, procMin: -2, procMax: 2, procSliderMin: -16, procSliderMax: 16,
+      expectedFaultType: 'beide',
+      boxes: [
+        { id: 1, defect: 'crooked_label', widthMm: 204, skewMm: 0.5, seamOk: false, seamNote: 'Etiket 14° scheef (sensor)', shouldReject: true },
+        { id: 2, defect: 'skewed', widthMm: 208, skewMm: 4, seamOk: true, seamNote: 'Doos niet haaks (+4 mm)', shouldReject: true },
+        { id: 3, defect: 'ok', widthMm: 204, skewMm: 0.5, seamOk: true, seamNote: 'Sluitnaad strak, etiket recht', shouldReject: false },
+        { id: 4, defect: 'skewed', widthMm: 207.5, skewMm: 3.5, seamOk: true, seamNote: 'Doos niet haaks (+3.5 mm)', shouldReject: true }
+      ]
+    }
+  ];
+
+  function mount(container, opts) {
+    const E = global.FlevoEngine;
+    const onComplete = (opts && opts.onComplete) || function () {};
+    let variantIdx = 0;
+    let role = (opts && opts.initialRole) ? opts.initialRole : 'P4';
+    let state = null;
+
+    function initVariant(idx, keepRole) {
+      variantIdx = idx % VARIANTS.length;
+      const base = VARIANTS[variantIdx];
+      // Vanaf variant 2 schudden we de posities van de 4 dozen zodat geen vast patroon te onthouden is
+      const boxes = variantIdx === 0 ? base.boxes.map((b) => ({ ...b })) : E.shuffle(base.boxes).map((b, i) => ({ ...b, id: i + 1 }));
+      const v = { ...base, boxes };
+      if (!keepRole) role = (opts && opts.initialRole) ? opts.initialRole : 'P4';
+      state = {
+        v, selectedBoxIdx: 0, caliperZeroed: false,
+        measuredDim: [false, false, false, false],
+        measuredSeam: [false, false, false, false],
+        judged: [null, null, null, null],
+        lineRunning: true,
+        // Echte zelf-afstelling i.p.v. magische 1-klikknop!
+        mechRailInput: v.mechStartRail, mechApplied: false,
+        procInput: v.procStart, procApplied: false,
+        // Gestructureerde QA-melding voor Niveau A
+        qaType: null, qaAction: null, reportDone: false,
+        verifyBoxNum: 4, verifyBox: null, taskDone: false,
+        extraScrap: 0, errors: 0, recovered: 0, hadError: false,
+        feedback: { kind: 'info', head: 'Direct aan de slag', text: 'Klik NULSTEL op de digitale schuifmaat, meet maat én bekijk de loep voor alle 4 dozen en keur zelf aan de hand van de normkaart.' },
+        showHint: false
+      };
+      render();
+    }
+
+    function switchRole(newRole) {
+      role = newRole;
+      state.verifyBox = null; state.taskDone = false;
+      state.feedback = {
+        kind: 'info', head: 'Profielrol: ' + E.PROFILES[role].kort,
+        text: role === 'P4' ? 'Mechanisch B: zet lijn veilig stil (LOTO), stel zelf de geleiderbreedte bij naar de norm en keur een nieuwe verificatiedoos.'
+          : (role === 'P3' ? 'Proces B: stel zelf het proces-setpoint bij naar de norm en keur een nieuwe verificatiedoos.'
+            : 'Niveau A: keur alle 4 dozen, houd afkeur in quarantaine en vul het gestructureerde QA-meldformulier in.')
+      };
+      E.Sound.play('click'); render();
+    }
+
+    function zeroCaliper() {
+      state.caliperZeroed = true; E.Sound.play('ok');
+      state.feedback = { kind: 'ok', head: '✓ Digitale schuifmaat op 0,0 mm gezet', text: 'Klik op de schuifmaatbek én op de LOEP voor doos #' + state.v.boxes[state.selectedBoxIdx].id + '.' };
+      render();
+    }
+
+    function measure(kind) {
+      const i = state.selectedBoxIdx;
+      if (kind === 'dim') {
+        if (!state.caliperZeroed) {
+          state.errors++; state.hadError = true;
+          state.feedback = { kind: 'warn', head: '▲ Schuifmaat nog niet op nul gezet', text: 'Klik eerst op NULSTEL (oranje knop op de schuifmaat) vóór je meet.', hint: 'Een digitale schuifmaat moet eerst op 0,0 mm staan.' };
+          E.Sound.play('warn'); render(); return;
+        }
+        state.measuredDim[i] = true;
+      }
+      if (kind === 'seam') state.measuredSeam[i] = true;
+      E.Sound.play('click'); render();
+    }
+
+    function judgeBox(decision) {
+      const i = state.selectedBoxIdx, box = state.v.boxes[i];
+      if (!state.measuredDim[i] || !state.measuredSeam[i]) {
+        state.errors++; state.hadError = true;
+        state.feedback = { kind: 'warn', head: '▲ Meet en bekijk doos #' + box.id + ' eerst volledig', text: 'Meet eerst met de schuifmaat én inspecteer met de loep voordat je een oordeel geeft.', hint: 'Klik op zowel de schuifmaat als de loep.' };
+        E.Sound.play('warn'); render(); return;
+      }
+      const expected = box.shouldReject ? 'reject' : 'ok';
+      if (decision !== expected) {
+        state.errors++; state.hadError = true;
+        state.feedback = {
+          kind: 'warn', head: '▲ Onjuiste beoordeling voor doos #' + box.id,
+          text: expected === 'reject' ? 'Doos #' + box.id + ' valt buiten norm (' + box.widthMm + ' mm, scheefstand ' + box.skewMm + ' mm, ' + box.seamNote + ').' : 'Doos #' + box.id + ' ligt binnen alle fictieve normen en mag worden goedgekeurd.',
+          hint: 'Norm: ' + state.v.targetWidth + ' ±' + state.v.widthTol + ' mm, scheefstand ≤' + state.v.maxSkew + ' mm, sluiting & etiket strak/recht.'
+        };
+        E.Sound.play('warn');
+      } else {
+        state.judged[i] = decision;
+        if (state.hadError) { state.recovered++; state.hadError = false; }
+        const nxt = state.judged.findIndex((x) => x === null);
+        if (nxt >= 0) state.selectedBoxIdx = nxt;
+        state.feedback = {
+          kind: 'ok',
+          head: decision === 'reject' ? '✓ Doos #' + box.id + ' afgekeurd → Quarantaine' : '✓ Doos #' + box.id + ' goedgekeurd',
+          text: nxt >= 0 ? 'Keur nu steekproefdoos #' + state.v.boxes[nxt].id + '.' : 'Alle 4 dozen gekeurd! Voer nu stap 2 uit: zelf bijstellen (B) of QA-melding versturen (A).'
+        };
+        E.Sound.play('ok');
+      }
+      render();
+    }
+
+    function keepRunningError() {
+      state.errors++; state.hadError = true; state.extraScrap += 12;
+      state.feedback = { kind: 'danger', head: '⛔ Uitval loopt op (+12 afgekeurde dozen)!', text: 'Doorproduceren bij een herhaalde afwijking veroorzaakt direct extra uitval.', hint: role === 'P4' ? 'Zet lijn veilig stil, stel de geleider zelf bij op ' + state.v.targetWidth + ' mm en herstart.' : 'Stel de procesparameter bij of meld direct aan Operator B.' };
+      E.Sound.play('danger'); render();
+    }
+
+    function toggleLineStop() {
+      state.lineRunning = !state.lineRunning; E.Sound.play('click');
+      state.feedback = { kind: state.lineRunning ? 'info' : 'ok', head: state.lineRunning ? 'Lijn veilig herstart' : '✓ Lijn veilig stilgezet & vergrendeld (LOTO)', text: state.lineRunning ? 'Laat nu een nieuwe verificatiedoos keuren.' : 'Je kunt nu veilig de mechanische passing zelf terugregelen.' };
+      render();
+    }
+
+    function applyMechRail() {
+      if (state.lineRunning) {
+        state.errors++; state.hadError = true;
+        state.feedback = { kind: 'danger', head: '⛔ Gevaar — mechanische ingreep geblokkeerd!', text: 'FlevoPak-4 draait nog! Klik eerst op STOP & VERGRENDEL vóór je de geleiding verstelt.', hint: 'Eerst veilig stilzetten (LOTO), dan de passing bijstellen.' };
+        E.Sound.play('danger'); render(); return;
+      }
+      state.mechApplied = true;
+      state.feedback = { kind: 'ok', head: '✓ Mechanische geleiding vastgezet op ' + state.mechRailInput + ' mm', text: 'Herstart nu FlevoPak-4 veilig en klik op "Nieuwe verificatiedoos keuren" om het echte resultaat te meten.' };
+      E.Sound.play('ok'); render();
+    }
+
+    function applyProcAdjust() {
+      state.procApplied = true;
+      state.feedback = { kind: 'ok', head: '✓ ' + state.v.procLabel + ' ingesteld op ' + state.procInput + ' ' + state.v.procUnit, text: 'Klik nu op "Nieuwe verificatiedoos keuren" om te controleren of de sluiting/etikettering hersteld is.' };
+      E.Sound.play('ok'); render();
+    }
+
+    function submitReportA() {
+      if (!state.judged.every((x) => x !== null)) { state.feedback = { kind: 'warn', head: 'Keur eerst alle 4 dozen', text: 'Rond eerst de steekproef af.' }; render(); return; }
+      if (!state.qaType || !state.qaAction) { state.feedback = { kind: 'warn', head: '▲ Vul beide QA-meldvelden in', text: 'Kies zowel het gevonden fouttype als de vervolgactie.' }; E.Sound.play('warn'); render(); return; }
+      if (state.qaType === state.v.expectedFaultType && state.qaAction === 'quarantaine_melden') {
+        state.reportDone = true;
+        state.feedback = { kind: 'ok', head: '✓ QA-melding verstuurd aan Operator B / kwaliteitsdienst', text: 'Klik nu op "Nieuwe verificatiedoos keuren" om de herstelde batch te bevestigen.' };
+        E.Sound.play('ok');
+      } else {
+        state.errors++; state.hadError = true;
+        state.feedback = { kind: 'warn', head: '▲ QA-melding klopt nog niet', text: 'Er zaten zowel een mechanische maatafwijking als een procesfout (lijm/etiket) in de steekproef; alle afkeur blijft in quarantaine en wordt direct gemeld.', hint: 'Kies "Mechanisch én proces" + "Quarantaine + melden aan Operator B / QA".' };
+        E.Sound.play('warn');
+      }
+      render();
+    }
+
+    function runVerifyBox() {
+      const v = state.v;
+      if (!state.judged.every((x) => x !== null)) { state.feedback = { kind: 'warn', head: '▲ Keur eerst alle 4 steekproefdozen', text: 'Rond eerst de steekproef af.' }; render(); return; }
+
+      if (role === 'P4') {
+        if (!state.mechApplied) {
+          state.errors++; state.hadError = true;
+          state.feedback = { kind: 'warn', head: '▲ Stel eerst de mechanische geleiding bij (na LOTO-stop)', text: 'Zonder eigen afstelling blijft de nieuwe doos scheef of gekneld.' };
+          E.Sound.play('warn'); render(); return;
+        }
+        if (!state.lineRunning) {
+          state.feedback = { kind: 'info', head: 'Herstart eerst de lijn veilig', text: 'Klik op "▶ VEILIG HERSTARTEN" om de nieuwe verificatiedoos te draaien.' };
+          render(); return;
+        }
+        state.verifyBoxNum++;
+        const diff = state.mechRailInput - v.targetWidth;
+        if (Math.abs(diff) <= v.widthTol) {
+          state.verifyBox = { id: state.verifyBoxNum, defect: 'ok', widthMm: state.mechRailInput, skewMm: 0.5, seamNote: 'Strak gesloten, haaks en recht' };
+          state.taskDone = true;
+          if (state.hadError) { state.recovered++; state.hadError = false; }
+          state.feedback = { kind: 'ok', head: '✓ Oefening 3 afgerond — Nieuwe doos #' + state.verifyBoxNum + ' voldoet volledig!', text: 'Jouw eigen mechanische afstelling (' + state.mechRailInput + ' mm) levert een haakse, foutloze verificatiedoos op!' };
+          E.Sound.play('ok'); onComplete('oef3', 'B');
+        } else {
+          state.errors++; state.hadError = true;
+          state.verifyBox = { id: state.verifyBoxNum, defect: diff < 0 ? 'crushed' : 'skewed', widthMm: state.mechRailInput, skewMm: Math.abs(diff), seamNote: diff < 0 ? 'Nog steeds gekneld!' : 'Nog steeds scheef!' };
+          state.feedback = { kind: 'warn', head: '▲ Verificatiedoos #' + state.verifyBoxNum + ' wijkt nog af (' + state.mechRailInput + ' mm)!', text: 'Je stelde de geleiding nog niet binnen ' + v.targetWidth + ' ±' + v.widthTol + ' mm af. Zet de lijn veilig stil, corrigeer bij en test doos #' + (state.verifyBoxNum + 1) + '.', hint: 'Draai de passing naar ' + v.targetWidth + ' mm (na STOP & VERGRENDEL).' };
+          E.Sound.play('warn');
+        }
+        render(); return;
+      }
+
+      if (role === 'P3') {
+        if (!state.procApplied) {
+          state.errors++; state.hadError = true;
+          state.feedback = { kind: 'warn', head: '▲ Stel eerst het proces-setpoint bij', text: 'Pas eerst ' + v.procLabel + ' aan en klik op "Setpoint toepassen".' };
+          E.Sound.play('warn'); render(); return;
+        }
+        state.verifyBoxNum++;
+        if (state.procInput >= v.procMin && state.procInput <= v.procMax) {
+          state.verifyBox = { id: state.verifyBoxNum, defect: 'ok', widthMm: v.targetWidth, skewMm: 0.5, seamNote: 'Sluitnaad strak, etiket recht' };
+          state.taskDone = true;
+          if (state.hadError) { state.recovered++; state.hadError = false; }
+          state.feedback = { kind: 'ok', head: '✓ Oefening 3 afgerond — Nieuwe doos #' + state.verifyBoxNum + ' voldoet volledig!', text: 'Met ' + v.procLabel + ' op ' + state.procInput + ' ' + v.procUnit + ' sluit de nieuwe verificatiedoos strak.' };
+          E.Sound.play('ok'); onComplete('oef3', 'B');
+        } else {
+          state.errors++; state.hadError = true;
+          const badDef = v.id === 'Q3' ? 'crooked_label' : 'loose_flap';
+          state.verifyBox = { id: state.verifyBoxNum, defect: badDef, widthMm: v.targetWidth, skewMm: 0.5, seamNote: badDef === 'crooked_label' ? 'Etiket nog steeds scheef!' : 'Bovenklep laat nog steeds los!' };
+          state.feedback = { kind: 'warn', head: '▲ Verificatiedoos #' + state.verifyBoxNum + ' toont nog steeds de procesfout!', text: v.procLabel + ' (' + state.procInput + ' ' + v.procUnit + ') ligt buiten de norm (' + v.procMin + '–' + v.procMax + ' ' + v.procUnit + '). Stel bij en test opnieuw.' };
+          E.Sound.play('warn');
+        }
+        render(); return;
+      }
+
+      // Niveau A (P1 / P2)
+      if (!state.reportDone) {
+        state.errors++; state.hadError = true;
+        state.feedback = { kind: 'warn', head: '▲ Verstuur eerst de QA-melding (stap 2)', text: 'Rond eerst het QA-meldformulier af voordat je de herstelde doos verifieert.' };
+        E.Sound.play('warn'); render(); return;
+      }
+      state.verifyBoxNum++;
+      state.verifyBox = { id: state.verifyBoxNum, defect: 'ok', widthMm: v.targetWidth, skewMm: 0.5, seamNote: 'Strak gesloten, haaks en recht' };
+      state.taskDone = true;
+      state.feedback = { kind: 'ok', head: '✓ Oefening 3 afgerond — Nieuwe doos #' + state.verifyBoxNum + ' voldoet volledig!', text: 'Na jouw QA-melding is de lijn bijgesteld en valt verificatiedoos #' + state.verifyBoxNum + ' binnen norm.' };
+      E.Sound.play('ok'); onComplete('oef3', 'A');
+      render();
+    }
+
+    function render() {
+      const v = state.v, curBox = v.boxes[state.selectedBoxIdx];
+      const judgedCount = state.judged.filter((x) => x !== null).length;
+      const qCount = state.judged.filter((x) => x === 'reject').length;
+      const allJudged = judgedCount === 4;
+      const actionDone = (role === 'P4' && state.mechApplied) || (role === 'P3' && state.procApplied) || ((role === 'P1' || role === 'P2') && state.reportDone);
+      const totalSteps = (state.caliperZeroed ? 1 : 0) + judgedCount + (actionDone ? 1 : 0) + (state.taskDone ? 1 : 0);
+      const pct = Math.round((totalSteps / 7) * 100);
+
+      container.innerHTML = `
+        <div class="game-shell">
+          <section class="compact-top">
+            <div class="task-top-row">
+              <div>
+                <h2 class="task-title">Oefening 3 · Productkwaliteit &amp; steekproef (${E.esc(v.batchName)})</h2>
+                <p class="task-brief">Stel de schuifmaat op nul, meet en inspecteer 4 dozen met de loep (zonder verklappers), herstel <strong>zelf</strong> veilig en keur de nieuwe verificatiedoos.</p>
+              </div>
+              <div class="meta-row">
+                <span class="chip">5–10 min</span>
+                <span class="chip chip-kd">B1-K1-W4 (p. 14–15) · P4-K1-W3 (p. 29)</span>
+                <span class="chip">Variant ${E.esc(v.id)}</span>
+              </div>
+            </div>
+            <div class="safety-inline" role="note">
+              <span><strong>⚠ Veiligheid:</strong> Zet bij mechanische correctie eerst de lijn veilig stil (LOTO). Een foutieve afstelling blijft zichtbaar op de verificatiedoos.</span>
+            </div>
+            <div class="top-controls-row">
+              <div class="role-bar" role="group" aria-label="Kies profielrol">
+                <span class="role-bar-label">Profiel:</span>
+                <button type="button" class="role-btn ${role === 'P1' ? 'active' : ''}" data-role="P1">P1 Proces A (25761)</button>
+                <button type="button" class="role-btn ${role === 'P2' ? 'active' : ''}" data-role="P2">P2 Mech A (25759)</button>
+                <button type="button" class="role-btn ${role === 'P3' ? 'active' : ''}" data-role="P3">P3 Proces B (25762)</button>
+                <button type="button" class="role-btn ${role === 'P4' ? 'active' : ''}" data-role="P4">P4 Mech B (25760)</button>
+              </div>
+              <div class="hud-stats">
+                <span>Voortgang: ${totalSteps}/7 <span class="progress-track"><span class="progress-fill" style="width:${pct}%"></span></span></span>
+                <span>Gekeurd: ${judgedCount}/4 · Fouten: ${state.errors}${state.recovered > 0 ? ' (hersteld: ' + state.recovered + ')' : ''}</span>
+                <button type="button" class="btn-secondary btn-sm" id="o3Retry">↻ Opnieuw</button>
+              </div>
+            </div>
+          </section>
+
+          ${state.feedback ? `
+            <div class="feedback-box fb-${state.feedback.kind}" role="status" aria-live="polite">
+              <div class="fb-head">
+                <span>${E.esc(state.feedback.head)}</span>
+                ${state.feedback.hint ? `<button type="button" class="btn-secondary btn-sm" id="o3HintBtn">${state.showHint ? 'Verberg hint' : '💡 Hint tonen'}</button>` : ''}
+              </div>
+              <div>${E.esc(state.feedback.text)}</div>
+              ${state.feedback.hint && state.showHint ? `<div class="hint-box"><strong>Hint:</strong> ${E.esc(state.feedback.hint)}</div>` : ''}
+            </div>
+          ` : ''}
+
+          <div class="workplace-grid">
+            <section class="panel">
+              <h3><span>Keurtafel · Digitale schuifmaat, vergrotende loep &amp; quarantaine</span><span class="chip">Norm: ${v.targetWidth} ±${v.widthTol} mm</span></h3>
+              <div class="svg-stage">
+                ${E.svgInspectionBench({
+                  box: curBox, caliperZeroed: state.caliperZeroed,
+                  measuredDim: state.verifyBox ? true : state.measuredDim[state.selectedBoxIdx],
+                  measuredSeam: state.verifyBox ? true : state.measuredSeam[state.selectedBoxIdx],
+                  isJudged: state.judged[state.selectedBoxIdx] !== null,
+                  lineRunning: state.lineRunning, quarantineCount: qCount, extraScrap: state.extraScrap,
+                  newBox: state.verifyBox, showStopBtn: true
+                })}
+              </div>
+              <div class="spec-grid">
+                <div class="spec-tile"><div class="spec-label">Breedtenorm</div><div class="spec-val">${v.targetWidth} ±${v.widthTol} mm</div></div>
+                <div class="spec-tile"><div class="spec-label">Max. scheefstand</div><div class="spec-val">≤ ${v.maxSkew} mm</div></div>
+                <div class="spec-tile"><div class="spec-label">${E.esc(v.procLabel)}</div><div class="spec-val">${v.procMin}–${v.procMax} ${E.esc(v.procUnit)}</div></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <h3><span>1. Steekproef meten &amp; keuren</span></h3>
+              <div class="sample-row" role="group" aria-label="Kies steekproefdoos">
+                ${v.boxes.map((b, idx) => {
+                  const j = state.judged[idx];
+                  const cls = (idx === state.selectedBoxIdx ? 'active ' : '') + (j === 'ok' ? 'judged-ok' : (j === 'reject' ? 'judged-rej' : ''));
+                  return `<button type="button" class="sample-card ${cls}" data-box="${idx}"><strong>Doos #${b.id}</strong><span style="font-size:11.5px;">${j === 'ok' ? '✓ Goed' : (j === 'reject' ? '✕ Afkeur' : 'Te keuren')}</span></button>`;
+                }).join('')}
+              </div>
+
+              <div class="control-group">
+                <div class="control-header"><span>Doos #${curBox.id} (klik schuifmaat/loep of knoppen)</span><span>${state.caliperZeroed ? '✓ Nul OK' : 'Eerst nulstellen'}</span></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px;">
+                  <button type="button" class="${state.caliperZeroed ? 'btn-secondary' : 'btn-primary'} btn-sm" id="o3ZeroBtn">${state.caliperZeroed ? '✓ Nul (0,0 mm)' : '0,0 Nulstellen'}</button>
+                  <button type="button" class="btn-secondary btn-sm" id="o3MeasDim">📏 Meten</button>
+                  <button type="button" class="btn-secondary btn-sm" id="o3MeasSeam">🔍 Loep sluiting</button>
+                </div>
+                <div style="display:flex;gap:7px;">
+                  <button type="button" class="btn-safe btn-sm" id="o3JudgeOk" style="flex:1;">✓ Goedkeur</button>
+                  <button type="button" class="btn-danger btn-sm" id="o3JudgeRej" style="flex:1;">✕ Afkeur → Quarantaine</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-header"><span>2. Zelf bijstellen / melden (${E.esc(E.PROFILES[role].kort)})</span><span>${actionDone ? '✓ Klaar' : (allJudged ? 'Actie vereist' : 'Eerst keuren')}</span></div>
+                ${(role === 'P1' || role === 'P2') ? `
+                  <div class="field-group">
+                    <span class="field-label">Welk(e) fouttype(n) zaten in de steekproef?</span>
+                    <div class="pill-choices">
+                      <button type="button" class="pill-choice ${state.qaType === 'mechanisch' ? 'active' : ''}" data-qat="mechanisch" ${!allJudged ? 'disabled' : ''}>Alleen mechanisch</button>
+                      <button type="button" class="pill-choice ${state.qaType === 'proces' ? 'active' : ''}" data-qat="proces" ${!allJudged ? 'disabled' : ''}>Alleen proces</button>
+                      <button type="button" class="pill-choice ${state.qaType === 'beide' ? 'active' : ''}" data-qat="beide" ${!allJudged ? 'disabled' : ''}>Mechanisch én proces</button>
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <span class="field-label">Vervolgactie Niveau A:</span>
+                    <div class="pill-choices">
+                      <button type="button" class="pill-choice ${state.qaAction === 'quarantaine_melden' ? 'active' : ''}" data-qaa="quarantaine_melden" ${!allJudged ? 'disabled' : ''}>Quarantaine + melden aan Operator B / QA</button>
+                      <button type="button" class="pill-choice ${state.qaAction === 'doorlopen' ? 'active' : ''}" data-qaa="doorlopen" ${!allJudged ? 'disabled' : ''}>Doorproduceren tot einde pallet</button>
+                    </div>
+                  </div>
+                  <button type="button" class="btn-primary btn-sm" id="o3SendQA" style="width:100%;" ${!allJudged ? 'disabled' : ''}>📨 Verstuur QA-melding</button>
+                ` : (role === 'P4' ? `
+                  <div style="display:flex;flex-direction:column;gap:7px;">
+                    <button type="button" class="${state.lineRunning ? 'btn-danger' : 'btn-safe'} btn-sm" id="o3StopBtn" ${!allJudged ? 'disabled' : ''}>
+                      ${state.lineRunning ? '🛑 Lijn veilig stilzetten & vergrendelen (LOTO)' : '▶ Lijn veilig herstarten'}
+                    </button>
+                    <div class="control-header" style="margin-bottom:2px;"><label for="o3RailAdj">Mechanische passing-stelschroef:</label><span>${state.mechRailInput} mm</span></div>
+                    <div class="stepper-row">
+                      <button type="button" class="btn-secondary btn-sm" id="o3RailM" ${!allJudged ? 'disabled' : ''}>−1</button>
+                      <input type="range" id="o3RailAdj" min="${v.targetWidth - 12}" max="${v.targetWidth + 12}" step="1" value="${state.mechRailInput}" ${!allJudged ? 'disabled' : ''} aria-label="Mechanische passing corrigeren in millimeter">
+                      <button type="button" class="btn-secondary btn-sm" id="o3RailP" ${!allJudged ? 'disabled' : ''}>+1</button>
+                    </div>
+                    <button type="button" class="btn-secondary btn-sm" id="o3MechFixBtn" ${!allJudged ? 'disabled' : ''}>🔧 Passing vastzetten op ${state.mechRailInput} mm</button>
+                    <button type="button" class="btn-secondary btn-sm" id="o3KeepRunBtn" ${!allJudged ? 'disabled' : ''}>⏩ Doorproduceren zonder ingrijpen</button>
+                  </div>
+                ` : `
+                  <div style="display:flex;flex-direction:column;gap:7px;">
+                    <div class="control-header" style="margin-bottom:2px;"><label for="o3ProcAdj">${E.esc(v.procLabel)} bijstellen:</label><span>${state.procInput} ${E.esc(v.procUnit)}</span></div>
+                    <div class="stepper-row">
+                      <button type="button" class="btn-secondary btn-sm" id="o3ProcM" ${!allJudged ? 'disabled' : ''}>−2</button>
+                      <input type="range" id="o3ProcAdj" min="${v.procSliderMin}" max="${v.procSliderMax}" step="1" value="${state.procInput}" ${!allJudged ? 'disabled' : ''} aria-label="Procesparameter corrigeren">
+                      <button type="button" class="btn-secondary btn-sm" id="o3ProcP" ${!allJudged ? 'disabled' : ''}>+2</button>
+                    </div>
+                    <button type="button" class="btn-secondary btn-sm" id="o3ProcFixBtn" ${!allJudged ? 'disabled' : ''}>⚙ Setpoint toepassen (${state.procInput} ${E.esc(v.procUnit)})</button>
+                    <button type="button" class="btn-secondary btn-sm" id="o3KeepRunBtn" ${!allJudged ? 'disabled' : ''}>⏩ Doorproduceren zonder bijstellen</button>
+                  </div>
+                `)}
+              </div>
+
+              <button type="button" class="btn-primary" id="o3VerifyBtn" style="width:100%;">
+                ▶ Nieuwe verificatiedoos (#${state.verifyBoxNum + 1}) keuren na herstel
+              </button>
+            </section>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-role]').forEach((b) => b.addEventListener('click', () => switchRole(b.dataset.role)));
+      document.getElementById('o3Retry').addEventListener('click', () => { E.Sound.play('click'); initVariant(variantIdx + 1, true); });
+      container.querySelectorAll('[data-box]').forEach((b) => b.addEventListener('click', () => { state.selectedBoxIdx = Number(b.dataset.box); state.verifyBox = null; E.Sound.play('click'); render(); }));
+      document.getElementById('o3ZeroBtn').addEventListener('click', zeroCaliper);
+      document.getElementById('o3MeasDim').addEventListener('click', () => measure('dim'));
+      document.getElementById('o3MeasSeam').addEventListener('click', () => measure('seam'));
+      E.bindSvgClicks(container, '[data-svg-zero]', zeroCaliper);
+      E.bindSvgClicks(container, '[data-svg-meas]', () => measure('dim'));
+      E.bindSvgClicks(container, '[data-svg-seam]', () => measure('seam'));
+      E.bindSvgClicks(container, '[data-svg-stop]', toggleLineStop);
+      document.getElementById('o3JudgeOk').addEventListener('click', () => judgeBox('ok'));
+      document.getElementById('o3JudgeRej').addEventListener('click', () => judgeBox('reject'));
+      document.getElementById('o3VerifyBtn').addEventListener('click', runVerifyBox);
+
+      const stopBtn = document.getElementById('o3StopBtn'); if (stopBtn) stopBtn.addEventListener('click', toggleLineStop);
+      const railAdj = document.getElementById('o3RailAdj');
+      if (railAdj) {
+        railAdj.addEventListener('input', () => { state.mechRailInput = Number(railAdj.value); render(); const el = document.getElementById('o3RailAdj'); if (el) el.focus(); });
+        document.getElementById('o3RailM').addEventListener('click', () => { state.mechRailInput = Math.max(v.targetWidth - 12, state.mechRailInput - 1); E.Sound.play('click'); render(); });
+        document.getElementById('o3RailP').addEventListener('click', () => { state.mechRailInput = Math.min(v.targetWidth + 12, state.mechRailInput + 1); E.Sound.play('click'); render(); });
+      }
+      const mechBtn = document.getElementById('o3MechFixBtn'); if (mechBtn) mechBtn.addEventListener('click', applyMechRail);
+
+      const procAdj = document.getElementById('o3ProcAdj');
+      if (procAdj) {
+        procAdj.addEventListener('input', () => { state.procInput = Number(procAdj.value); render(); const el = document.getElementById('o3ProcAdj'); if (el) el.focus(); });
+        document.getElementById('o3ProcM').addEventListener('click', () => { state.procInput = Math.max(v.procSliderMin, state.procInput - 2); E.Sound.play('click'); render(); });
+        document.getElementById('o3ProcP').addEventListener('click', () => { state.procInput = Math.min(v.procSliderMax, state.procInput + 2); E.Sound.play('click'); render(); });
+      }
+      const procBtn = document.getElementById('o3ProcFixBtn'); if (procBtn) procBtn.addEventListener('click', applyProcAdjust);
+      const keepBtn = document.getElementById('o3KeepRunBtn'); if (keepBtn) keepBtn.addEventListener('click', keepRunningError);
+
+      container.querySelectorAll('[data-qat]').forEach((b) => b.addEventListener('click', () => { state.qaType = b.dataset.qat; E.Sound.play('click'); render(); }));
+      container.querySelectorAll('[data-qaa]').forEach((b) => b.addEventListener('click', () => { state.qaAction = b.dataset.qaa; E.Sound.play('click'); render(); }));
+      const sq = document.getElementById('o3SendQA'); if (sq) sq.addEventListener('click', submitReportA);
+      const hb = document.getElementById('o3HintBtn'); if (hb) hb.addEventListener('click', () => { state.showHint = !state.showHint; render(); });
+    }
+
+    initVariant(0, false);
+  }
+
+  global.FlevoGames = global.FlevoGames || {};
+  global.FlevoGames.oef3 = {
+    id: 'oef3', title: 'Oefening 3 · Productkwaliteit & steekproef', shortTitle: '3. Kwaliteit & steekproef',
+    kd: 'B1-K1-W4 (p. 14–15) · P4-K1-W3 (p. 29)', helpHtml: HELP_HTML, mount
+  };
+})(window);
+
+  </script>
+  <script>
+(function() {
+  'use strict';
+  const E = window.FlevoEngine;
+  const G = window.FlevoGames["oef3"];
+  E.detectEmbed();
+  document.getElementById('pageMount').innerHTML = E.createShellHtml({
+    logoDataUrl: window.FlevoLogoDataUrl,
+    title: G.title,
+    kicker: 'KD 23305 · Industriële processen · FlevoPak-4',
+    showBackToMenu: false,
+    helpHtml: G.helpHtml
+  });
+  E.wireHeaderControls(null);
+  G.mount(document.getElementById('appRoot'), {
+    onComplete: function() {}
+  });
+})();
+  </script>
+</body>
+</html>
